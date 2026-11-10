@@ -234,7 +234,7 @@ python report\tong_hop_theo_nhom.py _tc0.001_hs0
 - Vì kết quả phụ thuộc thời gian, chạy trên máy khác hoặc khi máy đang bận sẽ cho số liệu hơi khác.
 - Tiến độ từng lần chạy xem trong `logs\<mode>_tc<C>_seed<S>.log`.
 
-Kết quả của `tong_hop_theo_nhom.py`: `report\theo_nhom<tag>.md` và `.csv` (tag rỗng → `theo_nhom_day_du`). Ý nghĩa các cột:
+Kết quả của `tong_hop_theo_nhom.py`: `report\theo_nhom<tag>_<ngày giờ>.md` và `.csv` (tag rỗng → `theo_nhom_day_du_<ngày giờ>`; ngày giờ `YYYY-MM-DD_HH-MM` lấy từ report mới nhất được dùng). Ý nghĩa các cột:
 
 | Cột | Ý nghĩa |
 |---|---|

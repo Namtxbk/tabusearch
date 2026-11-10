@@ -4,7 +4,7 @@ Cach dung:
   python report/tong_hop_theo_nhom.py <tag> [date_prefix] [sample] [seeds]
     tag         : phan them vao ten report, vd "_tc0.002_hs0" (gioi han thoi gian C*n^2), "" = chay day du
     date_prefix : chi lay report co ngay gio bat dau bang chuoi nay, vd "2026-11-03_10" (mac dinh: report moi nhat)
-Ket qua: report/theo_nhom<tag>.md va report/theo_nhom<tag>.csv
+Ket qua: report/theo_nhom<tag>_<ngay>.md va .csv, <ngay> = ngay gio (YYYY-MM-DD_HH-MM) cua report moi nhat duoc dung
 
 Quy uoc:
   - Mot instance chi duoc dua vao tong makespan / gap neu CA 10 lan chay (2 che do x 5 seed) deu co loi giai hop le,
@@ -51,7 +51,9 @@ def latest(mode, seed):
     return files[-1]
 
 
-data = {m: [parse(latest(m, s)) for s in SEEDS] for m in MODES}
+files = {m: [latest(m, s) for s in SEEDS] for m in MODES}
+data = {m: [parse(p) for p in files[m]] for m in MODES}
+STAMP = max(re.search(r"_(\d{4}-\d{2}-\d{2}_\d{2}-\d{2})\.txt$", p).group(1) for ps in files.values() for p in ps)
 names = list(data["seq"][0].keys())
 groups = sorted({data["seq"][0][x]["n"] for x in names})
 
@@ -109,13 +111,13 @@ for n, o in rows:
                   str(o["seq_infeas"]), str(o["random_infeas"]),
                   "/".join(map(str, o["wtl_best"])), "/".join(map(str, o["wtl_avg"]))])
 
-base = os.path.join(HERE, f"theo_nhom{TAG or '_day_du'}")
+base = os.path.join(HERE, f"theo_nhom{TAG or '_day_du'}_{STAMP}")
 with open(base + ".csv", "w", encoding="utf-8-sig") as fp:
     fp.write(",".join(hdr) + "\n")
     for l in lines:
         fp.write(",".join(l) + "\n")
 with open(base + ".md", "w", encoding="utf-8") as fp:
-    fp.write(f"# Seq vs random theo nhom n (tag={TAG!r}, date={DATE!r}, sample={SAMPLE}, seeds={','.join(SEEDS)})\n\n")
+    fp.write(f"# Seq vs random theo nhom n (tag={TAG!r}, date={DATE!r}, report={STAMP}, sample={SAMPLE}, seeds={','.join(SEEDS)})\n\n")
     fp.write("| " + " | ".join(hdr) + " |\n|" + "---|" * len(hdr) + "\n")
     for l in lines:
         fp.write("| " + " | ".join(l) + " |\n")

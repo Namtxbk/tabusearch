@@ -1,0 +1,371 @@
+File: data\10.20.4.json
+L_D (drone_range) = 700 | drone_speed = 31.2928
+Instance: 10.20.4 | customers=10 | trucks=1 | drones=1
+
+[debug] time limit = 0.001 * n^2 = 0.1s
+Neighborhood mode = random | sample = 1000 | seed = 2
+
+[debug][iter 1] penalizedObjective=1.11817 makespan=6488.47 totalViolation=0.161026 (Q=0, D=0, TW=0, W=0.161026) unassigned=0 feasible=NO
+[debug][iter 2] penalizedObjective=1.11656 makespan=6459.93 totalViolation=0.163627 (Q=0, D=0, TW=0, W=0.163627) unassigned=0 feasible=NO
+[debug][iter 3] penalizedObjective=1.17392 makespan=6698.35 totalViolation=0.185815 (Q=0, D=0, TW=0.00769626, W=0.178119) unassigned=0 feasible=NO
+[debug][iter 4] penalizedObjective=1.42941 makespan=8434.48 totalViolation=0.185209 (Q=0, D=0, TW=0.0525699, W=0.132639) unassigned=0 feasible=NO
+[debug][iter 5] penalizedObjective=1.56702 makespan=8865.22 totalViolation=0.259275 (Q=0, D=0, TW=0.0787763, W=0.180499) unassigned=0 feasible=NO
+[debug][iter 6] penalizedObjective=1.56702 makespan=8865.22 totalViolation=0.259275 (Q=0, D=0, TW=0.0787763, W=0.180499) unassigned=0 feasible=NO
+[debug][iter 7] penalizedObjective=1.40534 makespan=8722.24 totalViolation=0.118685 (Q=0, D=0, TW=0.0892276, W=0.0294572) unassigned=0 feasible=NO
+[debug][iter 8] penalizedObjective=1.27829 makespan=7955.89 totalViolation=0.10469 (Q=0, D=0, TW=0.0507301, W=0.0539602) unassigned=0 feasible=NO
+[debug][iter 9] penalizedObjective=1.99968 makespan=10285.4 totalViolation=0.482443 (Q=0, D=0, TW=0.234356, W=0.248087) unassigned=0 feasible=NO
+[debug][iter 10] penalizedObjective=2.00832 makespan=10424.8 totalViolation=0.470516 (Q=0, D=0, TW=0.284215, W=0.186301) unassigned=0 feasible=NO
+[debug][iter 11] penalizedObjective=2.14214 makespan=11544.5 totalViolation=0.439165 (Q=0, D=0, TW=0.398308, W=0.0408562) unassigned=0 feasible=NO
+[debug][iter 12] penalizedObjective=2.14214 makespan=11544.5 totalViolation=0.439165 (Q=0, D=0, TW=0.398308, W=0.0408562) unassigned=0 feasible=NO
+[debug][iter 13] penalizedObjective=1.89438 makespan=10574.3 totalViolation=0.334516 (Q=0, D=0, TW=0.294, W=0.0405156) unassigned=0 feasible=NO
+[debug][iter 14] penalizedObjective=1.93046 makespan=10574.3 totalViolation=0.370601 (Q=0, D=0, TW=0.357674, W=0.0129271) unassigned=0 feasible=NO
+[debug][iter 15] penalizedObjective=1.89438 makespan=10574.3 totalViolation=0.334516 (Q=0, D=0, TW=0.294, W=0.0405156) unassigned=0 feasible=NO
+[debug][iter 16] penalizedObjective=1.64565 makespan=9761.75 totalViolation=0.20566 (Q=0, D=0, TW=0.196156, W=0.00950367) unassigned=0 feasible=NO
+[debug][iter 17] penalizedObjective=1.64565 makespan=9761.75 totalViolation=0.20566 (Q=0, D=0, TW=0.196156, W=0.00950367) unassigned=0 feasible=NO
+[debug][iter 18] penalizedObjective=1.76428 makespan=10218.8 totalViolation=0.256859 (Q=0, D=0, TW=0.256859, W=0) unassigned=0 feasible=NO
+[debug][iter 19] penalizedObjective=1.75835 makespan=10218.8 totalViolation=0.250926 (Q=0, D=0, TW=0.250926, W=0) unassigned=0 feasible=NO
+[debug][iter 20] penalizedObjective=1.74747 makespan=10229.4 totalViolation=0.238492 (Q=0, D=0, TW=0.230295, W=0.00819731) unassigned=0 feasible=NO
+[debug][iter 21] penalizedObjective=1.86588 makespan=10229.4 totalViolation=0.237931 (Q=0, D=0, TW=0.229734, W=0.00819731) unassigned=0 feasible=NO
+[debug][iter 22] penalizedObjective=1.62941 makespan=8996.32 totalViolation=0.201551 (Q=0, D=0, TW=0.193354, W=0.00819731) unassigned=0 feasible=NO
+[debug][iter 23] penalizedObjective=1.62941 makespan=8996.32 totalViolation=0.201551 (Q=0, D=0, TW=0.193354, W=0.00819731) unassigned=0 feasible=NO
+[debug][iter 24] penalizedObjective=1.8344 makespan=10089.5 totalViolation=0.2307 (Q=0, D=0, TW=0.21899, W=0.0117099) unassigned=0 feasible=NO
+[debug][iter 25] penalizedObjective=1.47903 makespan=8708.02 totalViolation=0.129649 (Q=0, D=0, TW=0.126137, W=0.0035126) unassigned=0 feasible=NO
+[debug][iter 26] penalizedObjective=1.47903 makespan=8708.02 totalViolation=0.129649 (Q=0, D=0, TW=0.126137, W=0.0035126) unassigned=0 feasible=NO
+[debug][iter 27] penalizedObjective=1.38034 makespan=8587.08 totalViolation=0.075754 (Q=0, D=0, TW=0.0722414, W=0.0035126) unassigned=0 feasible=NO
+[debug][iter 28] penalizedObjective=1.15995 makespan=7500.46 totalViolation=0.0356828 (Q=0, D=0, TW=0.0356828, W=0) unassigned=0 feasible=NO
+[debug][iter 29] penalizedObjective=1.41409 makespan=8140.34 totalViolation=0.142182 (Q=0, D=0, TW=0.125225, W=0.0169569) unassigned=0 feasible=NO
+[debug][iter 30] penalizedObjective=1.74042 makespan=9901.31 totalViolation=0.186559 (Q=0, D=0, TW=0.155796, W=0.0307628) unassigned=0 feasible=NO
+[debug][iter 31] penalizedObjective=1.97757 makespan=10608.2 totalViolation=0.275148 (Q=0, D=0, TW=0.247531, W=0.027617) unassigned=0 feasible=NO
+[debug][iter 32] penalizedObjective=1.97757 makespan=10608.2 totalViolation=0.275148 (Q=0, D=0, TW=0.247531, W=0.027617) unassigned=0 feasible=NO
+[debug][iter 33] penalizedObjective=1.97757 makespan=10608.2 totalViolation=0.275148 (Q=0, D=0, TW=0.247531, W=0.027617) unassigned=0 feasible=NO
+[debug][iter 34] penalizedObjective=1.83237 makespan=10148.4 totalViolation=0.223557 (Q=0, D=0, TW=0.174879, W=0.0486786) unassigned=0 feasible=NO
+[debug][iter 35] penalizedObjective=1.60742 makespan=9098.28 totalViolation=0.176862 (Q=0, D=0, TW=0.141783, W=0.0350789) unassigned=0 feasible=NO
+[debug][iter 36] penalizedObjective=1.60742 makespan=9098.28 totalViolation=0.176862 (Q=0, D=0, TW=0.141783, W=0.0350789) unassigned=0 feasible=NO
+[debug][iter 37] penalizedObjective=1.49088 makespan=8770.48 totalViolation=0.131408 (Q=0, D=0, TW=0.0954595, W=0.0359489) unassigned=0 feasible=NO
+[debug][iter 38] penalizedObjective=1.47254 makespan=8770.48 totalViolation=0.119182 (Q=0, D=0, TW=0.0832328, W=0.0359489) unassigned=0 feasible=NO
+[debug][iter 39] penalizedObjective=1.38752 makespan=8587.08 totalViolation=0.0805406 (Q=0, D=0, TW=0.077028, W=0.0035126) unassigned=0 feasible=NO
+[debug][iter 40] penalizedObjective=1.25484 makespan=7772.48 totalViolation=0.0721942 (Q=0, D=0, TW=0.0721942, W=0) unassigned=0 feasible=NO
+[debug][iter 41] penalizedObjective=1.51316 makespan=8176.54 totalViolation=0.136448 (Q=0, D=0, TW=0.136448, W=0) unassigned=0 feasible=NO
+[debug][iter 42] penalizedObjective=1.51316 makespan=8176.54 totalViolation=0.136448 (Q=0, D=0, TW=0.136448, W=0) unassigned=0 feasible=NO
+[debug][iter 43] penalizedObjective=1.71938 makespan=8622.76 totalViolation=0.198844 (Q=0, D=0, TW=0.194337, W=0.00450654) unassigned=0 feasible=NO
+[debug][iter 44] penalizedObjective=1.71893 makespan=8632.27 totalViolation=0.198021 (Q=0, D=0, TW=0.19325, W=0.00477077) unassigned=0 feasible=NO
+[debug][iter 45] penalizedObjective=1.89 makespan=8640.54 totalViolation=0.27351 (Q=0, D=0, TW=0.268512, W=0.00499765) unassigned=0 feasible=NO
+[debug][iter 46] penalizedObjective=1.89 makespan=8640.54 totalViolation=0.27351 (Q=0, D=0, TW=0.268512, W=0.00499765) unassigned=0 feasible=NO
+[debug][iter 47] penalizedObjective=1.68177 makespan=8028.32 totalViolation=0.221105 (Q=0, D=0, TW=0.206635, W=0.0144703) unassigned=0 feasible=NO
+[debug][iter 48] penalizedObjective=1.65154 makespan=8136.97 totalViolation=0.200545 (Q=0, D=0, TW=0.183057, W=0.0174884) unassigned=0 feasible=NO
+[debug][iter 49] penalizedObjective=2.3999 makespan=10623.1 totalViolation=0.37015 (Q=0, D=0, TW=0.27232, W=0.0978298) unassigned=0 feasible=NO
+[debug][iter 50] penalizedObjective=2.94757 makespan=10806.7 totalViolation=0.601526 (Q=0, D=0, TW=0.359803, W=0.241724) unassigned=0 feasible=NO
+[debug][iter 51] penalizedObjective=2.62774 makespan=10691.3 totalViolation=0.466948 (Q=0, D=0, TW=0.234844, W=0.232103) unassigned=0 feasible=NO
+[debug][iter 52] penalizedObjective=2.62774 makespan=10691.3 totalViolation=0.466948 (Q=0, D=0, TW=0.234844, W=0.232103) unassigned=0 feasible=NO
+[debug][iter 53] penalizedObjective=2.62774 makespan=10691.3 totalViolation=0.466948 (Q=0, D=0, TW=0.234844, W=0.232103) unassigned=0 feasible=NO
+[debug][iter 54] penalizedObjective=1.94922 makespan=9039.81 totalViolation=0.273653 (Q=0, D=0, TW=0.168166, W=0.105487) unassigned=0 feasible=NO
+[debug][iter 55] penalizedObjective=1.19771 makespan=7362.18 totalViolation=0.0496387 (Q=0, D=0, TW=0.0316289, W=0.0180098) unassigned=0 feasible=NO
+[debug][iter 56] penalizedObjective=0.958484 makespan=6497.58 totalViolation=0 (Q=0, D=0, TW=0, W=0) unassigned=0 feasible=YES
+[debug][iter 57] penalizedObjective=1.31945 makespan=6488.47 totalViolation=0.161026 (Q=0, D=0, TW=0, W=0.161026) unassigned=0 feasible=NO
+[debug][iter 58] penalizedObjective=1.50795 makespan=6488.91 totalViolation=0.244777 (Q=0, D=0, TW=0.0837027, W=0.161074) unassigned=0 feasible=NO
+[debug][iter 59] penalizedObjective=1.50795 makespan=6488.91 totalViolation=0.244777 (Q=0, D=0, TW=0.0837027, W=0.161074) unassigned=0 feasible=NO
+[debug][iter 60] penalizedObjective=1.50795 makespan=6488.91 totalViolation=0.244777 (Q=0, D=0, TW=0.0837027, W=0.161074) unassigned=0 feasible=NO
+[debug][iter 61] penalizedObjective=1.8134 makespan=6515.2 totalViolation=0.252539 (Q=0, D=0, TW=0.0885431, W=0.163996) unassigned=0 feasible=NO
+[debug][iter 62] penalizedObjective=1.8134 makespan=6515.2 totalViolation=0.252539 (Q=0, D=0, TW=0.0885431, W=0.163996) unassigned=0 feasible=NO
+[debug][iter 63] penalizedObjective=1.71575 makespan=7906.3 totalViolation=0.162804 (Q=0, D=0, TW=0.111955, W=0.0508488) unassigned=0 feasible=NO
+[debug][iter 64] penalizedObjective=1.76381 makespan=7953.22 totalViolation=0.174991 (Q=0, D=0, TW=0.174991, W=0) unassigned=0 feasible=NO
+[debug][iter 65] penalizedObjective=1.76381 makespan=7953.22 totalViolation=0.174991 (Q=0, D=0, TW=0.174991, W=0) unassigned=0 feasible=NO
+[debug][iter 66] penalizedObjective=1.59358 makespan=7951.34 totalViolation=0.124636 (Q=0, D=0, TW=0.124636, W=0) unassigned=0 feasible=NO
+[debug][iter 67] penalizedObjective=1.49794 makespan=7663.59 totalViolation=0.108875 (Q=0, D=0, TW=0.108875, W=0) unassigned=0 feasible=NO
+[debug][iter 68] penalizedObjective=1.48804 makespan=7635.05 totalViolation=0.107191 (Q=0, D=0, TW=0.107191, W=0) unassigned=0 feasible=NO
+[debug][iter 69] penalizedObjective=1.86367 makespan=8319.68 totalViolation=0.188564 (Q=0, D=0, TW=0.184058, W=0.00450654) unassigned=0 feasible=NO
+[debug][iter 70] penalizedObjective=1.86367 makespan=8319.68 totalViolation=0.188564 (Q=0, D=0, TW=0.184058, W=0.00450654) unassigned=0 feasible=NO
+[debug][iter 71] penalizedObjective=1.86367 makespan=8319.68 totalViolation=0.188564 (Q=0, D=0, TW=0.184058, W=0.00450654) unassigned=0 feasible=NO
+[debug][iter 72] penalizedObjective=2.43924 makespan=9389.7 totalViolation=0.312334 (Q=0, D=0, TW=0.243566, W=0.0687682) unassigned=0 feasible=NO
+[debug][iter 73] penalizedObjective=2.27198 makespan=9389.7 totalViolation=0.262776 (Q=0, D=0, TW=0.2431, W=0.0196755) unassigned=0 feasible=NO
+[debug][iter 74] penalizedObjective=2.27681 makespan=9418.24 totalViolation=0.262959 (Q=0, D=0, TW=0.241698, W=0.0212611) unassigned=0 feasible=NO
+[debug][iter 75] penalizedObjective=2.27681 makespan=9418.24 totalViolation=0.262959 (Q=0, D=0, TW=0.241698, W=0.0212611) unassigned=0 feasible=NO
+[debug][iter 76] penalizedObjective=2.31832 makespan=9823.84 totalViolation=0.25753 (Q=0, D=0, TW=0.236269, W=0.0212611) unassigned=0 feasible=NO
+[debug][iter 77] penalizedObjective=2.31832 makespan=9823.84 totalViolation=0.25753 (Q=0, D=0, TW=0.236269, W=0.0212611) unassigned=0 feasible=NO
+[debug][iter 78] penalizedObjective=2.31832 makespan=9823.84 totalViolation=0.25753 (Q=0, D=0, TW=0.236269, W=0.0212611) unassigned=0 feasible=NO
+[debug][iter 79] penalizedObjective=2.34977 makespan=10334.3 totalViolation=0.244541 (Q=0, D=0, TW=0.228116, W=0.0164248) unassigned=0 feasible=NO
+[debug][iter 80] penalizedObjective=2.32914 makespan=10815.4 totalViolation=0.217396 (Q=0, D=0, TW=0.20754, W=0.00985536) unassigned=0 feasible=NO
+[debug][iter 81] penalizedObjective=2.06135 makespan=8948.42 totalViolation=0.146436 (Q=0, D=0, TW=0.146436, W=0) unassigned=0 feasible=NO
+[debug][iter 82] penalizedObjective=1.81597 makespan=7588.37 totalViolation=0.137597 (Q=0, D=0, TW=0.137597, W=0) unassigned=0 feasible=NO
+[debug][iter 83] penalizedObjective=1.70306 makespan=7588.12 totalViolation=0.1153 (Q=0, D=0, TW=0.1153, W=0) unassigned=0 feasible=NO
+[debug][iter 84] penalizedObjective=1.24601 makespan=6794.57 totalViolation=0.0481426 (Q=0, D=0, TW=0.0481426, W=0) unassigned=0 feasible=NO
+[debug][iter 85] penalizedObjective=1.12389 makespan=6969.65 totalViolation=0.0189175 (Q=0, D=0, TW=0.0189175, W=0) unassigned=0 feasible=NO
+[debug][iter 86] penalizedObjective=1.33236 makespan=7375.24 totalViolation=0.0482784 (Q=0, D=0, TW=0.0482784, W=0) unassigned=0 feasible=NO
+[debug][iter 87] penalizedObjective=1.16118 makespan=6994.09 totalViolation=0.0255716 (Q=0, D=0, TW=0.0255716, W=0) unassigned=0 feasible=NO
+[debug][iter 88] penalizedObjective=1.16118 makespan=6994.09 totalViolation=0.0255716 (Q=0, D=0, TW=0.0255716, W=0) unassigned=0 feasible=NO
+[debug][iter 89] penalizedObjective=1.12389 makespan=6969.65 totalViolation=0.0189175 (Q=0, D=0, TW=0.0189175, W=0) unassigned=0 feasible=NO
+[debug][iter 90] penalizedObjective=1.30206 makespan=7384.36 totalViolation=0.0420279 (Q=0, D=0, TW=0.0420279, W=0) unassigned=0 feasible=NO
+[debug][iter 91] penalizedObjective=1.28933 makespan=7355.83 totalViolation=0.0403439 (Q=0, D=0, TW=0.0403439, W=0) unassigned=0 feasible=NO
+[debug][iter 92] penalizedObjective=1.74551 makespan=8040.46 totalViolation=0.110506 (Q=0, D=0, TW=0.110506, W=0) unassigned=0 feasible=NO
+[debug][iter 93] penalizedObjective=2.08138 makespan=9031.17 totalViolation=0.151818 (Q=0, D=0, TW=0.140312, W=0.0115059) unassigned=0 feasible=NO
+[debug][iter 94] penalizedObjective=2.44038 makespan=9048.95 totalViolation=0.223824 (Q=0, D=0, TW=0.207481, W=0.0163424) unassigned=0 feasible=NO
+[debug][iter 95] penalizedObjective=2.53853 makespan=9578.82 totalViolation=0.233322 (Q=0, D=0, TW=0.200333, W=0.0329893) unassigned=0 feasible=NO
+[debug][iter 96] penalizedObjective=2.3681 makespan=9407.53 totalViolation=0.206009 (Q=0, D=0, TW=0.168936, W=0.037073) unassigned=0 feasible=NO
+[debug][iter 97] penalizedObjective=1.94735 makespan=8673.1 totalViolation=0.143993 (Q=0, D=0, TW=0.107835, W=0.0361578) unassigned=0 feasible=NO
+[debug][iter 98] penalizedObjective=2.29255 makespan=9930.64 totalViolation=0.163486 (Q=0, D=0, TW=0.163486, W=0) unassigned=0 feasible=NO
+[debug][iter 99] penalizedObjective=2.29255 makespan=9930.64 totalViolation=0.163486 (Q=0, D=0, TW=0.163486, W=0) unassigned=0 feasible=NO
+[debug][iter 100] penalizedObjective=2.09967 makespan=9844.61 totalViolation=0.127893 (Q=0, D=0, TW=0.127893, W=0) unassigned=0 feasible=NO
+[debug][iter 101] penalizedObjective=2.60158 makespan=9784.94 totalViolation=0.152515 (Q=0, D=0, TW=0.152515, W=0) unassigned=0 feasible=NO
+[debug][iter 102] penalizedObjective=2.60158 makespan=9784.94 totalViolation=0.152515 (Q=0, D=0, TW=0.152515, W=0) unassigned=0 feasible=NO
+[debug][iter 103] penalizedObjective=1.90269 makespan=8006 totalViolation=0.0950377 (Q=0, D=0, TW=0.0950377, W=0) unassigned=0 feasible=NO
+[debug][iter 104] penalizedObjective=1.96898 makespan=8155.88 totalViolation=0.100855 (Q=0, D=0, TW=0.100855, W=0) unassigned=0 feasible=NO
+[debug][iter 105] penalizedObjective=1.85266 makespan=8853.9 totalViolation=0.0719784 (Q=0, D=0, TW=0.0719784, W=0) unassigned=0 feasible=NO
+[debug][iter 106] penalizedObjective=2.25227 makespan=8897.96 totalViolation=0.123746 (Q=0, D=0, TW=0.123746, W=0) unassigned=0 feasible=NO
+[debug][iter 107] penalizedObjective=2.25227 makespan=8897.96 totalViolation=0.123746 (Q=0, D=0, TW=0.123746, W=0) unassigned=0 feasible=NO
+[debug][iter 108] penalizedObjective=1.90698 makespan=7537.91 totalViolation=0.105961 (Q=0, D=0, TW=0.103683, W=0.00227775) unassigned=0 feasible=NO
+[debug][iter 109] penalizedObjective=2.24432 makespan=8504.18 totalViolation=0.146526 (Q=0, D=0, TW=0.117407, W=0.0291186) unassigned=0 feasible=NO
+[debug][iter 110] penalizedObjective=2.27658 makespan=8527.36 totalViolation=0.150324 (Q=0, D=0, TW=0.121205, W=0.0291186) unassigned=0 feasible=NO
+[debug][iter 111] penalizedObjective=2.27658 makespan=8527.36 totalViolation=0.150324 (Q=0, D=0, TW=0.121205, W=0.0291186) unassigned=0 feasible=NO
+[debug][iter 112] penalizedObjective=3.1407 makespan=8527.8 totalViolation=0.264115 (Q=0, D=0, TW=0.234984, W=0.0291306) unassigned=0 feasible=NO
+[debug][iter 113] penalizedObjective=3.67996 makespan=9077.92 totalViolation=0.324442 (Q=0, D=0, TW=0.295311, W=0.0291306) unassigned=0 feasible=NO
+[debug][iter 114] penalizedObjective=3.67996 makespan=9077.92 totalViolation=0.324442 (Q=0, D=0, TW=0.295311, W=0.0291306) unassigned=0 feasible=NO
+[debug][iter 115] penalizedObjective=3.225 makespan=8605.22 totalViolation=0.267027 (Q=0, D=0, TW=0.24993, W=0.0170971) unassigned=0 feasible=NO
+[debug][iter 116] penalizedObjective=3.20057 makespan=8716.85 totalViolation=0.265087 (Q=0, D=0, TW=0.241788, W=0.0232993) unassigned=0 feasible=NO
+[debug][iter 117] penalizedObjective=3.14596 makespan=8707.73 totalViolation=0.257792 (Q=0, D=0, TW=0.234999, W=0.0227926) unassigned=0 feasible=NO
+[debug][iter 118] penalizedObjective=2.36848 makespan=8342.5 totalViolation=0.154675 (Q=0, D=0, TW=0.145973, W=0.00870215) unassigned=0 feasible=NO
+[debug][iter 119] penalizedObjective=2.36848 makespan=8342.5 totalViolation=0.154675 (Q=0, D=0, TW=0.145973, W=0.00870215) unassigned=0 feasible=NO
+[debug][iter 120] penalizedObjective=1.45174 makespan=7480.02 totalViolation=0.0538279 (Q=0, D=0, TW=0.0395063, W=0.0143216) unassigned=0 feasible=NO
+[debug][iter 121] penalizedObjective=2.36541 makespan=7923.33 totalViolation=0.111175 (Q=0, D=0, TW=0.102473, W=0.00870215) unassigned=0 feasible=NO
+[debug][iter 122] penalizedObjective=2.43432 makespan=7805.49 totalViolation=0.116448 (Q=0, D=0, TW=0.111019, W=0.00542883) unassigned=0 feasible=NO
+[debug][iter 123] penalizedObjective=2.7657 makespan=7978.55 totalViolation=0.146682 (Q=0, D=0, TW=0.136446, W=0.0102359) unassigned=0 feasible=NO
+[debug][iter 124] penalizedObjective=4.20276 makespan=9028.81 totalViolation=0.264005 (Q=0, D=0, TW=0.247001, W=0.0170036) unassigned=0 feasible=NO
+[debug][iter 125] penalizedObjective=5.0374 makespan=9726.21 totalViolation=0.34839 (Q=0, D=0, TW=0.302763, W=0.0456273) unassigned=0 feasible=NO
+[debug][iter 126] penalizedObjective=5.0374 makespan=9726.21 totalViolation=0.34839 (Q=0, D=0, TW=0.302763, W=0.0456273) unassigned=0 feasible=NO
+[debug][iter 127] penalizedObjective=4.40133 makespan=9453.27 totalViolation=0.284661 (Q=0, D=0, TW=0.255266, W=0.029395) unassigned=0 feasible=NO
+[debug][iter 128] penalizedObjective=3.82379 makespan=8662.87 totalViolation=0.223508 (Q=0, D=0, TW=0.223508, W=0) unassigned=0 feasible=NO
+[debug][iter 129] penalizedObjective=2.61013 makespan=7772.48 totalViolation=0.15939 (Q=0, D=0, TW=0.115479, W=0.0439114) unassigned=0 feasible=NO
+[debug][iter 130] penalizedObjective=2.94994 makespan=8587.08 totalViolation=0.212992 (Q=0, D=0, TW=0.120313, W=0.0926791) unassigned=0 feasible=NO
+[debug][iter 131] penalizedObjective=3.87901 makespan=8988 totalViolation=0.264317 (Q=0, D=0, TW=0.207231, W=0.0570866) unassigned=0 feasible=NO
+[debug][iter 132] penalizedObjective=5.07689 makespan=8978.89 totalViolation=0.621557 (Q=0, D=0, TW=0.206424, W=0.415132) unassigned=0 feasible=NO
+[debug][iter 133] penalizedObjective=5.80031 makespan=9469.12 totalViolation=0.725974 (Q=0, D=0, TW=0.243689, W=0.482285) unassigned=0 feasible=NO
+[debug][iter 134] penalizedObjective=6.28292 makespan=9721.22 totalViolation=0.758202 (Q=0, D=0, TW=0.285689, W=0.472513) unassigned=0 feasible=NO
+[debug][iter 135] penalizedObjective=6.28292 makespan=9721.22 totalViolation=0.758202 (Q=0, D=0, TW=0.285689, W=0.472513) unassigned=0 feasible=NO
+[debug][iter 136] penalizedObjective=5.95186 makespan=10675.7 totalViolation=0.584954 (Q=0, D=0, TW=0.299769, W=0.285186) unassigned=0 feasible=NO
+[debug][iter 137] penalizedObjective=6.19125 makespan=10698.9 totalViolation=0.607936 (Q=0, D=0, TW=0.319531, W=0.288405) unassigned=0 feasible=NO
+[debug][iter 138] penalizedObjective=5.15772 makespan=9496.97 totalViolation=0.392541 (Q=0, D=0, TW=0.303402, W=0.0891397) unassigned=0 feasible=NO
+[debug][iter 139] penalizedObjective=8.06625 makespan=11364 totalViolation=0.718653 (Q=0, D=0, TW=0.494591, W=0.224062) unassigned=0 feasible=NO
+[debug][iter 140] penalizedObjective=6.51054 makespan=11203.7 totalViolation=0.58415 (Q=0, D=0, TW=0.360088, W=0.224062) unassigned=0 feasible=NO
+[debug][iter 141] penalizedObjective=9.84176 makespan=11429.5 totalViolation=0.572437 (Q=0, D=0, TW=0.437295, W=0.135142) unassigned=0 feasible=NO
+[debug][iter 142] penalizedObjective=11.4673 makespan=12512.7 totalViolation=0.742911 (Q=0, D=0, TW=0.487421, W=0.25549) unassigned=0 feasible=NO
+[debug][iter 143] penalizedObjective=16.5018 makespan=14952.7 totalViolation=1.15839 (Q=0, D=0, TW=0.701275, W=0.457118) unassigned=0 feasible=NO
+[debug][iter 144] penalizedObjective=11.4673 makespan=12512.7 totalViolation=0.742911 (Q=0, D=0, TW=0.487421, W=0.25549) unassigned=0 feasible=NO
+[debug][iter 145] penalizedObjective=11.4673 makespan=12512.7 totalViolation=0.742911 (Q=0, D=0, TW=0.487421, W=0.25549) unassigned=0 feasible=NO
+[debug][iter 146] penalizedObjective=10.8984 makespan=11277 totalViolation=0.848665 (Q=0, D=0, TW=0.410738, W=0.437927) unassigned=0 feasible=NO
+[debug][iter 147] penalizedObjective=10.8984 makespan=11277 totalViolation=0.848665 (Q=0, D=0, TW=0.410738, W=0.437927) unassigned=0 feasible=NO
+[debug][iter 148] penalizedObjective=4.43636 makespan=7544.03 totalViolation=0.382293 (Q=0, D=0, TW=0.115454, W=0.266839) unassigned=0 feasible=NO
+[debug][iter 149] penalizedObjective=3.48528 makespan=7493.85 totalViolation=0.334088 (Q=0, D=0, TW=0.0572637, W=0.276825) unassigned=0 feasible=NO
+[debug][iter 150] penalizedObjective=3.48528 makespan=7493.85 totalViolation=0.334088 (Q=0, D=0, TW=0.0572637, W=0.276825) unassigned=0 feasible=NO
+[debug][iter 151] penalizedObjective=2.78317 makespan=8331.96 totalViolation=0.15121 (Q=0, D=0, TW=0.0655879, W=0.0856223) unassigned=0 feasible=NO
+[debug][iter 152] penalizedObjective=2.22792 makespan=7974.92 totalViolation=0.0973121 (Q=0, D=0, TW=0.0464811, W=0.050831) unassigned=0 feasible=NO
+[debug][iter 153] penalizedObjective=2.22792 makespan=7974.92 totalViolation=0.0973121 (Q=0, D=0, TW=0.0464811, W=0.050831) unassigned=0 feasible=NO
+[debug][iter 154] penalizedObjective=2.22792 makespan=7974.92 totalViolation=0.0973121 (Q=0, D=0, TW=0.0464811, W=0.050831) unassigned=0 feasible=NO
+[debug][iter 155] penalizedObjective=1.70726 makespan=7198.56 totalViolation=0.0377723 (Q=0, D=0, TW=0.0377723, W=0) unassigned=0 feasible=NO
+[debug][iter 156] penalizedObjective=2.41435 makespan=8579.54 totalViolation=0.0780621 (Q=0, D=0, TW=0.0626739, W=0.0153882) unassigned=0 feasible=NO
+[debug][iter 157] penalizedObjective=3.30333 makespan=9022.81 totalViolation=0.126265 (Q=0, D=0, TW=0.110877, W=0.0153882) unassigned=0 feasible=NO
+[debug][iter 158] penalizedObjective=4.32739 makespan=8969.11 totalViolation=0.200135 (Q=0, D=0, TW=0.165604, W=0.0345308) unassigned=0 feasible=NO
+[debug][iter 159] penalizedObjective=4.32739 makespan=8969.11 totalViolation=0.200135 (Q=0, D=0, TW=0.165604, W=0.0345308) unassigned=0 feasible=NO
+[debug][iter 160] penalizedObjective=4.22005 makespan=8969.11 totalViolation=0.193853 (Q=0, D=0, TW=0.159322, W=0.0345308) unassigned=0 feasible=NO
+[debug][iter 161] penalizedObjective=5.96407 makespan=8970.37 totalViolation=0.201017 (Q=0, D=0, TW=0.172681, W=0.0283359) unassigned=0 feasible=NO
+[debug][iter 162] penalizedObjective=5.24148 makespan=8815.16 totalViolation=0.173938 (Q=0, D=0, TW=0.145287, W=0.0286502) unassigned=0 feasible=NO
+[debug][iter 163] penalizedObjective=5.3411 makespan=9303.76 totalViolation=0.194114 (Q=0, D=0, TW=0.13832, W=0.0557948) unassigned=0 feasible=NO
+[debug][iter 164] penalizedObjective=2.35876 makespan=7586.71 totalViolation=0.066852 (Q=0, D=0, TW=0.0405849, W=0.0262671) unassigned=0 feasible=NO
+[debug][iter 165] penalizedObjective=2.01158 makespan=7571.39 totalViolation=0.0527948 (Q=0, D=0, TW=0.0273788, W=0.025416) unassigned=0 feasible=NO
+[debug][iter 166] penalizedObjective=2.35876 makespan=7586.71 totalViolation=0.066852 (Q=0, D=0, TW=0.0405849, W=0.0262671) unassigned=0 feasible=NO
+[debug][iter 167] penalizedObjective=0.954274 makespan=6469.04 totalViolation=0 (Q=0, D=0, TW=0, W=0) unassigned=0 feasible=YES
+[debug][iter 168] penalizedObjective=3.83427 makespan=7529.66 totalViolation=0.106268 (Q=0, D=0, TW=0.106268, W=0) unassigned=0 feasible=NO
+[debug][iter 169] penalizedObjective=9.14255 makespan=10244.6 totalViolation=0.32341 (Q=0, D=0, TW=0.286964, W=0.0364468) unassigned=0 feasible=NO
+[debug][iter 170] penalizedObjective=8.70457 makespan=10272 totalViolation=0.313351 (Q=0, D=0, TW=0.266691, W=0.04666) unassigned=0 feasible=NO
+[debug][iter 171] penalizedObjective=7.8468 makespan=9734.2 totalViolation=0.364691 (Q=0, D=0, TW=0.201911, W=0.16278) unassigned=0 feasible=NO
+[debug][iter 172] penalizedObjective=7.8468 makespan=9734.2 totalViolation=0.364691 (Q=0, D=0, TW=0.201911, W=0.16278) unassigned=0 feasible=NO
+[debug][iter 173] penalizedObjective=9.10223 makespan=11094.3 totalViolation=0.317571 (Q=0, D=0, TW=0.280237, W=0.0373336) unassigned=0 feasible=NO
+[debug][iter 174] penalizedObjective=10.2464 makespan=11488.1 totalViolation=0.363563 (Q=0, D=0, TW=0.32109, W=0.0424727) unassigned=0 feasible=NO
+[debug][iter 175] penalizedObjective=10.2464 makespan=11488.1 totalViolation=0.363563 (Q=0, D=0, TW=0.32109, W=0.0424727) unassigned=0 feasible=NO
+[debug][iter 176] penalizedObjective=8.00801 makespan=9786.17 totalViolation=0.279269 (Q=0, D=0, TW=0.246392, W=0.0328775) unassigned=0 feasible=NO
+[debug][iter 177] penalizedObjective=7.01921 makespan=9128.37 totalViolation=0.230972 (Q=0, D=0, TW=0.217282, W=0.0136904) unassigned=0 feasible=NO
+[debug][iter 178] penalizedObjective=7.76237 makespan=9206.98 totalViolation=0.277323 (Q=0, D=0, TW=0.238329, W=0.0389941) unassigned=0 feasible=NO
+[debug][iter 179] penalizedObjective=7.60558 makespan=9225.76 totalViolation=0.298539 (Q=0, D=0, TW=0.220549, W=0.0779904) unassigned=0 feasible=NO
+[debug][iter 180] penalizedObjective=7.62647 makespan=9225.76 totalViolation=0.299354 (Q=0, D=0, TW=0.221364, W=0.0779904) unassigned=0 feasible=NO
+[debug][iter 181] penalizedObjective=7.7927 makespan=8583.9 totalViolation=0.197591 (Q=0, D=0, TW=0.158053, W=0.0395383) unassigned=0 feasible=NO
+[debug][iter 182] penalizedObjective=4.51993 makespan=7866.53 totalViolation=0.101283 (Q=0, D=0, TW=0.0815381, W=0.019745) unassigned=0 feasible=NO
+[debug][iter 183] penalizedObjective=4.76512 makespan=7550.65 totalViolation=0.0949785 (Q=0, D=0, TW=0.0949785, W=0) unassigned=0 feasible=NO
+[debug][iter 184] penalizedObjective=4.76512 makespan=7550.65 totalViolation=0.0949785 (Q=0, D=0, TW=0.0949785, W=0) unassigned=0 feasible=NO
+[debug][iter 185] penalizedObjective=4.95721 makespan=8313.05 totalViolation=0.105096 (Q=0, D=0, TW=0.0936618, W=0.0114338) unassigned=0 feasible=NO
+[debug][iter 186] penalizedObjective=4.95721 makespan=8313.05 totalViolation=0.105096 (Q=0, D=0, TW=0.0936618, W=0.0114338) unassigned=0 feasible=NO
+[debug][iter 187] penalizedObjective=3.43967 makespan=7505.16 totalViolation=0.0767013 (Q=0, D=0, TW=0.0539271, W=0.0227742) unassigned=0 feasible=NO
+[debug][iter 188] penalizedObjective=4.93503 makespan=7505.16 totalViolation=0.104593 (Q=0, D=0, TW=0.0974591, W=0.00713376) unassigned=0 feasible=NO
+[debug][iter 189] penalizedObjective=4.93503 makespan=7505.16 totalViolation=0.104593 (Q=0, D=0, TW=0.0974591, W=0.00713376) unassigned=0 feasible=NO
+[debug][iter 190] penalizedObjective=4.23005 makespan=7561.62 totalViolation=0.0871417 (Q=0, D=0, TW=0.0784395, W=0.00870215) unassigned=0 feasible=NO
+[debug][iter 191] penalizedObjective=8.34028 makespan=8609.67 totalViolation=0.190037 (Q=0, D=0, TW=0.181335, W=0.00870215) unassigned=0 feasible=NO
+[debug][iter 192] penalizedObjective=8.34028 makespan=8609.67 totalViolation=0.190037 (Q=0, D=0, TW=0.181335, W=0.00870215) unassigned=0 feasible=NO
+[debug][iter 193] penalizedObjective=4.78603 makespan=7792.37 totalViolation=0.100719 (Q=0, D=0, TW=0.0920166, W=0.00870215) unassigned=0 feasible=NO
+[debug][iter 194] penalizedObjective=4.78603 makespan=7792.37 totalViolation=0.100719 (Q=0, D=0, TW=0.0920166, W=0.00870215) unassigned=0 feasible=NO
+[debug][iter 195] penalizedObjective=13.0017 makespan=9767.15 totalViolation=0.327815 (Q=0, D=0, TW=0.289321, W=0.0384935) unassigned=0 feasible=NO
+[debug][iter 196] penalizedObjective=13.0017 makespan=9767.15 totalViolation=0.327815 (Q=0, D=0, TW=0.289321, W=0.0384935) unassigned=0 feasible=NO
+[debug][iter 197] penalizedObjective=7.44433 makespan=8185.9 totalViolation=0.178273 (Q=0, D=0, TW=0.15548, W=0.0227926) unassigned=0 feasible=NO
+[debug][iter 198] penalizedObjective=4.13635 makespan=7820.66 totalViolation=0.0837104 (Q=0, D=0, TW=0.0750082, W=0.00870215) unassigned=0 feasible=NO
+[debug][iter 199] penalizedObjective=2.76973 makespan=7480.02 totalViolation=0.0537951 (Q=0, D=0, TW=0.0389449, W=0.0148502) unassigned=0 feasible=NO
+[debug][iter 200] penalizedObjective=5.12901 makespan=7904.31 totalViolation=0.109211 (Q=0, D=0, TW=0.100509, W=0.00870215) unassigned=0 feasible=NO
+[debug][iter 201] penalizedObjective=7.53001 makespan=7786.47 totalViolation=0.114483 (Q=0, D=0, TW=0.109055, W=0.00542883) unassigned=0 feasible=NO
+[debug][iter 202] penalizedObjective=9.12009 makespan=7959.52 totalViolation=0.144998 (Q=0, D=0, TW=0.134762, W=0.0102359) unassigned=0 feasible=NO
+[debug][iter 203] penalizedObjective=7.93686 makespan=7792.92 totalViolation=0.128347 (Q=0, D=0, TW=0.11322, W=0.015127) unassigned=0 feasible=NO
+[debug][iter 204] penalizedObjective=5.23829 makespan=7056.54 totalViolation=0.0727886 (Q=0, D=0, TW=0.0727886, W=0) unassigned=0 feasible=NO
+[debug][iter 205] penalizedObjective=13.1905 makespan=8117.16 totalViolation=0.207979 (Q=0, D=0, TW=0.207979, W=0) unassigned=0 feasible=NO
+[debug][iter 206] penalizedObjective=18.2378 makespan=9253.06 totalViolation=0.345214 (Q=0, D=0, TW=0.270449, W=0.0747655) unassigned=0 feasible=NO
+[debug][iter 207] penalizedObjective=17.5556 makespan=9054.8 totalViolation=0.295905 (Q=0, D=0, TW=0.275118, W=0.0207866) unassigned=0 feasible=NO
+[debug][iter 208] penalizedObjective=17.8817 makespan=9804.3 totalViolation=0.294215 (Q=0, D=0, TW=0.281141, W=0.0130746) unassigned=0 feasible=NO
+[debug][iter 209] penalizedObjective=18.792 makespan=10133.2 totalViolation=0.321043 (Q=0, D=0, TW=0.291084, W=0.0299594) unassigned=0 feasible=NO
+[debug][iter 210] penalizedObjective=19.0464 makespan=10435.1 totalViolation=0.324682 (Q=0, D=0, TW=0.294723, W=0.0299594) unassigned=0 feasible=NO
+[debug][iter 211] penalizedObjective=17.3721 makespan=9617.64 totalViolation=0.337635 (Q=0, D=0, TW=0.250981, W=0.0866544) unassigned=0 feasible=NO
+[debug][iter 212] penalizedObjective=16.0649 makespan=9531.34 totalViolation=0.348886 (Q=0, D=0, TW=0.214342, W=0.134544) unassigned=0 feasible=NO
+[debug][iter 213] penalizedObjective=16.0649 makespan=9531.34 totalViolation=0.348886 (Q=0, D=0, TW=0.214342, W=0.134544) unassigned=0 feasible=NO
+[debug][iter 214] penalizedObjective=24.5308 makespan=10248.7 totalViolation=0.52477 (Q=0, D=0, TW=0.346305, W=0.178465) unassigned=0 feasible=NO
+[debug][iter 215] penalizedObjective=20.7969 makespan=9705.57 totalViolation=0.466066 (Q=0, D=0, TW=0.280981, W=0.185085) unassigned=0 feasible=NO
+[debug][iter 216] penalizedObjective=11.8222 makespan=7857.03 totalViolation=0.188673 (Q=0, D=0, TW=0.183334, W=0.00533901) unassigned=0 feasible=NO
+[debug][iter 217] penalizedObjective=16.0156 makespan=8719.76 totalViolation=0.283252 (Q=0, D=0, TW=0.243714, W=0.0395383) unassigned=0 feasible=NO
+[debug][iter 218] penalizedObjective=19.7993 makespan=9625.23 totalViolation=0.453013 (Q=0, D=0, TW=0.262186, W=0.190827) unassigned=0 feasible=NO
+[debug][iter 219] penalizedObjective=16.8836 makespan=10054.1 totalViolation=0.294384 (Q=0, D=0, TW=0.255567, W=0.0388172) unassigned=0 feasible=NO
+[debug][iter 220] penalizedObjective=16.6182 makespan=9994.28 totalViolation=0.332671 (Q=0, D=0, TW=0.233122, W=0.0995495) unassigned=0 feasible=NO
+[debug][iter 221] penalizedObjective=28.0834 makespan=10167.3 totalViolation=0.364504 (Q=0, D=0, TW=0.283261, W=0.0812435) unassigned=0 feasible=NO
+[debug][iter 222] penalizedObjective=23.4607 makespan=10167.3 totalViolation=0.311062 (Q=0, D=0, TW=0.229818, W=0.0812435) unassigned=0 feasible=NO
+[debug][iter 223] penalizedObjective=23.4794 makespan=10167.3 totalViolation=0.326712 (Q=0, D=0, TW=0.223536, W=0.103176) unassigned=0 feasible=NO
+[debug][iter 224] penalizedObjective=13.7044 makespan=8941.14 totalViolation=0.162192 (Q=0, D=0, TW=0.135187, W=0.0270048) unassigned=0 feasible=NO
+[debug][iter 225] penalizedObjective=13.4903 makespan=8538.57 totalViolation=0.181259 (Q=0, D=0, TW=0.124618, W=0.0566409) unassigned=0 feasible=NO
+[debug][iter 226] penalizedObjective=6.79682 makespan=7844.43 totalViolation=0.0811766 (Q=0, D=0, TW=0.0584733, W=0.0227033) unassigned=0 feasible=NO
+[debug][iter 227] penalizedObjective=14.2438 makespan=8679.13 totalViolation=0.222258 (Q=0, D=0, TW=0.119393, W=0.102865) unassigned=0 feasible=NO
+[debug][iter 228] penalizedObjective=20.3972 makespan=9786.18 totalViolation=0.288019 (Q=0, D=0, TW=0.190114, W=0.0979051) unassigned=0 feasible=NO
+[debug][iter 229] penalizedObjective=15.1216 makespan=9110.37 totalViolation=0.235391 (Q=0, D=0, TW=0.12724, W=0.108151) unassigned=0 feasible=NO
+[debug][iter 230] penalizedObjective=10.1966 makespan=8111.8 totalViolation=0.117812 (Q=0, D=0, TW=0.0982541, W=0.0195577) unassigned=0 feasible=NO
+[debug][iter 231] penalizedObjective=9.0921 makespan=7937.48 totalViolation=0.10534 (Q=0, D=0, TW=0.0857824, W=0.0195577) unassigned=0 feasible=NO
+[debug][iter 232] penalizedObjective=9.07601 makespan=8331.96 totalViolation=0.163105 (Q=0, D=0, TW=0.06024, W=0.102865) unassigned=0 feasible=NO
+[debug][iter 233] penalizedObjective=11.8124 makespan=8526.03 totalViolation=0.177669 (Q=0, D=0, TW=0.098593, W=0.0790762) unassigned=0 feasible=NO
+[debug][iter 234] penalizedObjective=11.8124 makespan=8526.03 totalViolation=0.177669 (Q=0, D=0, TW=0.098593, W=0.0790762) unassigned=0 feasible=NO
+[debug][iter 235] penalizedObjective=11.8124 makespan=8526.03 totalViolation=0.177669 (Q=0, D=0, TW=0.098593, W=0.0790762) unassigned=0 feasible=NO
+[debug][iter 236] penalizedObjective=14.9982 makespan=8716.87 totalViolation=0.163916 (Q=0, D=0, TW=0.15626, W=0.0076564) unassigned=0 feasible=NO
+[debug][iter 237] penalizedObjective=14.5793 makespan=7946.6 totalViolation=0.154999 (Q=0, D=0, TW=0.154999, W=0) unassigned=0 feasible=NO
+[debug][iter 238] penalizedObjective=18.2983 makespan=9942.96 totalViolation=0.218378 (Q=0, D=0, TW=0.184575, W=0.0338033) unassigned=0 feasible=NO
+[debug][iter 239] penalizedObjective=18.2983 makespan=9942.96 totalViolation=0.218378 (Q=0, D=0, TW=0.184575, W=0.0338033) unassigned=0 feasible=NO
+[debug][iter 240] penalizedObjective=29.4605 makespan=10636.9 totalViolation=0.386525 (Q=0, D=0, TW=0.295475, W=0.0910495) unassigned=0 feasible=NO
+[debug][iter 241] penalizedObjective=52.9575 makespan=9906.26 totalViolation=0.533459 (Q=0, D=0, TW=0.3394, W=0.194059) unassigned=0 feasible=NO
+[debug][iter 242] penalizedObjective=52.9575 makespan=9906.26 totalViolation=0.533459 (Q=0, D=0, TW=0.3394, W=0.194059) unassigned=0 feasible=NO
+[debug][iter 243] penalizedObjective=48.0231 makespan=9557.82 totalViolation=0.495373 (Q=0, D=0, TW=0.301955, W=0.193418) unassigned=0 feasible=NO
+[debug][iter 244] penalizedObjective=35.8928 makespan=8607.35 totalViolation=0.282889 (Q=0, D=0, TW=0.2601, W=0.0227891) unassigned=0 feasible=NO
+[debug][iter 245] penalizedObjective=28.8811 makespan=8657.54 totalViolation=0.212753 (Q=0, D=0, TW=0.212753, W=0) unassigned=0 feasible=NO
+[debug][iter 246] penalizedObjective=28.8811 makespan=8657.54 totalViolation=0.212753 (Q=0, D=0, TW=0.212753, W=0) unassigned=0 feasible=NO
+[debug][iter 247] penalizedObjective=30.818 makespan=9229.12 totalViolation=0.227032 (Q=0, D=0, TW=0.227032, W=0) unassigned=0 feasible=NO
+[debug][iter 248] penalizedObjective=28.8811 makespan=8657.54 totalViolation=0.212753 (Q=0, D=0, TW=0.212753, W=0) unassigned=0 feasible=NO
+[debug][iter 249] penalizedObjective=28.8811 makespan=8657.54 totalViolation=0.212753 (Q=0, D=0, TW=0.212753, W=0) unassigned=0 feasible=NO
+[debug][iter 250] penalizedObjective=30.818 makespan=9229.12 totalViolation=0.227032 (Q=0, D=0, TW=0.227032, W=0) unassigned=0 feasible=NO
+[debug][iter 251] penalizedObjective=30.818 makespan=9229.12 totalViolation=0.227032 (Q=0, D=0, TW=0.227032, W=0) unassigned=0 feasible=NO
+[debug][iter 252] penalizedObjective=32.5495 makespan=9421.34 totalViolation=0.240159 (Q=0, D=0, TW=0.240159, W=0) unassigned=0 feasible=NO
+[debug][iter 253] penalizedObjective=19.9446 makespan=8873.76 totalViolation=0.143631 (Q=0, D=0, TW=0.143631, W=0) unassigned=0 feasible=NO
+[debug][iter 254] penalizedObjective=38.847 makespan=10939.6 totalViolation=0.286969 (Q=0, D=0, TW=0.286969, W=0) unassigned=0 feasible=NO
+[debug][iter 255] penalizedObjective=23.5593 makespan=9036.35 totalViolation=0.171306 (Q=0, D=0, TW=0.171306, W=0) unassigned=0 feasible=NO
+[debug][iter 256] penalizedObjective=13.0748 makespan=8504.99 totalViolation=0.091102 (Q=0, D=0, TW=0.091102, W=0) unassigned=0 feasible=NO
+[debug][iter 257] penalizedObjective=13.1674 makespan=8607.51 totalViolation=0.0916998 (Q=0, D=0, TW=0.0916998, W=0) unassigned=0 feasible=NO
+[debug][iter 258] penalizedObjective=6.42612 makespan=7604.15 totalViolation=0.0408828 (Q=0, D=0, TW=0.0408828, W=0) unassigned=0 feasible=NO
+[debug][iter 259] penalizedObjective=7.44537 makespan=7501.63 totalViolation=0.0488551 (Q=0, D=0, TW=0.0488551, W=0) unassigned=0 feasible=NO
+[debug][iter 260] penalizedObjective=6.61467 makespan=7486.31 totalViolation=0.0424701 (Q=0, D=0, TW=0.0424701, W=0) unassigned=0 feasible=NO
+[debug][iter 261] penalizedObjective=5.18975 makespan=7362.18 totalViolation=0.0316289 (Q=0, D=0, TW=0.0316289, W=0) unassigned=0 feasible=NO
+[debug][iter 262] penalizedObjective=3.4826 makespan=6969.65 totalViolation=0.0189175 (Q=0, D=0, TW=0.0189175, W=0) unassigned=0 feasible=NO
+[debug][iter 263] penalizedObjective=7.3519 makespan=7375.24 totalViolation=0.0482784 (Q=0, D=0, TW=0.0482784, W=0) unassigned=0 feasible=NO
+[debug][iter 264] penalizedObjective=4.49833 makespan=6903.18 totalViolation=0.0305229 (Q=0, D=0, TW=0.0252633, W=0.00525968) unassigned=0 feasible=NO
+[debug][iter 265] penalizedObjective=14.0215 makespan=7466.24 totalViolation=0.103281 (Q=0, D=0, TW=0.0980214, W=0.00525968) unassigned=0 feasible=NO
+[debug][iter 266] penalizedObjective=12.2306 makespan=7599.28 totalViolation=0.0919278 (Q=0, D=0, TW=0.0829723, W=0.00895549) unassigned=0 feasible=NO
+[debug][iter 267] penalizedObjective=12.0079 makespan=7570.74 totalViolation=0.0902438 (Q=0, D=0, TW=0.0812883, W=0.00895549) unassigned=0 feasible=NO
+[debug][iter 268] penalizedObjective=24.6862 makespan=8618.79 totalViolation=0.194735 (Q=0, D=0, TW=0.174458, W=0.0202774) unassigned=0 feasible=NO
+[debug][iter 269] penalizedObjective=38.247 makespan=10356.6 totalViolation=0.319981 (Q=0, D=0, TW=0.26744, W=0.0525413) unassigned=0 feasible=NO
+[debug][iter 270] penalizedObjective=49.0866 makespan=11234.6 totalViolation=0.446433 (Q=0, D=0, TW=0.3315, W=0.114932) unassigned=0 feasible=NO
+[debug][iter 271] penalizedObjective=49.0866 makespan=11234.6 totalViolation=0.446433 (Q=0, D=0, TW=0.3315, W=0.114932) unassigned=0 feasible=NO
+[debug][iter 272] penalizedObjective=83.2403 makespan=13112.7 totalViolation=0.771239 (Q=0, D=0, TW=0.565776, W=0.205464) unassigned=0 feasible=NO
+[debug][iter 273] penalizedObjective=46.9202 makespan=10840.7 totalViolation=0.382902 (Q=0, D=0, TW=0.335159, W=0.0477436) unassigned=0 feasible=NO
+[debug][iter 274] penalizedObjective=28.6279 makespan=9780.09 totalViolation=0.226431 (Q=0, D=0, TW=0.202408, W=0.024023) unassigned=0 feasible=NO
+[debug][iter 275] penalizedObjective=19.6335 makespan=8042.3 totalViolation=0.159083 (Q=0, D=0, TW=0.13506, W=0.024023) unassigned=0 feasible=NO
+[debug][iter 276] penalizedObjective=18.805 makespan=8470.24 totalViolation=0.239886 (Q=0, D=0, TW=0.0912736, W=0.148612) unassigned=0 feasible=NO
+[debug][iter 277] penalizedObjective=20.6302 makespan=8640.78 totalViolation=0.249832 (Q=0, D=0, TW=0.1068, W=0.143031) unassigned=0 feasible=NO
+[debug][iter 278] penalizedObjective=46.3309 makespan=10816.6 totalViolation=0.436864 (Q=0, D=0, TW=0.306023, W=0.130841) unassigned=0 feasible=NO
+[debug][iter 279] penalizedObjective=45.3116 makespan=10834.4 totalViolation=0.386598 (Q=0, D=0, TW=0.315994, W=0.0706039) unassigned=0 feasible=NO
+[debug][iter 280] penalizedObjective=45.3116 makespan=10834.4 totalViolation=0.386598 (Q=0, D=0, TW=0.315994, W=0.0706039) unassigned=0 feasible=NO
+[debug][iter 281] penalizedObjective=64.0805 makespan=10829.2 totalViolation=0.419832 (Q=0, D=0, TW=0.301121, W=0.118711) unassigned=0 feasible=NO
+[debug][iter 282] penalizedObjective=55.1054 makespan=10758.8 totalViolation=0.403724 (Q=0, D=0, TW=0.249013, W=0.154711) unassigned=0 feasible=NO
+[debug][iter 283] penalizedObjective=54.7607 makespan=10757.4 totalViolation=0.401818 (Q=0, D=0, TW=0.247271, W=0.154547) unassigned=0 feasible=NO
+[debug][iter 284] penalizedObjective=69.3778 makespan=10463 totalViolation=0.635127 (Q=0, D=0, TW=0.290723, W=0.344404) unassigned=0 feasible=NO
+[debug][iter 285] penalizedObjective=149.23 makespan=13910.2 totalViolation=1.25062 (Q=0, D=0, TW=0.656479, W=0.594146) unassigned=0 feasible=NO
+[debug][iter 286] penalizedObjective=47.6075 makespan=8910.32 totalViolation=0.356518 (Q=0, D=0, TW=0.213923, W=0.142595) unassigned=0 feasible=NO
+[debug][iter 287] penalizedObjective=43.307 makespan=7550.27 totalViolation=0.429907 (Q=0, D=0, TW=0.173798, W=0.25611) unassigned=0 feasible=NO
+[debug][iter 288] penalizedObjective=49.2085 makespan=8553.07 totalViolation=0.577357 (Q=0, D=0, TW=0.179573, W=0.397784) unassigned=0 feasible=NO
+[debug][iter 289] penalizedObjective=49.2085 makespan=8553.07 totalViolation=0.577357 (Q=0, D=0, TW=0.179573, W=0.397784) unassigned=0 feasible=NO
+[debug][iter 290] penalizedObjective=47.0538 makespan=8546.84 totalViolation=0.585396 (Q=0, D=0, TW=0.164652, W=0.420744) unassigned=0 feasible=NO
+[debug][iter 291] penalizedObjective=42.1839 makespan=8546.84 totalViolation=0.468305 (Q=0, D=0, TW=0.158206, W=0.310098) unassigned=0 feasible=NO
+[debug][iter 292] penalizedObjective=31.6351 makespan=8059.2 totalViolation=0.374846 (Q=0, D=0, TW=0.11237, W=0.262476) unassigned=0 feasible=NO
+[debug][iter 293] penalizedObjective=17.9239 makespan=7500.46 totalViolation=0.33782 (Q=0, D=0, TW=0.0356828, W=0.302137) unassigned=0 feasible=NO
+[debug][iter 294] penalizedObjective=17.2709 makespan=6751.75 totalViolation=0.246757 (Q=0, D=0, TW=0.0507071, W=0.19605) unassigned=0 feasible=NO
+[debug][iter 295] penalizedObjective=38.9298 makespan=7445.68 totalViolation=0.421678 (Q=0, D=0, TW=0.148524, W=0.273155) unassigned=0 feasible=NO
+[debug][iter 296] penalizedObjective=36.4552 makespan=7653.05 totalViolation=0.314693 (Q=0, D=0, TW=0.154642, W=0.160051) unassigned=0 feasible=NO
+[debug][iter 297] penalizedObjective=38.7998 makespan=9269.53 totalViolation=0.335822 (Q=0, D=0, TW=0.163384, W=0.172438) unassigned=0 feasible=NO
+[debug][iter 298] penalizedObjective=38.7998 makespan=9269.53 totalViolation=0.335822 (Q=0, D=0, TW=0.163384, W=0.172438) unassigned=0 feasible=NO
+[debug][iter 299] penalizedObjective=40.1641 makespan=9654.52 totalViolation=0.386564 (Q=0, D=0, TW=0.161219, W=0.225345) unassigned=0 feasible=NO
+[debug][iter 300] penalizedObjective=41.2347 makespan=9654.52 totalViolation=0.374159 (Q=0, D=0, TW=0.170333, W=0.203826) unassigned=0 feasible=NO
+[debug][iter 301] penalizedObjective=67.5434 makespan=9646.66 totalViolation=0.444351 (Q=0, D=0, TW=0.182535, W=0.261816) unassigned=0 feasible=NO
+[debug][iter 302] penalizedObjective=70.1782 makespan=9520.16 totalViolation=0.431586 (Q=0, D=0, TW=0.196035, W=0.235551) unassigned=0 feasible=NO
+[debug][iter 303] penalizedObjective=70.1782 makespan=9520.16 totalViolation=0.431586 (Q=0, D=0, TW=0.196035, W=0.235551) unassigned=0 feasible=NO
+[debug][iter 304] penalizedObjective=51.7547 makespan=9215.54 totalViolation=0.377818 (Q=0, D=0, TW=0.131225, W=0.246593) unassigned=0 feasible=NO
+[debug][iter 305] penalizedObjective=52.2134 makespan=9435.77 totalViolation=0.404816 (Q=0, D=0, TW=0.127532, W=0.277283) unassigned=0 feasible=NO
+[debug][iter 306] penalizedObjective=49.4819 makespan=8850.65 totalViolation=0.194767 (Q=0, D=0, TW=0.159026, W=0.0357402) unassigned=0 feasible=NO
+[debug][iter 307] penalizedObjective=40.2799 makespan=8572.02 totalViolation=0.256732 (Q=0, D=0, TW=0.108811, W=0.147921) unassigned=0 feasible=NO
+[debug][iter 308] penalizedObjective=40.2799 makespan=8572.02 totalViolation=0.256732 (Q=0, D=0, TW=0.108811, W=0.147921) unassigned=0 feasible=NO
+[debug][iter 309] penalizedObjective=40.2799 makespan=8572.02 totalViolation=0.256732 (Q=0, D=0, TW=0.108811, W=0.147921) unassigned=0 feasible=NO
+[debug][iter 310] penalizedObjective=40.2799 makespan=8572.02 totalViolation=0.256732 (Q=0, D=0, TW=0.108811, W=0.147921) unassigned=0 feasible=NO
+[debug][iter 311] penalizedObjective=55.7409 makespan=9018.23 totalViolation=0.320855 (Q=0, D=0, TW=0.159249, W=0.161606) unassigned=0 feasible=NO
+[debug][iter 312] penalizedObjective=67.235 makespan=9850.93 totalViolation=0.273816 (Q=0, D=0, TW=0.215552, W=0.0582642) unassigned=0 feasible=NO
+[debug][iter 313] penalizedObjective=51.7133 makespan=8745.7 totalViolation=0.191736 (Q=0, D=0, TW=0.168888, W=0.0228483) unassigned=0 feasible=NO
+[debug][iter 314] penalizedObjective=51.7133 makespan=8745.7 totalViolation=0.191736 (Q=0, D=0, TW=0.168888, W=0.0228483) unassigned=0 feasible=NO
+[debug][iter 315] penalizedObjective=68.2632 makespan=8637.26 totalViolation=0.25625 (Q=0, D=0, TW=0.224067, W=0.032183) unassigned=0 feasible=NO
+[debug][iter 316] penalizedObjective=68.2632 makespan=8637.26 totalViolation=0.25625 (Q=0, D=0, TW=0.224067, W=0.032183) unassigned=0 feasible=NO
+[debug][iter 317] penalizedObjective=68.3216 makespan=8637.26 totalViolation=0.25645 (Q=0, D=0, TW=0.224267, W=0.032183) unassigned=0 feasible=NO
+[debug][iter 318] penalizedObjective=51.2072 makespan=8637.26 totalViolation=0.175128 (Q=0, D=0, TW=0.170221, W=0.00490667) unassigned=0 feasible=NO
+[debug][iter 319] penalizedObjective=51.1149 makespan=9262.02 totalViolation=0.212638 (Q=0, D=0, TW=0.161893, W=0.0507452) unassigned=0 feasible=NO
+[debug][iter 320] penalizedObjective=51.1149 makespan=9262.02 totalViolation=0.212638 (Q=0, D=0, TW=0.161893, W=0.0507452) unassigned=0 feasible=NO
+[debug][iter 321] penalizedObjective=72.0806 makespan=8574.39 totalViolation=0.203944 (Q=0, D=0, TW=0.153199, W=0.0507452) unassigned=0 feasible=NO
+[debug][iter 322] penalizedObjective=69.1632 makespan=8549.95 totalViolation=0.19729 (Q=0, D=0, TW=0.146545, W=0.0507452) unassigned=0 feasible=NO
+[debug][iter 323] penalizedObjective=53.6749 makespan=7687.22 totalViolation=0.119986 (Q=0, D=0, TW=0.119986, W=0) unassigned=0 feasible=NO
+[debug][iter 324] penalizedObjective=53.6749 makespan=7687.22 totalViolation=0.119986 (Q=0, D=0, TW=0.119986, W=0) unassigned=0 feasible=NO
+[debug][iter 325] penalizedObjective=41.7028 makespan=7530.21 totalViolation=0.0926982 (Q=0, D=0, TW=0.0926982, W=0) unassigned=0 feasible=NO
+[debug][iter 326] penalizedObjective=41.7028 makespan=7530.21 totalViolation=0.0926982 (Q=0, D=0, TW=0.0926982, W=0) unassigned=0 feasible=NO
+[debug][iter 327] penalizedObjective=12.4676 makespan=6903.18 totalViolation=0.0305229 (Q=0, D=0, TW=0.0252633, W=0.00525968) unassigned=0 feasible=NO
+[debug][iter 328] penalizedObjective=27.5011 makespan=6894.07 totalViolation=0.236347 (Q=0, D=0, TW=0.0249945, W=0.211352) unassigned=0 feasible=NO
+[debug][iter 329] penalizedObjective=14.9492 makespan=6512.91 totalViolation=0.168194 (Q=0, D=0, TW=0.00445243, W=0.163742) unassigned=0 feasible=NO
+
+Iterations: 329 | Time: 0.130604s | Feasible found: YES
+Thoi gian ra loi giai hop le dau tien: 0.0089469s | Thoi gian ra ket qua (loi giai hop le tot nhat): 0.0256505s (iteration 167)
+Operator usage: Relocate=42 OrOpt2=53 Swap=63 TwoOpt=59 CrossTrip=47 TripRelocate=57
+
+[LOI GIAI TOT NHAT HOP LE]
+Makespan: 6469.0426
+Total distance: 114457.8563
+Tong vi pham: 0.0000 | Q (tai trong)=0.0000 | D (tam bay drone)=0.0000 | TW (khung thoi gian)=0.0000 | W (thoi gian cho)=0.0000 | Khach chua phuc vu=0
+Feasible: YES
+Vehicle 0 [TRUCK] completion=6469.0426
+  Trip 0 (uid=1162407): 0 -> 6 -> 3 -> 2 -> 1 -> 0 | start=0.0000 return=2819.6104 load=1.6217 dist=44116.7514
+  Trip 1 (uid=1163355): 0 -> 7 -> 9 -> 8 -> 10 -> 4 -> 0 | start=2819.6104 return=6469.0426 load=71.0028 dist=57100.4766
+Vehicle 1 [DRONE] completion=423.1206
+  Trip 0 (uid=1163305): 0 -> 5 -> 0 | start=0.0000 return=423.1206 load=0.9851 dist=13240.6283
+=== VALIDATOR (doc lap) ===
+Ket qua: HOP LE | makespan=6469.0426 | distance=114457.8563
+
+[LOI GIAI TOT NHAT TIM DUOC (co the khong hop le)]
+Makespan: 6459.9340
+Total distance: 114315.3390
+Tong vi pham: 0.1636 | Q (tai trong)=0.0000 | D (tam bay drone)=0.0000 | TW (khung thoi gian)=0.0000 | W (thoi gian cho)=0.1636 | Khach chua phuc vu=0
+Feasible: NO
+Vehicle 0 [TRUCK] completion=6459.9340
+  Trip 0 (uid=1162302): 0 -> 6 -> 3 -> 2 -> 1 -> 7 -> 9 -> 8 -> 10 -> 4 -> 0 | start=0.0000 return=6459.9340 load=72.6245 dist=101074.7108
+Vehicle 1 [DRONE] completion=423.1206
+  Trip 0 (uid=1162301): 0 -> 5 -> 0 | start=0.0000 return=423.1206 load=0.9851 dist=13240.6283
+=== VALIDATOR (doc lap) ===
+Ket qua: KHONG HOP LE | makespan=6459.9340 | distance=114315.3390
+  [LOI]    TRUCK 0 / trip 0: khach 6 cho hang 5501.734253 > L_w=3600.000000
+  [LOI]    TRUCK 0 / trip 0: khach 3 cho hang 5423.202796 > L_w=3600.000000
+  [LOI]    TRUCK 0 / trip 0: khach 2 cho hang 4802.404331 > L_w=3600.000000
+  [LOI]    TRUCK 0 / trip 0: khach 1 cho hang 4563.226569 > L_w=3600.000000
+
+Hoan thanh luc: 10/11/2026 10:19
