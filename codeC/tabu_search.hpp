@@ -19,9 +19,10 @@
 #include "construction.hpp"
 
 // ====================== [DEBUG LOG - có thể xoá cả khối này] ======================
-// Log giá trị nghiệm hiện tại (current) ở mỗi vòng lặp + kiểm tra có khả thi không.
-// Không ảnh hưởng thuật toán, chỉ in ra std::cout. Muốn tắt: xoá lời gọi logIterationDebug(...)
-// ở trong vòng lặp bên dưới, hoặc xoá luôn hàm này.
+// Log giá trị nghiệm hiện tại (current) + kiểm tra có khả thi không.
+// Không ảnh hưởng thuật toán, chỉ in ra std::cout. Mặc định TẮT (debugLogInterval=0) vì log mỗi
+// iteration làm file record/ phình to (hàng trăm MB-GB khi quét nhiều seed/tabu/instance).
+// Muốn xem debug: đặt params.debugLogInterval=N (log 1 dòng mỗi N iteration) hoặc dùng --debug-log=N.
 inline void logIterationDebug(long long iteration, const Solution& current) {
     std::cout << "[debug][iter " << iteration << "] "
               << "penalizedObjective=" << current.penalizedObjective
@@ -49,6 +50,7 @@ struct TabuSearchParams {
     double maxAllowedInfeasibility = 5.0; // ngưỡng chặn candidate quá tệ (an toàn thực thi)
     unsigned int randomSeed = 42;
     NeighborhoodConfig neighborhood;      // chế độ sinh lân cận: all / random / seq
+    long long debugLogInterval = 0;       // 0 = tắt log mỗi iteration; N>0 = log 1 dòng mỗi N iteration
 };
 
 struct TabuSearchResult {
@@ -127,6 +129,10 @@ inline TabuSearchResult adaptiveTabuSearch(const Instance& inst, const TabuSearc
     auto elapsedSeconds = [&]() {
         return std::chrono::duration<double>(clock::now() - startTime).count();
     };
+    auto maybeLog = [&](long long iter, const Solution& sol) {
+        if (params.debugLogInterval > 0 && iter % params.debugLogInterval == 0)
+            logIterationDebug(iter, sol);
+    };
 
     // Ghi lại thời điểm bestFeasible được tạo/cải thiện (bestFeasible chỉ đổi con trỏ khi cải thiện).
     double timeFirstFeasible = -1.0, timeBestFeasible = -1.0;
@@ -171,7 +177,7 @@ inline TabuSearchResult adaptiveTabuSearch(const Instance& inst, const TabuSearc
             trackBestAny(current, bestAny);
             if (improved) hStop = 0; else hStop += 1;
 
-            logIterationDebug(iteration, current); // [DEBUG LOG - có thể xoá]
+            maybeLog(iteration, current); // [DEBUG LOG - có thể xoá]
 
             continue; // 17
         }
@@ -210,7 +216,7 @@ inline TabuSearchResult adaptiveTabuSearch(const Instance& inst, const TabuSearc
             if (admissiblePool.empty()) {
                 // Không có move hợp lệ nào (candidatePool rỗng) -> ép diversification ở vòng sau
                 hDiv = params.diversificationStagnation;
-                logIterationDebug(iteration, current); // [DEBUG LOG - có thể xoá]
+                maybeLog(iteration, current); // [DEBUG LOG - có thể xoá]
                 continue;
             }
         }
@@ -223,7 +229,7 @@ inline TabuSearchResult adaptiveTabuSearch(const Instance& inst, const TabuSearc
         const Candidate* selected = selectBestCandidate(admissibleCopies, bestFeasible.get());
         if (selected == nullptr) {
             hDiv = params.diversificationStagnation;
-            logIterationDebug(iteration, current); // [DEBUG LOG - có thể xoá]
+            maybeLog(iteration, current); // [DEBUG LOG - có thể xoá]
             continue;
         }
 
@@ -259,7 +265,7 @@ inline TabuSearchResult adaptiveTabuSearch(const Instance& inst, const TabuSearc
             updatePenalties(lambda, feasibleCounts, oscParams);
         }
 
-        logIterationDebug(iteration, current); // [DEBUG LOG - có thể xoá]
+        maybeLog(iteration, current); // [DEBUG LOG - có thể xoá]
     }
 
     // 39-40. Kết quả

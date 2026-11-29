@@ -18,9 +18,12 @@
 //                           -> so sánh công bằng giữa các mode: dùng cùng --time và --iter lớn
 //   --time-coef=C           giới hạn thời gian theo kích thước: T_lim = C * n^2 giây (n = số khách), ghi đè --time
 //   --hstop=N               số vòng không cải thiện để dừng H_stop (mặc định 5000, 0 = tắt -> chạy hết T_lim)
+//   --tabu=N                tabu tenure cơ sở tau0 (mặc định 7, tenure thực tế = U[N, 2N])
+//   --debug-log=N           log 1 dòng debug mỗi N iteration vào record (mặc định 0 = tắt hẳn,
+//                           tránh record/ phình to khi quét nhiều seed/tabu/instance)
 //   vd: solver.exe --mode=random --sample=100
-// Mỗi instance ghi chi tiết (kèm debug log) vào record/<ten>_<YYYY-MM-DD_HH-MM>.txt,
-// tổng hợp lời giải của tất cả instance ghi vào 1 file duy nhất report/report_<YYYY-MM-DD_HH-MM>.txt.
+// TẤT CẢ instance trong 1 lần chạy được ghi dồn vào 1 file record/<modeTag>_<YYYY-MM-DD_HH-MM>.txt
+// (không còn 1 file riêng mỗi instance), tổng hợp lời giải ghi vào report/report_<YYYY-MM-DD_HH-MM>.txt.
 #include <iostream>
 #include <iomanip>
 #include <fstream>
@@ -52,6 +55,8 @@ struct RunConfig {
     double timeCoef = -1.0;          // > 0: T_lim = timeCoef * n^2
     std::string timeCoefStr;         // giữ nguyên chuỗi để đặt tên file
     long long hStop = 5000;          // 0 = tắt H_stop
+    int baseTabuTenure = -1;         // -1 = dùng mặc định của TabuSearchParams (7); --tabu=N để ghi đè (tau0)
+    long long debugLogInterval = 0;  // 0 = tắt debug log mỗi iteration; --debug-log=N để log mỗi N iter
 };
 
 static const char* vehicleTypeName(VehicleType t) {
@@ -171,6 +176,8 @@ static RunSummary runInstance(const std::string& path, const RunConfig& cfg, std
             os << "[debug] time limit = " << cfg.timeCoef << " * n^2 = " << params.timeLimitSeconds << "s\n";
         }
         params.stoppingStagnation = (cfg.hStop > 0) ? cfg.hStop : std::numeric_limits<long long>::max();
+        if (cfg.baseTabuTenure > 0) params.baseTabuTenure = cfg.baseTabuTenure;
+        params.debugLogInterval = cfg.debugLogInterval;
         // 360 quá cao so với tổng số iteration khả dụng trong ngân sách thời gian (n lớn chỉ chạy
         // được ~100-400 iteration/20s) -> ruin-recreate gần như không bao giờ được kích hoạt.
         // Hạ xuống để search có cơ hội thoát local optimum trong cùng ngân sách thời gian.
@@ -285,7 +292,8 @@ static void writeReport(const std::string& reportPath, const std::vector<RunSumm
        << " | sample=" << cfg.neighborhood.sampleSize << " | seed=" << cfg.seed
        << " | iter=" << cfg.maxIterations << " | time=" << cfg.timeLimitSeconds << "s";
     if (cfg.timeCoef > 0.0) os << " | time-coef=" << cfg.timeCoef << " (T_lim = C*n^2)";
-    os << " | hstop=" << cfg.hStop << "\n";
+    os << " | hstop=" << cfg.hStop;
+    os << " | tabu0=" << (cfg.baseTabuTenure > 0 ? cfg.baseTabuTenure : 7) << "\n";
     if (cfg.neighborhood.mode == NeighborhoodMode::ADAPTIVE) {
         const auto& a = cfg.neighborhood.aos;
         os << "Tham so AOS: seg=" << a.segmentLength << " | r=" << a.reaction
@@ -444,6 +452,10 @@ int main(int argc, char** argv) {
             cfg.timeCoef = std::stod(cfg.timeCoefStr);
         } else if (a.rfind("--hstop=", 0) == 0) {
             cfg.hStop = std::stoll(a.substr(8));
+        } else if (a.rfind("--tabu=", 0) == 0) {
+            cfg.baseTabuTenure = std::stoi(a.substr(7));
+        } else if (a.rfind("--debug-log=", 0) == 0) {
+            cfg.debugLogInterval = std::stoll(a.substr(12));
         } else {
             positional.push_back(a);
         }
@@ -455,6 +467,7 @@ int main(int argc, char** argv) {
         modeTag += "_sample" + std::to_string(cfg.neighborhood.sampleSize);
     if (cfg.timeCoef > 0.0) modeTag += "_tc" + cfg.timeCoefStr;
     if (cfg.hStop != 5000) modeTag += "_hs" + std::to_string(cfg.hStop);
+    if (cfg.baseTabuTenure > 0) modeTag += "_tabu" + std::to_string(cfg.baseTabuTenure);
     modeTag += "_seed" + std::to_string(cfg.seed);
 
     std::vector<std::string> files;
@@ -482,6 +495,13 @@ int main(int argc, char** argv) {
     std::string startedAt = nowString(false);
     auto wallStart = std::chrono::steady_clock::now();
     std::vector<RunSummary> summaries;
+
+    // 1 file record duy nhất cho CẢ lần chạy này (trước đây mỗi instance 1 file riêng -> hàng nghìn
+    // file nhỏ, tổng dung lượng rất lớn khi quét nhiều seed/tabu). Các instance được ghi dồn, phân
+    // tách bằng dòng tiêu đề.
+    std::string recordPath = (fs::path(RECORD_DIR) / (modeTag + "_" + nowString(true) + ".txt")).string();
+    std::ofstream rec(recordPath);
+
     for (size_t i = 0; i < files.size(); ++i) {
         const std::string& path = files[i];
         std::cerr << "[" << (i + 1) << "/" << files.size() << "] " << path << " ... " << std::flush;
@@ -490,10 +510,9 @@ int main(int argc, char** argv) {
         RunSummary sum = runInstance(path, cfg, buf);
         if (sum.name.empty()) sum.name = fs::path(path).stem().string();
 
-        std::string recordPath = (fs::path(RECORD_DIR) /
-            (sum.name + "_" + modeTag + "_" + nowString(true) + ".txt")).string();
-        std::ofstream rec(recordPath);
-        rec << buf.str();
+        rec << std::string(100, '#') << "\n# Instance: " << sum.name << "\n" << std::string(100, '#') << "\n\n";
+        rec << buf.str() << "\n";
+        rec.flush();
 
         if (sum.ok) {
             std::cerr << std::fixed << std::setprecision(4) << "hop le tot nhat=";
@@ -503,12 +522,13 @@ int main(int argc, char** argv) {
             else std::cerr << "-";
             std::cerr << " | tot nhat tim duoc=" << sum.bestAny.sol.makespan
                       << " (VP=" << sum.bestAny.sol.totalViolation << ")"
-                      << " (" << std::setprecision(2) << sum.seconds << "s) -> " << recordPath << "\n";
+                      << " (" << std::setprecision(2) << sum.seconds << "s)\n";
         } else {
             std::cerr << "LOI: " << sum.errorMsg << "\n";
         }
         summaries.push_back(sum);
     }
+    std::cerr << "Record: " << recordPath << "\n";
 
     std::string finished = nowString(false);
     std::string reportPath = (fs::path(REPORT_DIR) / ("report_" + modeTag + "_" + nowString(true) + ".txt")).string();
