@@ -1,0 +1,319 @@
+Chương 3
+Thuật toán đề xuất
+Thuật toán tìm kiếm Tabu đã chứng minh hiệu quả của nó khi giải các bài
+toán VRP từ ít ràng buộc (cổ điển) [33] đến những bài toán VRP có nhièu
+ràng buộc [34] [35] [36]. Hơn nữa, hiệu quả của tìm kiếm Tabu còn được cải
+thiện khi sử dụng nhiều neighborhood so với các phiên bản chỉ sử dụng 1
+neighborhood [37] [38]. Vì vậy luận văn này tiến hành xây dựng thuật toán
+tìm kiếm Tabu với việc sử dụng nhiều neighborhood để có thể giải quyết bài
+toán đặt ra.
+3.1 Thuật toán tìm kiếm Tabu
+Tìm kiếm tabu là một phương pháp meta-heuristic. Nó được đề xuất bởi
+Fred W. Glover[39][40]. Tìm kiếm Tabu sử dụng các lân cận (neighborhood)
+để khám phá không gian lời giải của bài toán. Lân cận là các toán tử giúp tìm
+ra những lời giải gần giống với lời giải cho trước. Tại mỗi bước lặp, lân cận
+thực hiện các thay đổi trên lời giải với mục tiêu là tìm ra thay đổi mà mang
+lại lời giải được cải thiện nhiều nhất. Để tránh rơi vào cực trị địa phương,
+thuật toán tìm kiếm tabu cho phép chấp nhận đi đến lời giải tồi hơn lời giải
+hiện tại ở mỗi bước lặp và đưa ra khái niệm tabu nhằm ngăn việc quay lại
+các lời giải đã duyệt trước đó thông qua sử dụng một cấu trúc bộ nhớ (tabu
+list), các lời giải này được lưu trong tabu list với một chu kỳ nhất định.
+Cấu trúc tổng quan của thuật toán tìm kiếm tabu đề xuất được đưa ra
+trong thuật toán 1. Lời giải tốt nhất z trong các lời giải được tạo bởi ba
+phương pháp tham lam trình bày trong phần 3.3 được sử dụng làm lời giải
+khởi tạo ban đầu. Tại mỗi lần lặp lại của tìm kiếm tabu, một vùng lân cận
+được chọn ngẫu nhiên, lời giải tốt nhất trong vùng lân cận này sẽ được chọn
+làm lời giải cho bước lặp tiếp theo nếu nó không phải là tabu (nằm trong
+tabu list), trừ khi nó cải thiện giải pháp tốt nhất hiện tại z . Thuật toán
+best
+kết thúc khi đạt đến số lần lặp tối đa IT hoặc sau IT lần lặp mà lời
+max imp
+23
+
+--- Page 37 ---
+giải tốt nhất z không được cải thiện (dòng 10). Cuối cùng, một tiến trình
+best
+Post-optimization được thực hiện để tìm kiếm khả năng cải thiện lời giải tốt
+nhất hiện tại z (dòng 11).
+best
+Algorithm 1 Tìm kiếm Tabu
+Tham số: Giới hạn thời gian bay, giới hạn thời gian chờ của mẫu, vận tốc của kỹ
+thuật viên và máy bay không người lái, độ dài danh sách tabu.
+Input: Vị trí của các khách hàng và tập các khách hàng chỉ có thể phục vụ bởi kỹ
+thuật viên, số kỹ thuật viên, số máy bay không người lái.
+Output: Lịch trình phục vụ các khách hàng của kỹ thuật viên và máy bay không
+người lái.
+1: Khởi tạo lời giải đầu tiên z
+2: z ← z
+best
+3: repeat
+4: Chọn ngẫu nhiên một lân cận
+5: Tìm lời giải tốt nhất z′ (giá trị hàm mục tiêu tốt nhất) trong vùng lân cận đã được
+chọn của z, và nó không phải là tabu hoặc cải thiện lời giải tốt nhất z hiện có
+best
+của cả bài toán.
+6: if z′ tốt hơn z then
+best
+7: z ← z′
+best
+8: end if
+9: z ← z′
+10: until thỏa mãn điều kiện dừng
+11: z ← Post-optimization(z )
+best best
+12: return z =0
+best
+3.2 Không gian tìm kiếm
+Một lời giải của bài toán này là một tập hợp các hành trình của các kỹ
+thuật viên và máy bay không người lái. Thuật toán tìm kiếm Tabu đề xuất
+trong luận văn chấp nhận cả các lời giải không thỏa mãn ràng buộc của bài
+toán trong quá trình khai phá không gian lời giải. Tuy nhiên, lời giải mà trong
+hành trình của drone có chứa khách hàng nằm trong tập chỉ được phục vụ
+bởi kỹ thuật viên C sẽ không được chấp nhận.
+1
+Đối với một lời giải z, đặt c(z) là thời gian hoàn thành nhiệm vụ của nó,
+d(z) và w(z) lần lượt là tổng thời gian vi phạm về giới hạn bay L của các
+d
+drone và tổng vi phạm về thời gian chờ tối đa L của các mẫu được lấy. Tổng
+w
+thời gian vi phạm giới hạn bay của các drones được tính dựa trên mỗi hành
+trình của mỗi drone như sau:
+(cid:88) (cid:88)
+d(z) = max{(Ad −Dd −L ),0} (3.1)
+r r d
+d∈Dr∈Rd
+24
+
+--- Page 38 ---
+trong đó, Rd là tập hành trình của drone thứ d, Ad và Dd tương ứng là
+r r
+thời gian rời khỏi và quay về trung tâm y tế của hành trình thứ r của drone
+thứ d.
+Tổng thời gian vi phạm về thời gian chờ tối đa của các mẫu được tính
+theo công thức:
+(cid:88)
+c(z) = max{(A −D −L ),0} (3.2)
+c c w
+c∈C
+trong đó, D và A tương ứng là thời gian mẫu của khách hàng c được lấy,
+c c
+và được mang trở về trung tâm ý tế.
+Chất lượng của một lời giải z được đánh giá dựa trên một hàm fitness
+f(z), hàm này là tổ hợp tuyến tính của hàm mục tiêu thời gian làm việc c(z)
+với một hàm phạt đánh giá mức độ vi phạm ràng buộc của lời giải.
+f(z) = c(z)+α d(z)+α w(z) (3.3)
+1 2
+trong đó, α và α là hai hệ số phạt tương ứng với hai ràng buộc vi phạm
+1 2
+của lời giải. Chúng sẽ được điều chỉnh trong suốt quá trình tìm kiếm. Chiến
+lược điều chỉnh hai hệ số phạt này được tham khảo từ nghiên cứu của Cordeau
+và cộng sự [41]. Trong mỗi vòng lặp, hai giá trị α và α sẽ được điều chỉnh
+1 2
+bởi một nhân tố 1+β > 1. Nếu lời giải hiện tại không vi phạm ràng buộc giới
+hạn thời gian bay của drone thì giá trị α được chia bởi 1+β; ngược lại, nó
+1
+sẽ được nhân với 1+β. Quy tắc này áp dụng tương tự cho α với ràng buộc
+2
+về thời gian chờ của mẫu.
+3.3 Khởi tạo lời giải
+Để có thể sinh ra một lời giải khởi tạo đủ tốt cho thuật toán, ba phương
+pháp khởi tạo heuristic được sử dụng. Lời giải tốt nhất sinh ra bởi một trong
+ba phương pháp này sẽ được chọn làm lời giải khởi tạo cho thuật toán tìm
+kiếm tabu.
+• Phương pháp 1: Phương pháp này cố gắng xây dựng một lời giải với
+tổng khoảng cách di chuyển tối thiểu và giữ cho các kỹ thuật viên và
+25
+
+--- Page 39 ---
+máy bay không người lái hoạt động nhiều nhất có thể. Giai đoạn đầu tạo
+một hành trình chỉ bao gồm một khách hàng cho mỗi máy bay không
+người lái hoặc kỹ thuật viên trong số |D| máy bay không người lái và
+|K| kỹ thuật viên. Do đó, một số |D| khách hàng trong phạm vi bay
+của máy bay không người lái và gần trung tâm y tế nhất được chỉ định
+làm điểm xuất phát trong hành trình đầu tiên của mỗi máy bay không
+người lái và tương tự, mỗi một khách hàng trong |K| khách hàng chưa
+được chỉ định gần trung tâm y tế nhất được thêm vào hành trình của kỹ
+thuật viên. Trong giai đoạn thứ hai, mỗi |D|+|K| các hành trình được
+tạo ra sau đó được tiếp tục xây dựng lần lượt. Tại mỗi vòng lặp, một
+khách hàng chưa được chỉ định được chọn để chèn vào hành trình được
+xem xét hiện tại nếu đó là hành trình dành cho khách hàng cuối cùng
+và việc chèn không vi phạm bất kỳ ràng buộc nào của bài toán. Các
+khách hàng chưa được chỉ định còn lại vào cuối giai đoạn hai, nếu có, sẽ
+được xáo trộn và thêm tuần tự vào cuối các hành trình hiện có của |D|
+máy bay không người lái trong trường hợp thời gian bay tối đa L không
+d
+bị vi phạm, nếu không một hành trình mới của máy bay không người
+lái có thời gian hoàn thành nhỏ nhất sẽ được tạo và khách hàng được
+thêm vào hành trình mới này. Hình 3.1 mô tả một lời giải được khởi tạo
+theo phương pháp này, trong đó hệ thống chỉ sử dụng một kỹ thuật viên
+và hai máy bay không người lái phục vụ tám khách hàng. Nét liền thể
+hiện đường đi của kỹ thuật viên, nét đứt mô tả hành trình của máy bay
+không người lái. Tên của các cạnh chính là thứ tự được xét của chúng
+khi thêm vào hệ thống.
+• Phương pháp 2: Phương pháp này có mục đích xây dựng lời giải nhằm
+giảm thiểu thời gian từ khi mẫu được lấy đến khi mẫu được mang về
+trung tâm y tế của tất cả các mẫu càng nhiều càng tốt. Do đó, phương
+pháp này thực hiện theo quy trình tương tự như phương pháp 1, nhưng
+khách hàng ban đầu trong giai đoạn đầu tiên được chọn từ những nơi
+xa nhất đến trung tâm y tế. Hình 3.2 mô tả một lời giải được khởi tạo
+theo phương pháp 2 với đầu vào như ví dụ ở phương pháp 1.
+• Phương pháp 3: Phương pháp này thực hiện theo phương pháp phân
+cụm. Trong quá trình phân cụm, khách hàng đầu tiên được sắp xếp theo
+thứ tự tăng dần của góc mà nó tạo ra với trung tâm y tế. Tiếp theo,
+một khách hàng j được chọn ngẫu nhiên và tất cả |C| các khách hàng
+theo thứ tự j,j+1,...,|C|,1,...,j−1 được thêm tuần tự vào |K| các hành
+26
+
+--- Page 40 ---
+Hình 3.1: Minh họa lời giải khởi tạo theo phương pháp 1
+Hình 3.2: Minh họa lời giải khởi tạo theo phương pháp 2
+27
+
+--- Page 41 ---
+Hình 3.3: Minh họa lời giải khởi tạo theo phương pháp 3
+trình kỹ thuật viên và |D| các hành trình của máy bay không người lái
+lần lượt cho đến khi có vi phạm về các ràng buộc của bài toán. Nếu có
+khách hàng chưa được chỉ định khi |K| + |D| các hành trình được tạo,
+tiến trình tương tự như trong phương pháp 1 được thực hiện để thêm
+chúng vào các hành trình của máy bay không người lái. Hình 3.3 mô tả
+một lời giải được khởi tạo theo phương pháp 3 với cùng đầu vào như ví
+dụ ở phương pháp 1.
+Có thể thấy rằng phương pháp 1 cung cấp lời giải tốt khi khách hàng được
+phân bố đều xung quanh trung tâm y tế (xem Hình 3.4a). Tuy nhiên, nếu
+khách hàng được phân bố xung quanh các trục đường chính (xem Hình 3.4b),
+các hành trình trong lời giải được tạo theo phương pháp 1 sẽ bao gồm chuỗi
+khách hàng theo thứ tự tăng dần của khoảng cách đến trung tâm y tế, điều
+này cuối cùng làm giảm số lượng khách hàng được phục vụ trong chuyến đi,
+nếu không, thời gian chờ đợi mẫu của khách hàng đầu tiên có thể vượt quá
+giới hạn L . Do đó, phương pháp 2 xây dựng các chuyến đi phục vụ khách
+w
+hàng theo chiều ngược lại để ngăn chặn vi phạm giới hạn về thười gian chờ
+L của mẫu xét nghiệm. Ví dụ: nếu áp dụng phương pháp 2, tất cả khách
+w
+28
+
+--- Page 42 ---
+Hình 3.4: Minh họa về phân bố của khách hàng
+hàng 1, 2, 3, 4, 5 trong Hình 2b có thể được phục vụ trong một chuyến đi
+{trung tâm y tế → 4 → 2 → 5 → 3 → 1 → trung tâm y tế}. Tuy nhiên, khi
+áp dụng phương pháp 1, có thể cần hai chuyến đi {trung tâm y tế → 1 → 3
+→ 5 → trung tâm y tế} và {trung tâm y tế → 2 → 4 → trung tâm y tế}, vì
+chuyến đi {trung tâm y tế → 1 → 3 → 5 → 2 → 4 → trung tâm y tế} vi phạm
+trong thời gian chờ giới hạn L của khách hàng 1 và 3. Tương tự, hai chuyến
+w
+đi {trung tâm y tế → 1 → 2 → 3 → trung tâm y tế} và {trung tâm y tế → 4
+→ 5 → trung tâm y tế} được tạo ra khi áp dụng phương pháp 3, bởi vì hành
+trình {trung tâm y tế → 1 → 2 → 3 → 4 → 5 → trung tâm y tế} vượt quá
+thời gian chờ tối đa L của mẫu xét nghiệm khách hàng 1 và 2. Nhận thấy
+w
+rằng, trong trường hợp vị trí của khách hàng phân bố vòng tròn xung quanh
+trung tâm y tế (xem Hình 3.4c), nên áp dụng phương pháp 3.
+3.4 Neighborhoods
+Để có thể giải quyết vấn đề đặt ra một cách hiệu quả, nghiên cứu này đã
+tạo ra năm neighborhoods Inter-route (thay đổi vị trí khách hàng giữa các
+hành trình) và Intra-route (thay đổi vị trí khách hàng trên cùng một hành
+trình). Điều này không chỉ cho phép mỗi neighborhood truyền thông tin cho
+những neighborhoods khác, mà còn làm tăng đáng kể khả năng của thuật
+toán trong việc khám phá không gian tìm kiếm mới. Các hình từ hình 3.5 -
+3.10 biểu diễn mô tả cho các neighborhoods này, trong các hình đó, mỗi nút
+tương ứng với một khách hàng; nét liền nối giữa hai khách hàng nằm liên tiếp
+nhau trên hành trình; nét đứt nối giữa hai khách hàng có thể không liên tiếp
+nhau trên hành trình, tức là trên hành trình giữa hai khách hàng này có thể
+có khách hàng khác. Năm neighborhoods được sử dụng chi tiết như sau:
+29
+
+--- Page 43 ---
+Hình 3.5: Minh họa move(1,0)
+Hình 3.6: Minh họa move(1,1)
+Hình 3.7: Minh họa move(2,0)
+Hình 3.8: Minh họa move(2,1)
+• move(1,0): Đối với mỗi hai khách hàng x và y, khách hàng x được lấy từ
+vị trí hiện tại của nó và được chèn vào sau y (Hình 3.5).
+• move(1,1): Hai khách hàng x và y được đổi vị trí cho nhau (Hình 3.6).
+• move(2,0): Hai khách hàng liền kề x, x′ trong cùng một chuyến đi được
+lấy từ vị trí hiện tại của chúng và chèn vào sau khách hàng y (Hình 3.7).
+• move(2,1): Hoán đổi hai khách hàng liền kề x, x′ trong cùng một chuyến
+đi với một khách hàng y khác (Hình 3.8).
+• 2-opt move:
+30
+
+--- Page 44 ---
+Hình 3.9: Minh họa 2-opt move trên cùng hành trình
+Hình 3.10: Minh họa 2-opt move trên hai hành trình khác nhau
+– Đối với mỗi hai khách hàng x và y trong cùng một hành trình của
+mỗi kỹ thuật viên/máy bay không người lái, các cạnh (x,x′), (y,y′)
+bắt nguồn từ họ sẽ bị loại bỏ, hai cạnh (x,y), (y,y′) sẽ được thêm
+vào: một cạnh trong đó kết nối hai khách hàng này và cạnh còn lại
+kết nối khách hàng ngay sau họ. Hình 3.9 minh họa một ví dụ về
+2-opt trên cùng một hành trình. Loại neighborhood này sẽ làm đảo
+ngược thứ tự của khách hàng trong đoạn x′...y.
+– Đối với mỗi hai khách hàng x, y trong các hành trình khác nhau
+của kỹ thuật viên/máy bay không người lái, các đoạn hành trình
+sau họ được hoán đổi để bảo toàn thứ tự của khách hàng tiếp theo
+họ trong mỗi hành trình (xem Hình 3.10). Trong trường hợp này,
+các khả năng sau được xem xét: x và y được phục vụ bởi hai kỹ
+thuật viên, x và y được phục vụ bởi các hành trình khác nhau của
+cùng một máy bay không người lái hoặc hai máy bay không người
+lái, x và y được phục vụ bởi một kỹ thuật viên và một máy bay
+không người lái.
+Trong tất cả các neighborhoods, các trường hợp tạo ra bất kỳ lời giải nào
+trong đó khách hàng của nhóm C nằm trên các hành trình của máy bay
+1
+không người lái đều được coi là không hợp lệ và không được xem xét.
+31
+
+--- Page 45 ---
+3.5 Danh sách Tabu và kích thước danh sách Tabu
+Mỗi một neighbordhood sẽ có 1 danh sách Tabu riêng. Các thành phần
+của một lời giải được tạo ra bởi một neighborhoods được xem xét theo tabu
+như sau:
+• move(1,0): Vị trí của khách hàng x vừa được chèn vào sau khi khách
+hàng y không thể thay đổi bằng move(1,0) trong khi nó là tabu.
+• move(1,1): Hai khách hàng x và y vừa được hoán đổi không thể được
+hoán đổi lại khi chúng đang là tabu.
+• move(2,0): Vị trí của khách hàng x, x′ vừa được chèn sau khách hàng y,
+không thể thay đổi bằng move(2,0) khi chúng đang là tabu.
+• move(2,1): Khách hàng x, x′ và y vừa được hoán đổi không thể được
+hoán đổi lại khi chúng đang là tabu.
+• 2-opt move: 2-opt đã được áp dụng cho khách hàng x và y không thể
+được áp dụng lại cho cùng những khách hàng đó khi chúng đang là tabu.
+Mỗi trạng thái tabu được lưu trữ trong danh sách Tabu tương ứng cho θ
+lần lặp, trong đó θ là một tham số được xác định trước. Trong tìm kiếm tabu
+của ở nghiên cứu này, một hành động thuộc danh sách Tabu chỉ được chấp
+nhận nếu nó cải thiện lời giải tốt nhất hiện tại z .
+best
+3.6 Post-optimization
+Lời giải tốt nhất thu được thông qua tìm kiếm Tabu được tăng cường
+bằng cách áp dụng một số kỹ thuật Local Search cơ bản trên các hành trình
+của các kỹ thuật viên và máy bay không người lái, bao gồm:
+• Tiến trình Ejection chain thực hiện việc đổi chỗ khách hàng trên ba
+hành trình.
+• Bốn toán tử intra-route (Hình 3.11) được sử dụng là: Relocate, Ex-
+change, 2-opt [42] và Or-opt [43]. Những toán tử này chỉ thực hiện đổi
+chỗ các khách hàng trên cùng một hành trình.
+32
+
+--- Page 46 ---
+Hình 3.11: Minh họa toán tử Intra-route
+Hình 3.12: Minh họa toán tử Inter-route
+• Sáu toán tử inter-route (Hình 3.12) được sử dụng là: Relocate, Ex-
+change, Or-opt [43], 2-opt* [44], CROSS-exchange [45], Ejection chain
+[46]. Những toán tử này sẽ thực hiện đổi chỗ các khách hàng trên hai
+hành trình.
+Tiến trình post-optimization được mô tả trong 3.13. Tiến trình được bắt
+đầu với việc áp dụng kỹ thuật Ejection chain trên tất cả các hành trình của
+cả kỹ thuật viên và máy bay không người lái. Quá trình này tiếp tục bằng
+cách áp dụng theo thứ tự ngẫu nhiên các toán tử Inter-route. Các lân cận của
+lời giải sẽ được tìm kiếm trên tất cả các cặp chuyến đi của kỹ thuật viên và
+máy bay không người lái. Lời giải thu được sau đó được cập nhật và quá trình
+này được lặp lại cho đến khi không thể tìm thấy cải tiến nào nữa. Sau đó,
+việc tìm kiếm được tiếp tục bằng cách lần lượt cải thiện từng hành trình của
+33
+
+--- Page 47 ---
+Hình 3.13: Mô tả tiến trình Post-optimization
+kỹ thuật viên và máy bay không người lái. Các toán tử Intra-route sẽ được
+áp dụng ngẫu nhiên tương tự như Inter-route để tìm kiếm lời giải tốt hơn.
+34
+
+--- Page 48 ---

@@ -1,7 +1,7 @@
 \documentclass[../DoAn.tex]{subfiles}
 \begin{document}
 
-Chương này đánh giá thuật toán đề xuất bằng thực nghiệm. Mục~\ref{sec:exp_data} mô tả bộ dữ liệu. Mục~\ref{sec:exp_metrics} và Mục~\ref{sec:exp_setup} trình bày các tham số đánh giá, môi trường và kịch bản thí nghiệm. Mục~\ref{sec:exp_ref} so sánh kết quả với lời giải tham chiếu. Mục~\ref{sec:exp_seqrand} so sánh hai chiến lược chọn toán tử tuần tự và ngẫu nhiên qua năm lần chạy độc lập. Mục~\ref{sec:exp_time} phân tích thời gian chạy. Mục~\ref{sec:exp_tlim} so sánh hai chiến lược khi thời gian giải mỗi bài bị giới hạn ở mức thấp hơn.
+Chương này đánh giá thuật toán đề xuất bằng thực nghiệm. Mục~\ref{sec:exp_data} mô tả bộ dữ liệu. Mục~\ref{sec:exp_metrics} và Mục~\ref{sec:exp_setup} trình bày các tham số đánh giá, môi trường và kịch bản thí nghiệm. Mục~\ref{sec:exp_tabusize} khảo sát ảnh hưởng của kích thước danh sách Tabu để biện minh cho giá trị $\tau_0$ dùng trong các mục còn lại. Mục~\ref{sec:exp_ref} so sánh kết quả với lời giải tham chiếu. Mục~\ref{sec:exp_seqrand} so sánh hai chiến lược chọn toán tử tuần tự và ngẫu nhiên qua năm lần chạy độc lập. Mục~\ref{sec:exp_time} phân tích thời gian chạy. Mục~\ref{sec:exp_tlim} so sánh hai chiến lược khi thời gian giải mỗi bài bị giới hạn ở mức thấp hơn.
 
 % ============================================================
 \section{Bộ dữ liệu}
@@ -76,6 +76,45 @@ Về thời gian, đồ án ghi nhận ba đại lượng cho mỗi lần giải
 Chương trình được biên dịch bằng g++ 16.2 (MSYS2) với chuẩn C++17 và tùy chọn tối ưu \texttt{-O2}, chạy trên máy tính dùng bộ xử lý Intel Core i5-13500 (14 nhân), 32 GB RAM, hệ điều hành Windows 11.
 
 Thí nghiệm chính so sánh hai chiến lược sinh lân cận \texttt{seq} và \texttt{random} đã trình bày ở Mục~\ref{subsec:modes}. Hai chiến lược này có cùng chi phí cho mỗi vòng lặp và chỉ khác nhau ở cách chọn toán tử, nên so sánh giữa chúng phản ánh trực tiếp ảnh hưởng của cách chọn toán tử. Mỗi chiến lược được chạy năm lần độc lập trên toàn bộ 80 instance với các hạt giống ngẫu nhiên (seed) $1, 2, 3, 4, 5$. Hai chiến lược dùng chung bộ tham số trong Bảng~\ref{tab:params}, với số move lấy mẫu mỗi vòng $N_s = 1000$. Giới hạn thời gian được đặt là $T_{\text{lim}} = 3000$ giây cho mỗi instance và số vòng lặp tối đa được đặt rất lớn ($N_{\max} = 10^9$), để thuật toán dừng theo điều kiện không cải thiện $H_{\text{stop}} = 5000$ vòng. Trong thực tế, không lần giải nào chạm tới giới hạn thời gian. Để rút ngắn tổng thời gian thí nghiệm, mười lần chạy được thực hiện song song trên mười tiến trình độc lập. Do các tiến trình chia sẻ bộ nhớ đệm và băng thông bộ nhớ của cùng một bộ xử lý, thời gian đo được có thể lớn hơn một chút so với khi chạy riêng lẻ, nhưng điều kiện này như nhau cho cả hai chiến lược.
+
+% ============================================================
+\section{Ảnh hưởng của kích thước danh sách Tabu}
+\label{sec:exp_tabusize}
+% ============================================================
+
+Tenure cơ sở $\tau_0$ (Bảng~\ref{tab:params}) quyết định thời gian một thuộc tính bị cấm quay lại, với tenure thực tế $\tau \sim \mathcal{U}[\tau_0, 2\tau_0]$. Để chọn giá trị $\tau_0$ dùng cho các thực nghiệm còn lại của chương này, $\tau_0$ được quét qua tập $\{3, 5, 7, 9, 11, 15\}$, với các tham số khác giữ nguyên như Bảng~\ref{tab:params} và chiến lược chọn toán tử tuần tự (\texttt{seq}). Mỗi giá trị $\tau_0$ được chạy năm lần độc lập (seed $1$–$5$) trên toàn bộ 80 instance, với cùng ngân sách $T_{\text{lim}} = 3000$ giây và điều kiện dừng $H_{\text{stop}} = 5000$ như Mục~\ref{sec:exp_setup}.
+
+Bảng~\ref{tab:tabusize} tổng hợp tổng makespan theo nhóm kích thước cho từng giá trị $\tau_0$, tính trên các instance mà toàn bộ $6 \times 5 = 30$ lần chạy đều cho lời giải khả thi (cột "Inst. tính"). Cột "Lần tốt nhất" là tổng makespan nhỏ nhất trong năm lần chạy, cột "Trung bình" là trung bình tổng makespan qua năm lần.
+
+\begin{table}[H]
+\centering
+\caption{Tổng makespan theo nhóm kích thước ứng với từng giá trị $\tau_0$}
+\label{tab:tabusize}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rr|cc|cc|cc}
+\toprule
+ & & \multicolumn{2}{c|}{$\tau_0 = 3$ (tốt nhất)} & \multicolumn{2}{c|}{$\tau_0 = 5$} & \multicolumn{2}{c}{$\tau_0 = 7$ (dùng ở các mục sau)} \\
+$n$ & \textbf{Inst. tính} & Lần tốt nhất & Trung bình & Lần tốt nhất & Trung bình & Lần tốt nhất & Trung bình \\
+\midrule
+6   & 12 & 28196,55  & 28196,55  & 28196,55  & 28196,55  & 28196,55  & 28196,55 \\
+10  & 12 & 36013,11  & 36013,11  & 36013,11  & 36013,11  & 36013,11  & 36013,11 \\
+12  & 12 & 40439,15  & 40439,15  & 40439,15  & 40439,15  & 40439,15  & 40439,15 \\
+20  & 12 & 25842,37  & 25875,24  & 25841,87  & 25900,53  & 25889,15  & 25964,53 \\
+50  & 16 & 115332,92 & 115372,19 & 115384,64 & 115444,43 & 115386,60 & 115472,75 \\
+100 & 15 & 115599,72 & 115797,64 & 115685,35 & 115919,00 & 115939,20 & 116005,50 \\
+\midrule
+\textbf{Tổng} & 79 & \textbf{361427,09} & \textbf{361693,89} & 361808,02 & 361912,78 & 361910,64 & 362091,59 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Bảng~\ref{tab:tabusize} cho thấy makespan tăng đơn điệu theo $\tau_0$ ở mọi nhóm kích thước (ngoại trừ chênh lệch không đáng kể giữa $\tau_0=3$ và $\tau_0=5$ ở nhóm 20 khách): $\tau_0=3$ cho tổng makespan nhỏ nhất, $\tau_0=15$ lớn nhất (không đưa vào bảng để gọn, xem \texttt{report/so\_sanh\_tabu\_size.md}). Trên toàn bộ 79/80 instance được tính (một instance, \texttt{100.20.3}, bị loại vì có 1/30 lần chạy không khả thi với $\tau_0=9$), $\tau_0=3$ tốt hơn $\tau_0=7$ khoảng $0{,}13\%$ theo lần chạy tốt nhất và $0{,}11\%$ theo trung bình. Tabu tenure nhỏ cũng giúp thuật toán đạt điều kiện dừng $H_{\text{stop}}$ nhanh hơn: tổng thời gian giải 80 instance trong một lần chạy trung bình là $3820$ giây với $\tau_0=3$, so với $3926$ giây ($\tau_0=7$) và $5496$ giây ($\tau_0=15$), tức nhanh hơn khoảng $2{,}7\%$ so với $\tau_0=7$ và khoảng $30\%$ so với $\tau_0=15$.
+
+Xu hướng này có thể giải thích bởi cơ chế hoạt động của danh sách Tabu: tenure nhỏ giải phóng thuộc tính bị cấm sớm hơn, cho phép thuật toán khai thác lại các vùng lân cận vừa rời đi, phù hợp với không gian tìm kiếm của bài toán này nơi cực tiểu địa phương không quá "dính" (nhờ sáu toán tử lân cận đa dạng và Ruin \& Recreate). Tenure lớn buộc thuật toán phải di chuyển xa hơn trước khi được quay lại, làm chậm quá trình khai thác mà không mang lại lợi ích tương xứng về đa dạng hóa. Tuy nhiên, ở nhóm 100 khách, $\tau_0=3$ lại có độ lệch chuẩn giữa năm lần chạy cao hơn ($150{,}03$ so với $64{,}30$ của $\tau_0=7$), cho thấy tenure nhỏ đánh đổi một phần độ ổn định ở các bài toán lớn để lấy tốc độ hội tụ nhanh hơn.
+
+Mức chênh lệch khoảng $0{,}1\%$ giữa $\tau_0=3$ và $\tau_0=7$ là nhỏ so với makespan, tương tự mức chênh lệch giữa hai chiến lược chọn toán tử ở Mục~\ref{sec:exp_seqrand}. Đồ án vẫn giữ $\tau_0 = 7$ cho các thực nghiệm còn lại của chương này vì hai lý do. Thứ nhất, ở nhóm 100 khách — nơi chi phí mỗi lần chạy lớn nhất và việc phải chạy lại là tốn kém nhất — $\tau_0=7$ cho kết quả ổn định hơn rõ rệt giữa các lần chạy (độ lệch chuẩn $64{,}30$ so với $150{,}03$ của $\tau_0=3$), nên được ưu tiên hơn mức cải thiện trung bình khoảng $0{,}1\%$. Thứ hai, toàn bộ các thực nghiệm khác của chương này (Mục~\ref{sec:exp_ref} đến Mục~\ref{sec:exp_tlim}) đã được chạy với $\tau_0=7$; giữ nguyên giá trị này đảm bảo các so sánh giữa các mục trong chương là nhất quán, thay vì phải chạy lại toàn bộ 80 instance với mọi kịch bản chỉ để đổi lấy một cải thiện nằm trong khoảng dao động giữa các lần chạy đã quan sát được ở Bảng~\ref{tab:runs}.
+
+Cũng cần lưu ý số lần không tìm được lời giải khả thi hầu như không đổi theo $\tau_0$ (chỉ 1/400 lần chạy không khả thi, ở $\tau_0=9$), cho thấy kích thước danh sách Tabu không phải nguyên nhân chính của khó khăn tìm lời giải khả thi ở các bài toán lớn đã phân tích ở Mục~\ref{sec:exp_time}.
 
 % ============================================================
 \section{So sánh với lời giải tham chiếu}

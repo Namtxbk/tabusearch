@@ -1,0 +1,371 @@
+Chương 2
+Bài toán xác định lịch trình của hệ
+thống lấy mẫu tại nhà hỗ trợ bởi
+máy bay không người lái nhằm tối
+thiểu hóa thời gian làm việc
+Vừa qua, đại dịch COVID xảy ra đã thúc đẩy sự phát triển mạnh mẽ của
+mô hình hình cung cấp dịch vụ lấy mẫu xét nghiệm tại nhà. Dịch vụ lấy mẫu
+tại nhà ngày càng là một dịch vụ phổ biến. Tại Việt Nam, Medlatec có thể
+coi là doanh nghiệp đi đầu trong lĩnh vực này. Khi khách hàng có nhu cầu
+lấy mẫu tại nhà, các nhân viên của trung tâm xét nghiệm sẽ đến tận nhà và
+thu thập mẫu phẩm xét nghiệm như là mẫu máu, nước tiểu, mẫu dịch tiết hô
+hấp, lông, tóc, móng hay chất tiết khác của cơ thể, sau đó mang về trung tâm
+xét nghiệm. Tuy nhiên, không phải mẫu xét nghiệm nào cũng cần nhân viên
+tới tận nhà lấy để thu thập. Ví dụ như mẫu nước tiểu hay lông tóc móng thì
+khách hàng hoàn toàn có thể tự lấy được. Vì vậy, nếu giải quyết được vấn đề
+vận chuyển mẫu này về trung tâm xét nghiệm thì quy trình thực hiện sẽ cải
+thiện rất nhiều về mặt thời gian và chi phí. Từ đây, ý tưởng sử dụng máy bay
+không người lái để hỗ trợ việc mang mẫu trở về trung tâm xét nghiệm được
+xây dựng. Từ những phân tích trên, có thể thấy rằng bài toán Xác định lịch
+trình của hệ thống lấy mẫu tại nhà hỗ trợ bởi máy bay không người lái nhằm
+tối thiểu hóa thời gian làm việc là một bài toán thực tiễn, có thể mang lại
+hiệu quả thực tế cao, giúp cải thiện chất lượng dịch vụ và tiết kiệm chi phí.
+2.1 Phát biểu bài toán
+Hệ thống dịch vụ lấy mẫu trong PTDS-DDSS bao gồm một trung tâm y
+tế nơi đặt trụ sở của một tập hợp các kỹ thuật viên k ∈ K và một tập hợp các
+máy bay không người lái giống nhau d ∈ D. Một tập các địa điểm mà khách
+13
+
+--- Page 27 ---
+hàng yêu cầu lấy mẫu. Khách hàng được phân thành hai loại: (1) loại thứ
+nhất chỉ có thể được phục vụ bởi kỹ thuật viên do sự phức tạp của kỹ thuật
+lấy mẫu hoặc yêu cầu của khách hàng, (2) loại thứ hai có thể được phục vụ
+bởi bất kỳ kỹ thuật viên hoặc máy bay không người lái nào. Trong hệ thống
+này, mỗi kỹ thuật viên chỉ thực hiện một hành trình khởi hành từ trung tâm
+y tế, lấy mẫu y tế ở một nhóm khách hàng, sau đó mang chúng trở lại trung
+tâm y tế. Vì máy bay không người lái và kỹ thuật viên hoạt động riêng biệt
+nên mỗi máy bay không người lái có thể thực hiện nhiều hành trình và trong
+mỗi hành trình, xuất phát từ trung tâm y tế, bay tới một hoặc một số khách
+hàng để lấy mẫu, rồi mang mẫu đã lấy được quay trở về trung tâm xuất phát.
+Thời gian của mỗi hành trình của máy bay không người lái không được dài
+hơn thời gian bay tối đa L do dung lượng pin có hạn. Để nâng cao chất lượng
+d
+của hệ thống dịch vụ lấy mẫu, giả định rằng mỗi mẫu được lấy sẽ có giới hạn
+thời gian chờ cho phép, được định nghĩa là L . Tức là thời gian từ khi mẫu
+w
+được lấy cho tới khi nó được mang trở về trung tâm y tế không được cao hơn
+L . Ngoài ra, có các giả định sau:
+w
+• Khi đến địa điểm của khách hàng, kỹ thuật viên và máy bay không người
+lái phải lấy mẫu từ khách hàng ngay lập tức (coi như không có độ trễ).
+• Thời gian kỹ thuật viên và máy bay không người lái lấy mẫu từ khách
+hàng và thời gian sạc lại máy bay không người lái tại trung tâm y tế
+được coi là không đáng kể.
+• Kỹ thuật viên và máy bay không người lái không thể thăm lại bất cứ
+khách hàng nào đã được lấy mẫu trước đó.
+• Máy bay không người lái luôn được sạc đầy khi rời trung tâm y tế và
+bay liên tục trong mọi hành trình.
+Tất cả các kỹ thuật viên và máy bay không người lái phải rời khỏi trung
+tâm y tế từ thời điểm 0. Mục đích của bài toán này là giảm thiểu thời gian
+hoạt động của hệ thống dịch vụ lấy mẫu, tức là thời gian làm việc tối đa của
+tất cả kỹ thuật viên và máy bay không người lái.
+Hình 2.1 minh họa một lời giải của PTDS-DDSS bao gồm một kỹ thuật
+viên và hai máy bay không người lái. Các đường nét liền biểu thị chuyến đi
+của kỹ thuật viên, các đường đứt nét biểu thị các chuyến đi của máy bay
+không người lái. Các nút tròn đại diện cho khách hàng, trong đó các nút tròn
+14
+
+--- Page 28 ---
+Hình 2.1: Ví dụ về một lời giải của PTDS-DDSS
+trắng tương ứng với khách hàng yêu cầu chỉ được kỹ thuật viên phục vụ, các
+nút còn lại tương ứng với khách hàng có thể được kỹ thuật viên hoặc máy
+bay không người lái phục vụ.
+2.2 Nghiên cứu liên quan
+Với những đặc điểm của bài toán PTDS-DDSS, phần này tổng hợp các
+nghiên cứu liên quan về: (1) bài toán lập lịch song song xe tải và máy bay
+không người lái, (2) ứng dụng máy bay không người lái trong giao hàng liên
+quan đến sức khỏe.
+2.2.1 Bài toán lập lịch song song xe tải và máy bay không
+người lái
+Các nghiên cứu về việc sử dụng máy bay không người lái trong các bài
+toán lập lịch có thể được phân thành ba loại: (1) máy bay không người lái
+hoặc một số máy bay không người lái thực hiện việc giao hàng, (2) hai đội
+máy bay không người lái và xe tải hoạt động riêng biệt song song với nhau,
+(3) đội phương tiện hỗn hợp gồm máy bay không người lái và xe tải làm việc
+cùng nhau để giao hàng đồng bộ. PTDS-DDSS chia sẻ cơ chế song song với
+loại thứ hai. Ý tưởng sử dụng song song máy bay không người lái và xe tải
+15
+
+--- Page 29 ---
+để giao hàng nhanh hơn lần đầu tiên được nghiên cứu bởi Murray và Chu
+[15]. Trong nghiên cứu đó, một xe tải duy nhất và một đội máy bay không
+người lái đồng nhất phục vụ một nhóm khách hàng để tối thiểu hóa thời gian
+làm việc, trong khi không có sự phối hợp giữa máy bay không người lái và xe
+tải. Máy bay không người lái có thể thực hiện các chuyến đi qua lại giữa kho
+và khách hàng, nhưng chỉ phục vụ một khách hàng trên mỗi chuyến đi. Các
+tác giả đã đề xuất phương pháp heuristic dựa trên việc xây dựng một lời giải
+ban đầu trong đó máy bay không người lái phục vụ tất cả các khách hàng
+đủ điều kiện (ví dụ: những người có nhu cầu giao hàng không vượt quá khả
+năng của máy bay không người lái) trong khi những khách hàng còn lại được
+phục vụ bởi xe giao hàng và sau đó áp dụng Local Search để cải thiện lời giải
+này. PTDS-DDSS đề xuất mở rộng nghiên cứu của Murray và Chu [15] bằng
+cách cho phép nhiều kỹ thuật viên (tức là nhiều xe tải trong kịch bản dịch
+vụ bưu chính của [15]) và cho phép mỗi chuyến đi của máy bay không người
+lái có thể phục vụ nhiều hơn một khách hàng nhưng trong phạm vi thời gian
+bay giới hạn. Ngoài ra, để giải quyết vấn đề chất lượng dịch vụ của hệ thống
+dịch vụ lấy mẫu, vấn đề đặt ra là xem xét giới hạn thời gian chờ đợi cho phép
+để một mẫu được đến trung tâm y tế kể từ thời điểm mẫu đó được lấy. Theo
+như tìm hiểu đến hiện tại, đây là một ràng buộc đặc trưng của hệ thống dịch
+vụ lấy mẫu, chưa được xem xét trong tài liệu. Trong nghiên cứu [23], các tác
+giả đã đề xuất phương pháp meta-heuristics giải bài toán giao vận trong đó
+phương tiện truyền thống (xe tải) và máy bay không người lái hoạt động độc
+lập với nhau (Parallel Drone Scheduling TSP – PDSTSP). Nghiên cứu này sử
+dụng kết hợp giữa lời giải của bài toán quy hoạch nguyên tuyến tính hỗn hợp
+(MILP) và phương pháp heuristic. Những tính toán thực nghiệp của nhóm
+tác giả đã chỉ ra rằng thuật toán đề xuất của họ rất hiệu quả và có thể coi
+là một trong những phương pháp tốt nhất được công bố tính đến thời điểm
+đó, cả về chất lượng lời giải cũng như hiệu năng tính toán. Bảng 2.1 tóm
+tắt các đặc điểm chính của bài toán lập lịch xe tải và máy bay không người
+lái song song sử dụng nhiều xe tải và máy bay không người lái được nghiên
+cứu trong các tài liệu khoa học, từ đó biểu diễn so sánh giữa các đặc điểm
+chính của bài toán PTDS-DDSS với các bài toán khác. Có thể thấy rằng, đối
+với các nghiên cứu với hàm mục tiêu là giảm thiểu thời gian làm việc của hệ
+thống, sẽ không cần phải xem xét đến giới hạn thời gian làm việc. Bài toán
+PTDS-DDSS được áp dụng trong kịch bản của một hệ thống dịch vụ lấy mẫu,
+nơi các kỹ thuật viên và máy bay không người lái đến thăm khách hàng để
+lấy các bộ xét nghiệm cỡ nhỏ như tóc, máu và mẫu nước tiểu. Do đó, sẽ hợp
+16
+
+--- Page 30 ---
+lý khi không xem xét năng lực của máy bay không người lái và kỹ thuật viên
+trong bài toán PTDS-DDSS. Các nghiên cứu khác trong Bảng 2.1 đã nghiên
+cứu về bài toán đối với dịch vụ bưu chính, khi đó thì hạn chế về sức chứa của
+phương tiện thực sự là một vấn đề thực tế cần được xem xét.
+Bảng 2.1: Tóm tắt nghiên cứu liên quan
+Nghiêncứu Giớihạn Trọngtải Trọngtải Giớihạn Dronethăm Drone Giớihạn Mụctiêu Phươngpháp
+baycủa drone xetải thờigian nhiềukhách đinhiều thờigianchờ
+drone làmviệc mỗichuyến chuyến
+Ulmer&Thomas[24] có không không có không có không Sốkhách Heuristic
+đượcphụcvụ
+Chenetal.[25] có không không có không có không Sốkhách DeepQ-learning
+đượcphụcvụ
+Nguyenetal.[26] có có có có không có không Chiphí MILP,
+hoạtđộng Metaheuristic
+Rajetal.[27] có không không không không có không Thờigian Branch-and-price
+làmviệc
+Ham[18] có không không không không có không Thờigian Constraint
+làmviệc programming
+Wangetal.[28] có có không không có có không Thờigian Threestepheuristic
+làmviệc
+Saleuetal.[29] có không không không không có không Thờigian Branch-and-cut,
+làmviệc Localsearch
+Nghiêncứunày có không không không có có có Thờigian MILP,Tabusearch
+làmviệc
+2.2.2 Ứng dụng máy bay không người lái trong giao hàng
+liên quan đến sức khỏe
+Việc sử dụng máy bay không người lái trong lĩnh vực chăm sóc sức khỏe,
+các dịch vụ liên quan đến y tế và cứu trợ thiên tai cũng đã thu hút sự chú ý
+của các nhà nghiên cứu (các nghiên cứu [30], [31]). Tuy nhiên, phần lớn các
+tài liệu đó chỉ tập trung vào việc sử dụng máy bay không người lái hoặc một
+đội máy bay không người lái chỉ để vận chuyển, thay vì làm thế nào để tích
+hợp chúng vào các phương pháp truyền thống. Chỉ có nghiên cứu của Scott
+et al. [32] xem xét phương thức lai giữa xe tải và máy bay không người lái để
+giao hàng. Họ nghiên cứu vấn đề trong đó vật phẩm y tế khẩn cấp cần được
+chuyển đến một khu vực ở khá xa, không thể phục vụ hoàn toàn bằng đường
+bộ nhưng lại quá xa đối với việc giao hàng bằng máy bay không người lái.
+Trong trường hợp này, một máy bay không người lái được sử dụng để giao
+hàng, trong khi một chiếc xe tải đóng vai trò như một kho di động để máy
+bay không người lái nạp lại và máy bay không người lái chỉ thực hiện một lần
+giao hàng trong mỗi chuyến đi. Vấn đề này giống với chế độ đồng bộ hóa như
+đã đề cập ở phần trên. Vì vậy, bài toán Xác định lịch trình của hệ thống lấy
+mẫu tại nhà hỗ trợ bởi máy bay không người lái nhằm tối thiểu hóa thời gian
+làm việc còn chưa được nghiên cứu nhiều và rất cần có một nghiên cứu định
+nghĩa bài toán, xây dựng mô hình toán học và đề xuất phương pháp giải phù
+hợp đầu tiên.
+17
+
+--- Page 31 ---
+2.3 Mô hình toán học
+Đặt C = {1,2,..,c} là tập tất cả các khách hàng và C ⊂ C là tập các khách
+1
+hàng mà chỉ có thể được phục vụ bởi kỹ thuật viên, C = C \ C là tập các
+2 1
+khách hàng có thể được phục vụ bởi cả drone và kỹ thuật viên. Dù chỉ có 1
+trung tâm y tế trong hệ thống, tuy nhiên, để thuận tiện trong việc xây dựng
+mô hình toán học, chúng ta sẽ đặt nút mà drone và kỹ thuật viên xuất phát
+là nút 0 và nút mà mẫu được mang về là c+1, trong đó, c là số lượng khách
+hàng cần phục vụ. Khi đó, N = {0,1,...,c + 1} biểu diễn tập tất cả các nút
+trong mạng. Thời gian để kỹ thuật viên di chuyển từ nút i ∈ N \{c+1} tới
+nút j ∈ N \{0} là τ . Thời gian di chuyển tương ứng cho drone là τ ′ .
+ij ij
+Bảng 2.2 tóm tắt các kỹ hiệu được sử dụng trong mô hình quy hoạch tuyến
+tính nguyên hỗn hợp MILP. Thuật ngữ node đề cập đến vị trí của khách hàng
+hoặc trung tâm y tế.
+Minimize{Maximium{A ,B }} ∀k ∈ K,d ∈ D (2.1)
+k d
+xk ∈ {0,1} ∀i ∈ C ∪{0}, ∀j ∈ C ∪{c+1}, k ∈ K (2.2)
+ij
+ydr ∈ {0,1} ∀i ∈ C ∪{0}, ∀j ∈ C ∪{c+1}, d ∈ D, r ∈ R (2.3)
+ij 2 2
+A ≥ 0 ∀k ∈ K (2.4)
+k
+B ≥ 0 ∀d ∈ D (2.5)
+d
+Tr ≥ 0 ∀d ∈ D, r ∈ R (2.6)
+d
+(cid:88) (cid:88)
+xk = xk ∀k ∈ K (2.7)
+0j i,c+1
+j∈C∪{c+1} i∈C∪{0}
+18
+
+--- Page 32 ---
+Bảng 2.2: Ký hiệu được sử dụng trong mô hình toán học
+Tham số
+τ Thời gian kỹ thuật viên di chuyển từ nút i tới nút j
+ij
+τ′ Thời gian drone di chuyển từ nút i tới nút j
+ij
+L Giới hạn thời gian bay của drone
+d
+L Thời gian chờ tối đa của mỗi mẫu
+w
+Tập
+C Tập các khách hàng chỉ có thể được phục vụ bởi kỹ thuật viên
+1
+C Tập các khách hàng có thể được phục vụ bởi cả kỹ thuật viên và drone
+2
+C Tập tất cả các khách hàng, C = C ∪C
+1 2
+N Tập tất cả các nút trong mạng
+R Tập các hành trình bay của drone
+D Tập các drone
+K Tập các kỹ thuật viên
+Chỉ số
+i,j,z Chỉ số khách hàng và trung tâm y tế
+(0, c+1 tương ứng là nút trung tâm xuất phát và trở về)
+r Chỉ số hành trình của drone
+d Chỉ số của drone
+k Chỉ số của kỹ thuật viên
+Biến
+xk Biến nhị phân; là 1 nếu kỹ thuật viên kth di chuyển từ nút i tới nút j;
+ij
+ngược lại là 0
+ydr Biến nhị phân; là 1 nếu hành trình thứ rth của drone dth di chuyển từ
+ij
+nút i tới nút j; ngược lại là 0
+A Thời gian hoàn thành nhiệm vụ của kỹ thuật viên kth
+k
+B Thời gian hoàn thành nhiệm vụ của drone dth
+d
+Tr Thời gian hoàn thành hành trình thứ rth của drone dth
+d
+lk Thứ tự được thăm của nút i trong hành trình của kỹ thuật viên kth
+i
+ldr Thứ tự được thăm của nút i trong hành trình thứrth của drone dth
+i
+19
+
+--- Page 33 ---
+(cid:88) (cid:88) (cid:88)
+xk = 0 if xk = 0 ∀k ∈ K (2.8)
+ij 0j
+i∈C∪{0}j∈C∪{c+1} j∈C∪{c+1}
+(cid:88)
+xk ≤ 1 ∀k ∈ K (2.9)
+0j
+j∈C∪{c+1}
+(cid:88) (cid:88)
+ydr = ydr ∀d ∈ D, r ∈ R (2.10)
+0j i,c+1
+j∈C i∈C
+2 2
+(cid:88) (cid:88) (cid:88)
+ydr = 0 if ydr = 0,∀d ∈ D, r ∈ R (2.11)
+ij 0j
+i∈C 2 ∪{0}j∈C 2 ∪{c+1} j∈C 2
+(cid:88)
+ydr ≤ 1 ∀d ∈ D, r ∈ R (2.12)
+0j
+j∈C
+2
+lk = 0 ∀k ∈ K (2.13)
+0
+lk = lk +1 if xk = 1 ∀k ∈ K,i ∈ C ∪{0},j ∈ C ∪{c+1} (2.14)
+j i ij
+ldr = 0 ∀d ∈ D, r ∈ R (2.15)
+0
+ldr = ldr +1 if ydr = 1 ∀d ∈ D, r ∈ R,i ∈ C ∪{0},j ∈ C ∪{c+1} (2.16)
+j i ij 2 2
+(cid:88) (cid:88) (cid:88) (cid:88)(cid:88)
+xk + ydr = 1 ∀j ∈ C (2.17)
+ij ij 2
+i∈C∪{0}k∈K i∈C ∪{0}d∈Dr∈R
+2
+(cid:88) (cid:88)
+xk = 1 ∀j ∈ C (2.18)
+ij 1
+i∈C∪{0}k∈K
+20
+
+--- Page 34 ---
+(cid:88) (cid:88) (cid:88) (cid:88)(cid:88)
+xk + ydr = 1 ∀i ∈ C (2.19)
+ij ij 2
+j∈C∪{c+1}k∈K j∈C ∪{c+1}d∈Dr∈R
+2
+(cid:88) (cid:88)
+xk = 1 ∀i ∈ C (2.20)
+ij 1
+j∈C∪{c+1}k∈K
+(cid:88) (cid:88)
+xk = xk ∀j ∈ C, k ∈ K (2.21)
+ij ji
+i∈C∪{0} i∈C∪{c+1}
+(cid:88) (cid:88)
+ydr = ydr ∀j ∈ C , d ∈ D, r ∈ R (2.22)
+ij ji 2
+i∈C ∪{0} i∈C ∪{c+1}
+2 2
+(cid:88) (cid:88)
+ydr ≥ y d,r+1 ∀d ∈ D,r ∈ R (2.23)
+0j 0j
+j∈C j∈C
+2 2
+(cid:88) (cid:88)
+A = xk t ∀k ∈ K (2.24)
+k ij ij
+i∈C∪{0}j∈C∪{c+1}
+(cid:88) (cid:88)
+Tr = ydrt ′ ∀d ∈ D,r ∈ R (2.25)
+d ij ij
+i∈C2∪{0}j∈C2∪{c+1}
+(cid:88)
+B = Tr ∀d ∈ D (2.26)
+d d
+r∈R
+(cid:88)
+A − xk t ≤ L ∀k ∈ K (2.27)
+k 0j 0j w
+j∈C∪{c+1}
+(cid:88)
+Tr − ydrt ′ ≤ L ∀d ∈ D, r ∈ R (2.28)
+d 0j 0j w
+j∈C ∪{c+1}
+2
+Tr ≤ L ∀d ∈ D, r ∈ R (2.29)
+d d
+Hàm mục tiêu biểu diễn bởi (2.1) tối thiểu hóa thời gian làm việc của
+hệ thống. Các ràng buộc (2.2) - (2.6) biểu diễn miền xác định của các biến.
+Các ràng buộc (2.7) - (2.12) đảm bảo rằng mỗi kỹ thuật viên/drone khi đã
+rời khỏi trung tâm y tế thì phải quay về. Mỗi hành trình chỉ rời khỏi trung
+21
+
+--- Page 35 ---
+tâm y tế 1 lần duy nhất. Các ràng buộc (2.13) - (2.16) đảm bảo trong mỗi
+hành trình của kỹ thuật viên và máy bay không người lái sẽ không có chu
+trình con được tạo thành. Các ràng buộc (2.17) - (2.20) đảm bảo mỗi khách
+hàng chỉ được phục vụ một lần bởi kỹ thuật viên hoặc drone. Các ràng buộc
+(2.21) - (2.22) đảm bảo khi kỹ thuật viên/drone đến thăm một khách hàng
+thì nó phải rời khỏi khách hàng đó. Các ràng buộc (2.23) đảm bảo thứ tự các
+hành trình của drone, hành trình thứ r +1 chỉ tồn tại khi có hành trình thứ
+r. Ràng buộc (2.24) tính thời gian hoàn thành nhiệm vụ của kỹ thuật viên.
+Ràng buộc (2.25) tính thời gian hoàn thành mỗi hành trình của drone. Ràng
+buộc (2.26) tính thời gian hoàn thành nhiệm vụ của drone. Các ràng buộc
+(2.27)-(2.28) tương ứng đảm bảo thời gian chờ của các mẫu được lấy bởi kỹ
+thuật viên và máy bay không người lái không được vượt quá thời gian chờ tối
+đa của mẫu. Ràng buộc (2.29) đảm bảo thời gian bay trong mỗi hành trình
+của máy bay không người lái không vượt quá giới hạn bay của nó.
+22
+
+--- Page 36 ---

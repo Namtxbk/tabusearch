@@ -1,0 +1,60 @@
+Chương 5
+Kết luận
+Bài toán xác định lịch trình của hệ thống lấy mẫu tại nhà hỗ trợ bởi máy
+bay không người lái nhằm tối thiểu hóa thời gian làm việc là một bài toán
+thực tiễn và có khả năng ứng dụng cao trong thực tế. Điều này đến từ việc
+sử dụng kết hợp máy bay không người lái để tận dụng những lợi thế của nó
+với hệ thống lấy mẫu hiện có.
+Luận văn này trình bày bài toán PTDS-DDSS giải quyết việc tích hợp
+máy bay không người lái vào hệ thống dịch vụ lấy mẫu hiện có. Với việc đề
+nghiên cứu bài toán này, luận văn đã đạt được những kết quả như sau:
+• Xây dựng mô hình toán học MILP cho bài toán, từ đó có thể giải được
+tối ưu với các bộ dữ liệu nhỏ.
+• Đề xuất thuật toán tìm kiếm Tabu với nhiều neighborhoods để có thể
+giải gần đúng bài toán đặt ra.
+• Kết quả thực nghiệm đã thể hiện rõ ràng hiệu suất vượt trội của việc
+tích hợp máy bay không người lái được đề xuất so với hệ thống dịch vụ
+lấy mẫu chỉ có kỹ thuật viên thông thường.
+Mặc dù những kết quả đạt được là tương đối tích cực, tuy nhiên bài toán
+vẫn có có thể mở rộng trong tương lai theo hướng như là:
+• Thêm nhiệm vụ giao vật phẩm y tế cho máy bay không người lái
+• Thêm ràng buộc về cửa sổ thời gian phục vụ time-windows cho các khách
+hàng
+• Khách hàng mới có thể được bổ sung thêm trong khi quá trình làm việc
+đang diễn ra.
+• Cải thiện thuật toán tìm kiếm Tabu để có thể chạy nhanh hơn.
+45
+
+--- Page 59 ---
+Tài liệu tham khảo
+[1] G. B. Dantzig and J. H. Ramser, “The truck dispatching problem,” Man-
+agement science, vol. 6, no. 1, pp. 80–91, 1959.
+[2] Capricorn4049, “A dji phantom quadcopter uav for commercial and recre-
+ational aerial photography,” 2015.
+[3] L. C. L. Pratt, “A general atomics mq-9 reaper, a hunter-killer surveil-
+lance uav,” 2008.
+[4] S. Boyd, S. P. Boyd, and L. Vandenberghe, Convex optimization. Cam-
+bridge university press, 2004.
+[5] J. Hu, H. Niu, J. Carrasco, B. Lennox, and F. Arvin, “Fault-tolerant co-
+operative navigation of networked uav swarms for forest fire monitoring,”
+Aerospace Science and Technology, vol. 123, p. 107494, 2022.
+[6] L. Cary and J. Coyne, “Icao unmanned aircraft systems (uas), circular
+328,” UVS International, Blyenburgh & Co, vol. 2012, pp. 112–115, 2011.
+[7] J. Hu and A. Lanzon, “An innovative tri-rotor drone and associated dis-
+tributed aerial drone swarm control,” Robotics and Autonomous Systems,
+vol. 103, pp. 162–174, 2018.
+[8] B. P. Tice, “Unmanned aerial vehicles: The force multiplier of the 1990s,”
+Airpower Journal, vol. 5, no. 1, pp. 41–55, 1991.
+[9] J. Hu, P. Bhowmick, I. Jang, F. Arvin, and A. Lanzon, “A decentralized
+cluster formation containment framework for multirobot systems,” IEEE
+Transactions on Robotics, vol. 37, no. 6, pp. 1936–1955, 2021.
+[10] E. Alvarado, “237 ways drone applications revolutionize business,” Drone
+Industry Insights, 2021.
+[11] A. Otto, N. Agatz, J. Campbell, B. Golden, and E. Pesch, “Optimization
+approaches for civil applications of unmanned aerial vehicles (uavs) or
+aerial drones: A survey,” Networks, vol. 72, no. 4, pp. 411–458, 2018.
+46
+
+--- Page 60 ---
+[12] A. A. Nyaaba and M. Ayamga, “Intricacies of medical drones in health-
+care delivery: Implica
