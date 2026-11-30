@@ -12,7 +12,7 @@ param(
     [int[]]$TabuSizes = @(3, 5, 7, 9, 11, 15),
     [int[]]$Seeds = @(1, 2, 3, 4, 5),
     [int]$Sample = 1000,
-    [int]$TimeLimit = 20,
+    [int]$TimeLimit = 3000,
     [string]$Mode = "seq",
     [switch]$Sequential
 )
