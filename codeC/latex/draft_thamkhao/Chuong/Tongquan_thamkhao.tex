@@ -1,0 +1,132 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+% ============================================================
+\section{Bài toán tối ưu}
+\label{sec:baitoan-toiuu}
+% ============================================================
+
+Trong toán học và khoa học máy tính, một bài toán tối ưu có nhiệm vụ tìm kiếm lời giải tốt nhất từ một tập hợp các lời giải khả thi. Các bài toán tối ưu hóa có thể được chia thành hai loại, tùy thuộc vào việc các biến là liên tục hay rời rạc, cụ thể là (i) bài toán tối ưu hóa với các biến rời rạc, được gọi là tối ưu hóa rời rạc, trong đó một đối tượng như số nguyên, hoán vị hoặc đồ thị phải được tìm thấy từ một tập hợp có thể đếm được, và (ii) bài toán với các biến liên tục, được gọi là tối ưu hóa liên tục, trong đó một giá trị tối ưu từ một hàm liên tục phải được tìm thấy.
+
+Dạng chuẩn của một bài toán tối ưu liên tục được cho trong \eqref{eq:obj}--\eqref{eq:eq}:
+\begin{align}
+    \text{minimize} \quad & f_0(x) \label{eq:obj}\\
+    \text{thỏa mãn:} \quad & f_i(x) \le 0, \quad i = 1,\dots,m \label{eq:ineq}\\
+    & h_i(x) = 0, \quad i = 1,\dots,p \label{eq:eq}
+\end{align}
+
+Dạng chuẩn này mô tả bài toán tìm giá trị của $x$ để tối thiểu hóa giá trị của hàm mục tiêu $f_0(x)$ sao cho nó thỏa mãn các điều kiện $f_i(x) \le 0,\ i=1,\dots,m$ và $h_i(x)=0,\ i=1,\dots,p$. Trong đó, $x = (x_1, x_2, \dots, x_n)$ là biến cần tối ưu của bài toán; $f_0(x): \mathbb{R}^n \to \mathbb{R}$ là hàm mục tiêu của bài toán; $f_i(x): \mathbb{R}^n \to \mathbb{R}$ là các ràng buộc bất đẳng thức của bài toán; và $h_i(x): \mathbb{R}^n \to \mathbb{R}$ là các ràng buộc đẳng thức của bài toán. Tập hợp các điểm mà hàm mục tiêu và các ràng buộc được xác định là miền xác định của bài toán, được cho bởi \eqref{eq:domain}:
+\begin{equation}
+    \mathcal{D} = \bigcap_{i=0}^{m} \operatorname{dom} f_i \;\cap\; \bigcap_{i=1}^{p} \operatorname{dom} h_i
+    \label{eq:domain}
+\end{equation}
+
+Giá trị $x^*$ được gọi là tối ưu, hay là lời giải của bài toán, nếu nó làm cho hàm mục tiêu đạt giá trị nhỏ nhất và thỏa mãn tất cả các ràng buộc, nghĩa là với bất kỳ giá trị $z$ nào thỏa mãn $f_i(z) \le 0,\ i=1,\dots,m$ và $h_i(z)=0,\ i=1,\dots,p$ thì ta đều có $f_0(z) \ge f_0(x^*)$.
+
+Bài toán tối ưu là sự trừu tượng hóa đối với bài toán lựa chọn một vector $x \in \mathbb{R}^n$ trong tập các lựa chọn có thể. Biến $x$ biểu diễn cho lựa chọn, ràng buộc $f_i(x) \le 0,\ i=1,\dots,m$ và $h_i(x) = 0,\ i=1,\dots,p$ biểu diễn cho những yêu cầu hay giới hạn đối với những lựa chọn có thể, còn hàm mục tiêu $f_0(x)$ biểu diễn cho chi phí đối với lựa chọn $x$. Một lời giải của bài toán tối ưu chính là một lựa chọn có chi phí tối thiểu (hoặc tối đa) trong số tất cả các lựa chọn có thể thỏa mãn ràng buộc.
+
+Bài toán tối ưu xuất hiện trong cuộc sống hằng ngày dưới nhiều hình thức, chẳng hạn như (i) bài toán tối ưu hóa danh mục đầu tư, nhằm tìm cách tốt nhất để đầu tư một số vốn vào một tập hợp $n$ tài sản; (ii) bài toán \textit{device sizing} trong thiết kế điện tử, nhằm lựa chọn chiều rộng và chiều dài của mỗi thiết bị trong một mạch điện tử; và (iii) bài toán \textit{data fitting}, trong đó nhiệm vụ là tìm một mô hình, từ một nhóm các mô hình tiềm năng, phù hợp nhất với một số dữ liệu quan sát và thông tin trước đó. Một loạt các bài toán thực tế liên quan đến việc ra quyết định, hoặc thiết kế, phân tích và vận hành hệ thống, có thể được đưa ra dưới dạng một bài toán tối ưu hóa, hoặc một số biến thể như bài toán tối ưu hóa đa mục tiêu.
+
+Tối ưu hóa đã trở thành một công cụ quan trọng trong nhiều lĩnh vực. Nó được sử dụng rộng rãi trong kỹ thuật, tự động hóa thiết kế điện tử, hệ thống điều khiển tự động và các vấn đề thiết kế tối ưu phát sinh trong kỹ thuật dân dụng, hóa học, cơ khí và hàng không vũ trụ. Tối ưu hóa cũng được sử dụng cho các vấn đề phát sinh trong thiết kế và vận hành mạng, tài chính, quản lý chuỗi cung ứng, lập kế hoạch và nhiều lĩnh vực khác, và danh sách các ứng dụng vẫn đang tiếp tục mở rộng. Đối với hầu hết các ứng dụng này, tối ưu hóa được sử dụng như một công cụ hỗ trợ ra quyết định cho con người, cho người thiết kế hệ thống hoặc người vận hành hệ thống, là những người giám sát, kiểm tra kết quả và sửa đổi vấn đề (hoặc cách tiếp cận giải pháp) khi cần thiết, đồng thời thực hiện bất kỳ hành động nào được đề xuất bởi bài toán tối ưu hóa, chẳng hạn như mua hoặc bán tài sản để đạt được danh mục đầu tư tối ưu.
+
+Để giải một bài toán tối ưu có rất nhiều thuật toán. Tùy vào từng bài toán, độ phức tạp, yêu cầu đặc biệt về thời gian giải và độ chính xác chấp nhận được mà sẽ có những thuật toán riêng phù hợp với bài toán cụ thể. Về nguyên tắc, do tập các lời giải khả thi là tập hữu hạn $\chi$, nên mọi bài toán tối ưu có thể được giải chính xác bằng thuật toán đơn giản là liệt kê tất cả các phần tử trong $\chi$ và đưa ra phần tử tương ứng với giá trị tốt nhất của hàm mục tiêu. Tuy nhiên, số lượng các lời giải khả thi của tập $\chi$ thường là một số rất lớn, tăng theo cấp số nhân so với kích thước của bài toán, nên cách tiếp cận như vậy sẽ không hiệu quả và khó có thể dùng để giải quyết các bài toán thực tế, khi những bài toán trong thực tế thường yêu cầu thời gian giải nhanh hơn. Những thuật toán giải bài toán tối ưu có thể chia ra làm hai loại: phương pháp giải chính xác và phương pháp giải gần đúng. Các phương pháp giải chính xác có thể xác định lời giải tối ưu của bài toán, trong khi các phương pháp xấp xỉ không đảm bảo sẽ cho lời giải tối ưu.
+
+Đối với một số bài toán, có thể tìm thấy thuật toán chính xác hiệu quả để giải chúng. Ví dụ, bài toán tìm đường đi ngắn nhất (\textit{Shortest Path Problem}) có thể được giải bằng thuật toán Dijkstra hoặc Bellman-Ford, hai thuật toán này có thể cho lời giải tối ưu trong thời gian đa thức. Một hướng tiếp cận khác là xây dựng bài toán tối ưu thành mô hình toán học quy hoạch tuyến tính nguyên hỗn hợp (\textit{Mixed Integer Linear Programming} -- MILP) và giải quyết bằng một bộ giải MILP, ví dụ như Cplex, Gurobi, Xpress, AMPL hay OPL. Tuy nhiên phương pháp này có độ phức tạp tính toán theo hàm mũ, do đó thời gian giải có thể tăng theo hàm mũ với kích thước bài toán. Một số phương pháp giải chính xác khác có thể kể đến như nhánh cận hay quy hoạch động.
+
+Không phải luôn tìm ra được thuật toán chính xác cho mọi bài toán, bởi vì độ phức tạp của bài toán hoặc giới hạn về thời gian giải. Khi đó, ta có thể áp dụng các phương pháp giải gần đúng. Những phương pháp này thường tìm được lời giải tốt nhưng không chắc là lời giải tốt nhất, và thường tốn ít thời gian tính toán hơn so với giải thuật chính xác, vì vậy chi phí thấp hơn. Một số phương pháp giải gần đúng heuristic, meta-heuristic có thể kể đến như mô phỏng luyện kim (\textit{Simulated Annealing}), tìm kiếm Tabu (\textit{Tabu Search}) hay giải thuật di truyền (\textit{Genetic Algorithm}).
+
+% ============================================================
+\section{Máy bay không người lái}
+\label{sec:uav}
+% ============================================================
+
+\subsection{Khái niệm}
+\label{subsec:uav-khainiem}
+
+Máy bay không người lái (\textit{Unmanned Aerial Vehicle} -- UAV), thường được gọi là drone, là một máy bay không có bất kỳ phi công, phi hành đoàn hoặc hành khách nào trên máy bay. UAV là một thành phần của hệ thống máy bay không người lái (\textit{Unmanned Aircraft System} -- UAS), bao gồm việc bổ sung bộ điều khiển trên mặt đất và hệ thống liên lạc với UAV. Chuyến bay của UAV có thể hoạt động dưới sự điều khiển từ xa của người điều khiển, như máy bay điều khiển từ xa (\textit{Remotely-Piloted Aircraft} -- RPA), hoặc với các mức độ tự chủ khác nhau, chẳng hạn như hỗ trợ lái tự động, cho đến máy bay tự động hoàn toàn không có sự can thiệp của con người.
+
+Trong những năm gần đây, những tiến bộ công nghệ trong lĩnh vực robot đã thúc đẩy mạnh mẽ việc ứng dụng máy bay không người lái trong nhiều lĩnh vực của cuộc sống. UAV ban đầu được phát triển trong suốt thế kỷ XX cho các nhiệm vụ quân sự quá nguy hiểm đối với con người, và đến thế kỷ XXI chúng đã trở thành vũ khí thiết yếu đối với hầu hết quân đội trên thế giới, như minh họa trong Hình~\ref{fig:uav-quansu}. Khi công nghệ điều khiển được cải thiện và chi phí giảm, việc sử dụng UAV được mở rộng sang nhiều ứng dụng phi quân sự, bao gồm giám sát cháy rừng, chụp ảnh từ trên không, giao sản phẩm, nông nghiệp, kiểm tra giám sát cơ sở hạ tầng, giải trí, khoa học, và cả buôn lậu. Hình~\ref{fig:uav-dansu} là một ví dụ về UAV giải trí.
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][5cm][c]{0.6\linewidth}{\centering (Chèn hình UAV chụp ảnh dùng trong thương mại, giải trí)}}
+\caption{Hình ảnh một UAV chụp ảnh dùng trong thương mại, giải trí}
+\label{fig:uav-dansu}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][5cm][c]{0.6\linewidth}{\centering (Chèn hình UAV quân sự)}}
+\caption{Hình ảnh một UAV quân sự}
+\label{fig:uav-quansu}
+\end{figure}
+
+\subsection{Vấn đề của máy bay không người lái}
+\label{subsec:uav-vande}
+
+Do ngày càng được sử dụng phổ biến, UAV có thể mang lại những vấn đề về an toàn và an ninh. UAV có thể đe dọa an ninh không phận theo nhiều cách, bao gồm va chạm hoặc gây nhiễu với các máy bay khác, có thể là các cuộc tấn công có chủ ý hoặc do đánh lạc hướng phi công hoặc người điều khiển chuyến bay. Đã có nhiều tai nạn va chạm giữa các UAV xảy ra, hoặc thậm chí gây gián đoạn hoạt động tại các sân bay. Những tên tội phạm cũng đã sử dụng UAV để vận chuyển hàng cấm và thực hiện hành vi buôn lậu.
+
+Việc sử dụng UAV với mục đích xấu đã dẫn đến sự phát triển của công nghệ hệ thống máy bay không người lái đối kháng (\textit{Counter Unmanned Air System} -- C-UAS). Việc theo dõi và phát hiện tự động UAV từ các camera thương mại đã trở nên chính xác hơn nhờ vào sự phát triển của các thuật toán máy học dựa trên học sâu. Bên cạnh đó, các quy định về sử dụng và sản xuất UAV cũng đang ngày càng được hoàn thiện để đảm bảo an toàn trước sự phát triển của công nghệ này.
+
+\subsection{Ứng dụng}
+\label{subsec:uav-ungdung}
+
+Máy bay không người lái ngày càng được sử dụng phổ biến hơn trong công tác hậu cần, chăm sóc sức khỏe, cứu trợ thiên tai, nông nghiệp và giám sát. Đặc biệt, việc sử dụng drone trong giao hàng đã thu hút được rất nhiều quan tâm nghiên cứu do sự phổ biến ngày càng lớn của thương mại điện tử. Các công ty lớn như Amazon, DHL, Walmart, UPS và Alibaba cũng đã bắt đầu phát triển drone của riêng mình và triển khai các cuộc thử nghiệm, qua đó nhận thấy tiềm năng triển khai drone so với các phương thức vận chuyển đường bộ truyền thống, giúp giảm chi phí vận hành và thời gian chờ đợi cho khách hàng.
+
+Ngoài ra, máy bay không người lái cũng đã được sử dụng để vận chuyển các vật phẩm liên quan đến sức khỏe như bộ sơ cứu, dụng cụ hỗ trợ y tế, các bộ phận cơ thể người hay thiết bị bảo vệ cá nhân, nhằm mang lại khả năng giao hàng nhanh chóng và khả thi hơn trong những thời điểm cần thiết hay trong những điều kiện khó khăn. Tính đến tháng 12 năm 2021, Zipline, một công ty phân phối sản phẩm y tế của Mỹ, đã thông báo rằng họ thực hiện 225.000 chuyến giao hàng bằng drone, giúp vận chuyển hơn 5 triệu đơn vị vắc xin và các sản phẩm y tế khác, đồng thời giảm 98\% lượng khí thải so với các phương pháp vận tải truyền thống. Theo tìm hiểu, hầu hết các nghiên cứu và tài liệu hiện có tập trung vào việc sử dụng drone hoặc một đội drone chỉ để vận chuyển y tế, hơn là cách tích hợp sử dụng chúng vào các phương pháp truyền thống. Nghiên cứu được trình bày trong phần tiếp theo tập trung xem xét khả năng tích hợp, sử dụng song song drone và kỹ thuật viên để rút ngắn thời gian thu thập mẫu vật phẩm y tế trong hệ thống dịch vụ lấy mẫu tận nơi.
+
+% ============================================================
+\section{Bài toán định tuyến với máy bay không người lái}
+\label{sec:dinhtuyen-uav}
+% ============================================================
+
+Với những lợi ích của mình, máy bay không người lái ngày càng được nghiên cứu nhiều để có thể tích hợp vào các hệ thống giao vận truyền thống. Theo một hướng phân loại trong các nghiên cứu liên quan, bài toán định tuyến với máy bay không người lái có thể được chia ra làm hai loại chính, như minh họa trong Hình~\ref{fig:phanloai}: (i) lớp bài toán mà cả xe tải và máy bay không người lái đều thực hiện vận chuyển, bao gồm hai biến thể là bài toán TSP kết hợp máy bay không người lái (TSP-D) và bài toán VRP kết hợp máy bay không người lái (VRP-D); và (ii) lớp bài toán mà chỉ có máy bay không người lái thực hiện vận chuyển, bao gồm bài toán giao hàng bằng máy bay không người lái (DDP) và bài toán về phương tiện vận chuyển kết hợp với máy bay không người lái (CVP-D). Bốn mục tiếp theo trình bày khái quát từng loại bài toán nêu trên.
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][6cm][c]{0.75\linewidth}{\centering (Chèn hình phân loại bài toán định tuyến với UAV)}}
+\caption{Phân loại bài toán định tuyến với máy bay không người lái}
+\label{fig:phanloai}
+\end{figure}
+
+\subsection{Bài toán TSP kết hợp máy bay không người lái (TSP-D)}
+\label{subsec:tsp-d}
+
+Vào năm 2015, một nghiên cứu đã giới thiệu bài toán kết hợp giữa xe tải và máy bay không người lái, trong đó các tác giả đề xuất hai biến thể mới của bài toán TSP truyền thống được gọi là \textit{The Flying Sidekick TSP} (FSTSP) và \textit{The Parallel Drone Scheduling TSP} (PDSTSP).
+
+FSTSP xem xét việc phục vụ một nhóm khách hàng bằng một chiếc xe tải và một máy bay không người lái, với mục tiêu là tối thiểu thời gian hoàn thành công việc, tức thời gian cần thiết để phục vụ tất cả khách hàng và để cả hai phương tiện đều trở về trạm xuất phát. Trong bài toán này, máy bay không người lái chỉ có thể phục vụ một khách hàng mỗi lần bay, khả năng bay xa và khả năng chịu tải của nó đều bị giới hạn, nên một số khách hàng chỉ có thể được phục vụ bằng xe tải; các phương tiện phải dời đi và quay trở lại kho ban đầu một lần duy nhất, song song hoặc độc lập với nhau, và mỗi khách hàng chỉ được phục vụ bởi một phương tiện duy nhất. Các tác giả trình bày một mô hình quy hoạch tuyến tính nguyên (MILP) được giải chính xác bằng Gurobi; tuy nhiên, do việc giải chính xác với những bộ dữ liệu có tối đa 10 khách hàng đã cần vài giờ, các tác giả đề xuất thêm một phương pháp heuristic bắt đầu bằng cách tìm lời giải của bài toán TSP truyền thống, sau đó đưa máy bay không người lái vào và loại bỏ một số khách hàng khỏi tuyến đường xe tải dựa trên lợi ích có thể đạt được.
+
+Trong mô hình thứ hai, PDSTSP, khách hàng có thể được phục vụ bằng một chiếc xe tải hoặc bởi một đội gồm một hoặc nhiều máy bay không người lái giống hệt nhau, với mục tiêu là giảm thiểu thời gian xe tải quay trở lại kho ban đầu. Trong bài toán này, máy bay không người lái và xe tải hoạt động không hợp tác và không có sự đồng bộ về thời gian làm việc giữa chúng; máy bay không người lái bắt đầu và kết thúc hành trình tại kho, có thể phục vụ một khách hàng mỗi lần và có thể thực hiện nhiều hành trình liên tiếp. Để giải quyết bài toán này, các tác giả đề xuất một phương pháp heuristic dựa trên việc xây dựng lời giải ban đầu, trong đó máy bay không người lái phục vụ tất cả các khách hàng đủ điều kiện, sau đó áp dụng phương pháp tìm kiếm cục bộ (\textit{Local Search}) để cải thiện lời giải này.
+
+TSP-D là lớp bài toán được nghiên cứu nhiều nhất, với rất nhiều biến thể của FSTSP và PDSTSP, và có thể được coi là cơ sở để phát triển và xây dựng các bài toán khác trong lĩnh vực này.
+
+\subsection{Bài toán VRP kết hợp máy bay không người lái (VRP-D)}
+\label{subsec:vrp-d}
+
+VRP-D là sự khái quát hóa của bài toán TSP-D, trong đó đội phương tiện làm việc bao gồm nhiều xe tải và một hoặc nhiều máy bay không người lái. Nghiên cứu đầu tiên giới thiệu VRP-D xem xét một đội xe tải được trang bị thêm máy bay không người lái để vận chuyển bưu kiện cho khách hàng, trong đó máy bay không người lái có thể được xe tải gửi đi và đón tại kho hoặc tại bất kỳ địa điểm nào của khách hàng; các tác giả phân tích một số tình huống xấu nhất để đưa ra giới hạn về mức tiết kiệm thời gian tốt nhất có thể thu được khi sử dụng kết hợp máy bay không người lái và xe tải, nhưng bỏ qua chi phí cũng như giới hạn về thời lượng pin của máy bay không người lái.
+
+Lấy cảm hứng từ nghiên cứu nêu trên, một số tác giả đã mở rộng mô hình VRP-D bằng cách bổ sung các ràng buộc mới hoặc đề xuất các biến thể khác cho bài toán, chẳng hạn như bổ sung giới hạn về thời lượng pin, sử dụng các tham số khác nhau cho xe tải và máy bay không người lái, đồng thời xem xét một hàm mục tiêu khác có tính đến yếu tố tiết kiệm kinh tế bên cạnh việc giảm thiểu thời gian hoàn thành. Yếu tố cửa sổ thời gian (\textit{time windows}) cũng được xem xét trong một hướng mở rộng khác, trong đó một đội gồm nhiều xe tải phối hợp với máy bay không người lái thực hiện hai loại nhiệm vụ là giao hàng và lấy hàng; sau khi hoàn thành việc giao hàng, máy bay không người lái có thể bay thẳng đến một khách hàng khác để lấy hàng hoặc quay lại kho để bắt đầu hành trình mới, còn xe tải và máy bay không người lái hoạt động riêng biệt và đều phải khởi hành, kết thúc hành trình tại kho; bài toán này được giải quyết bằng quy trình lập trình ràng buộc, kết hợp với phương pháp heuristic để cải thiện kết quả.
+
+VRP-D có ý nghĩa lớn đối với cả nghiên cứu và thực tiễn, vì việc kết hợp máy bay không người lái vào đội phương tiện giúp tăng hiệu suất cho các hệ thống giao vận truyền thống, đồng thời tăng khả năng vận chuyển và chất lượng dịch vụ cho các hệ thống sẵn có.
+
+\subsection{Bài toán giao hàng bằng máy bay không người lái (DDP)}
+\label{subsec:ddp}
+
+DDP là một biến thể của VRP trong đó đội phương tiện làm việc chỉ bao gồm máy bay không người lái, và thường xét đến các ràng buộc giới hạn của máy bay không người lái như mức tiêu thụ năng lượng, dung lượng pin và phạm vi bay hạn chế. Một số nghiên cứu đã giải quyết bài toán DDP trong trường hợp máy bay không người lái có thể thực hiện nhiều hành trình và phục vụ nhiều khách hàng trên mỗi hành trình, mô hình hóa mức tiêu thụ năng lượng như một hàm số của pin và trọng lượng tải, với tốc độ di chuyển được coi là không đổi; các tác giả xây dựng một mô hình MILP và đề xuất giải bài toán bằng giải thuật luyện kim (\textit{Simulated Annealing}).
+
+Một hướng nghiên cứu khác tập trung vào vấn đề vận chuyển bữa ăn theo yêu cầu, đề xuất mô hình giao hàng bằng máy bay không người lái linh hoạt với cả mô hình tĩnh và mô hình động, có tính đến các ràng buộc và giả định liên quan đến việc cung cấp thực phẩm, chẳng hạn như việc các loại thực phẩm có đặc tính khác nhau không thể được đựng trong cùng một thùng nên một đơn hàng có thể phải được chia cho nhiều máy bay không người lái. Hàm mục tiêu của mô hình này bao gồm ba thành phần là đảm bảo an toàn, giảm thiểu độ trễ và tối đa hóa hiệu quả, và được giải bằng một thuật toán lũy tiến phù hợp cho cả điều độ trực tuyến và nghiên cứu mô phỏng ngoại tuyến.
+
+Đa phần các công trình nghiên cứu về DDP đều xem xét máy bay không người lái có công suất lớn và có thể thực hiện nhiều hành trình, một số nghiên cứu còn đề xuất mô hình đánh giá mức tiêu thụ năng lượng dựa trên tốc độ bay hoặc tải trọng, hoặc cho phép máy bay không người lái được sạc lại tại các trạm sạc. Nhìn chung, DDP là một bài toán thực tế có khả năng áp dụng cao và thu hút được nhiều nghiên cứu.
+
+\subsection{Bài toán về phương tiện vận chuyển kết hợp với máy bay không người lái (CVP-D)}
+\label{subsec:cvp-d}
+
+Bài toán này là sự kết hợp của TSP-D, VRP-D và DDP, trong đó một nhóm các phương tiện hợp tác với nhau để thực hiện việc giao hàng tự động: các phương tiện vận chuyển lớn và chậm, chẳng hạn như tàu hoặc phương tiện mặt đất lớn, vận chuyển các phương tiện cỡ nhỏ, linh hoạt và tốc độ cao như máy bay không người lái, nhưng có phạm vi hoạt động hạn chế. Ý tưởng chính là cho phép các phương tiện nhanh đến thăm một nhóm khách hàng trong một thời gian ngắn, sử dụng phương tiện vận chuyển chậm làm cơ sở cho nhiều chuyến đi như vậy.
+
+Một hướng nghiên cứu theo cách tiếp cận này xem xét hệ thống trong đó máy bay không người lái được chở bởi một chiếc xe tải lớn và chậm để thực hiện việc giao bưu kiện, với vai trò của xe tải là chở tất cả các kiện hàng cần chuyển cùng máy bay không người lái, còn máy bay không người lái thực hiện việc giao hàng đơn lẻ ở giai đoạn cuối cùng của mỗi lần giao hàng; các tác giả cũng đề xuất một trường hợp đặc biệt trong đó máy bay không người lái có thể đến thăm khách hàng và một số kho cố định. Trong một nghiên cứu khác, với lộ trình vận chuyển được cố định trước, một chiếc máy bay lớn được sử dụng làm kho di động cho một máy bay không người lái duy nhất phải đến thăm một số mục tiêu cố định, được phép ghé thăm nhiều lần trong khi vẫn thỏa mãn phạm vi bay nhất định, với mục tiêu là đến thăm càng nhiều mục tiêu càng tốt; bài toán này được giải bằng giải thuật di truyền.
+
+Các nghiên cứu về CVP-D, nếu được ứng dụng vào thực tế, sẽ giúp các hệ thống giao vận truyền thống được tăng tốc và tăng khả năng tiếp cận tới khách hàng, đồng thời giúp thực hiện các nhiệm vụ khó khăn, tiếp cận các vùng khắc nghiệt mà chỉ máy bay không người lái mới thực hiện được.
+
+Các nghiên cứu về giao vận với máy bay không người lái ngày càng được chú ý và áp dụng nhiều hơn trong thực tế. Bài toán được trình bày trong đồ án này là một biến thể của bài toán PDSTSP, định nghĩa và xây dựng mô hình cho bài toán lập lịch song song cho kỹ thuật viên và máy bay không người lái trong hệ thống dịch vụ lấy mẫu tận nơi, nhằm phục vụ cho việc tích hợp máy bay không người lái vào hệ thống dịch vụ lấy mẫu hiện có. Chương tiếp theo sẽ trình bày phát biểu bài toán cùng các nghiên cứu liên quan đến bài toán này.
+
+\end{document}
