@@ -1,0 +1,559 @@
+TAI LIEU CHUAN BI BAO VE - GIAI THICH CODE ADAPTIVE TABU SEARCH (MVRPD-TW)
+===========================================================================
+Cap nhat: dua theo code hien tai (sau khi them --mode all/random/seq/adaptive,
+candidate_pool.hpp, operator_weights.hpp). File giai_thich_tabu_search.txt cu
+hon, thieu phan che do sinh lan can va mot vai so lieu da loi thoi (da sua o
+day). Nen doc ca 2 file: file nay tap trung "chay code nhu the nao" + "chon
+move / di chuyen xe nhu the nao" cho de trinh bay khi bao ve; file cu di sau
+vao thuoc tinh tabu (chi tiet hon, kem 1 nhan xet ve bug nho ASSIGN/TRIP_RETURN).
+
+Noi dung:
+  PHAN 1. Chay code nhu the nao (build, tham so dong lenh, output)
+  PHAN 2. Nghiem duoc bieu dien ra sao & xe/drone di chuyen nhu the nao
+  PHAN 3. 6 toan tu sinh move (lan can)
+  PHAN 4. Cach sinh candidate pool - 4 che do all/random/seq/adaptive
+  PHAN 5. Co che Tabu (cam theo thuoc tinh cung duong)
+  PHAN 6. Chon move tot nhat + Aspiration
+  PHAN 7. Cac co che bo tro: Strategic Oscillation, Ruin & Recreate, Adaptive weights
+  PHAN 8. Toan bo 1 vong lap chinh (so do tong hop)
+  PHAN 9. Cau hoi phan bien du kien + goi y tra loi
+
+
+################################################################################
+PHAN 1. CHAY CODE NHU THE NAO
+################################################################################
+
+1.1 Build
+---------
+Can MSYS2/MinGW (g++ ho tro C++17). Trong thu muc codeC:
+
+    $env:PATH = "C:\msys64\ucrt64\bin;$env:PATH"
+    g++ -std=c++17 -O2 -static main.cpp -o solver.exe
+
+Hoac don gian hon: nhap dup run_all.bat (tu build roi chay het data\).
+
+Code la "header-only": main.cpp include tabu_search.hpp, tabu_search.hpp lai
+include cac header con (candidate_pool.hpp, tabu.hpp, select_move.hpp,...).
+Khong co file .cpp nao khac ngoai main.cpp, nen chi can 1 lenh g++ main.cpp.
+
+1.2 Chay
+--------
+    solver.exe                         chay TAT CA file *.json trong data\
+    solver.exe data\10.10.1.json       chi chay 1 file
+    solver.exe data\10.10.1.json 400   chay 1 file, ghi de max_wait = 400
+
+Cac tuy chon --xxx=yyy dat o vi tri nao cung duoc:
+
+  --mode=all|random|seq|adaptive   cach sinh lan can moi vong lap (mac dinh all)
+  --sample=N      so move toi da lay mau tu toan tu duoc chon (random/seq/adaptive;
+                  mac dinh 100; 0 = lay het)
+  --aos-seg=N     (adaptive) so vong lap moi doan truoc khi cap nhat trong so (mac dinh 100)
+  --aos-r=R       (adaptive) he so phan ung r trong [0,1] (mac dinh 0.1)
+  --aos-scores=a,b,c  (adaptive) diem thuong: tao best moi / cai thien / chi duoc chap
+                      nhan (mac dinh 33,9,1)
+  --seed=N        seed ngau nhien (mac dinh 42)
+  --iter=N        so vong lap toi da N_max (mac dinh 2000)
+  --time=S        gioi han thoi gian moi instance, giay (mac dinh 200000s = coi nhu
+                  khong gioi han)
+  --time-coef=C   gioi han thoi gian theo kich thuoc: T_lim = C * n^2 giay (n = so
+                  khach), ghi de --time
+  --hstop=N       so vong lien tiep KHONG cai thien de dung H_stop (mac dinh 5000;
+                  0 = tat han, chay het T_lim/N_max)
+  --tabu=N        tabu tenure co so tau0 (mac dinh 7; tenure thuc te random trong [N,2N])
+  --debug-log=N   log 1 dong debug (penalizedObjective, makespan, vi pham...) moi N
+                  vong lap vao record (mac dinh 0 = tat)
+
+Vi du hay dung khi bao ve / demo:
+    solver.exe data\6_5_1.json                              (mode all, nhanh, co
+                                                               ket qua da verify voi
+                                                               benchmark: Makespan=699.6657)
+    solver.exe data\50.10.1.json --mode=seq  --sample=1000 --time=60 --iter=1000000000
+    solver.exe data\50.10.1.json --mode=random --sample=1000 --time=60 --iter=1000000000
+    solver.exe data\50.10.1.json --mode=adaptive --sample=1000 --time=60 --iter=1000000000
+    run_compare.bat     tu build + chay ca 3 che do all/random/seq tren toan bo data\
+
+1.3 Output
+----------
+  record/<modeTag>_<ngay-gio>.txt
+      Toan bo cac instance cua 1 LAN CHAY duoc ghi don vao 1 file nay (truoc day
+      moi instance 1 file, gay ra qua nhieu file nho). Moi instance: thong so
+      input, lich chay cua tung xe, vi pham, ket qua validator doc lap.
+  report/report_<modeTag>_<ngay-gio>.txt
+      Bang tong hop tat ca instance cua lan chay: makespan, thoi gian, vi pham...
+      Dong dau ghi lai mode/sample/seed/iter/time dung cho lan chay do.
+  <modeTag> gom mode (+sample neu khac all) + seed, vi du "all_seed42" hay
+  "seq_sample1000_seed3"; neu dung --time-coef/--hstop/--tabu khac mac dinh thi
+  them vao tag de khong ghi de file giua cac lan chay.
+
+Cac so lieu chinh trong report:
+  Time(s)        thoi gian thuat toan chay cho 1 instance
+  T_first(s)     luc co nghiem HOP LE dau tien
+  T_best(s)/Iter_best   luc tim ra nghiem hop le TOT NHAT (= thoi gian ra ket qua)
+  Hop le tot nhat      makespan cua nghiem hop le tot nhat ('-' neu chua tim duoc)
+  Tot nhat tim duoc    makespan nho nhat da duyet, co the van con vi pham
+
+
+################################################################################
+PHAN 2. NGHIEM DUOC BIEU DIEN RA SAO & XE/DRONE DI CHUYEN NHU THE NAO
+################################################################################
+
+2.1 Cau truc du lieu (solution.hpp)
+------------------------------------
+  Solution
+    |- vehicles: vector<unique_ptr<Vehicle>>     (so xe co dinh = num_trucks+num_drones)
+  Vehicle (id, type=TRUCK/DRONE)
+    |- trips: vector<Trip>        1 xe co the chay NHIEU trip (multi-trip), lan
+    |                             luot tung trip, het trip nay roi moi chay trip sau
+    |- completionTime             = thoi diem ve depot cua trip CUOI CUNG
+  Trip (1 chuyen di: depot -> khach... -> depot)
+    |- customers: vector<int>     thu tu khach tren chuyen (vd [2,5,3] nghia la
+    |                              0 -> 2 -> 5 -> 3 -> 0)
+    |- startTime, returnTime      luc roi depot / luc ve lai depot
+    |- arrivalTime[i], waitingTime[i]   luc den khach i / thoi gian hang cho tren xe
+    |- load, travelDistance, flightTime  tai trong, quang duong, thoi gian bay (drone)
+
+Moi khach chi xuat hien DUY NHAT 1 lan trong toan bo nghiem (1 trip cua 1 xe).
+
+2.2 Xe/drone di chuyen nhu the nao - RECOMPUTE_VEHICLE (schedule.hpp:43)
+-------------------------------------------------------------------------
+Day la ham TRA LOI TRUC TIEP cau hoi "xe di chuyen nhu nao": sau MOI lan sua
+nghiem (ap dung 1 move), ham nay tinh lai toan bo lich trinh cua (cac) xe bi
+anh huong, theo dung thu tu vat ly:
+
+  Voi tung trip k cua xe v (theo thu tu 0,1,2...):
+    1. Trip k bat dau ngay khi trip k-1 VE DEPOT xong:
+           startTime[k] = returnTime[k-1]   (trip 0 bat dau tu t=0)
+    2. Di qua tung khach trong trip theo thu tu danh sach customers:
+           t = t + travelTime(diem truoc -> khach i)      di chuyen
+           t = max(t, ready_i)                            CHO neu den som hon
+                                                           gio mo cua [ready_i, due_i]
+           arrivalTime[i] = t                              luc den khach i (= luc
+                                                           giao/nhan hang, khong
+                                                           cong them thoi gian phuc vu)
+    3. Sau khach cuoi cung, di ve depot:
+           t = t + travelTime(khach cuoi -> depot)
+           returnTime[k] = t
+    4. waitingTime[i] = returnTime[k] - arrivalTime[i]
+       (y nghia: hang cua khach i nam tren xe tu luc duoc lay/giao den luc XE VE
+       DEPOT xong CA TRIP - dung de tinh vi pham W, gioi han boi max_wait L_w)
+    5. Cong don load (tong demand), travelDistance (tong khoang cach Euclid),
+       flightTime (tong travelTime - chi co y nghia voi drone, dung de kiem tra
+       vuot tam bay).
+  completionTime cua xe = returnTime cua trip CUOI CUNG.
+
+  travelTime(a,b,isDrone) = dist(a,b) / speed(truck hoac drone) -> DON VI GIAY
+  (khong phai phut; day la 1 trong cac bug da phat hien va sua, xem README).
+
+Vi du so: xe truck toc do 20, khach A o cach depot 100 don vi, ready_A=0,
+due_A=1000; khach B cach A 50 don vi, ready_B = 10.
+  t=0 -> di 100/20=5s -> t=5, khong can cho (5>=0) -> arrivalTime[A]=5
+  -> di tiep 50/20=2.5s -> t=7.5, cho den ready_B=10 -> t=10 -> arrivalTime[B]=10
+  -> ve depot (gia su 50 don vi): t=10+2.5=12.5 -> returnTime=12.5
+  waitingTime[A] = 12.5-5=7.5s, waitingTime[B] = 12.5-10=2.5s
+
+2.3 Xe nao duoc phep cho khach nao - STATIC_COMPATIBLE (schedule.hpp:18)
+--------------------------------------------------------------------------
+Kiem tra TRUOC khi cho phep 1 toan tu dat khach vao 1 xe (loc som, tranh sinh
+move vo nghia):
+  - DRONE: khach phai thuoc nhom C2 (khong phai C1 - thuong la khach "nang"
+    bat buoc xe tai), demand <= drone_capacity (M_D), VA quan trong nhat: thoi
+    gian bay khu hoi depot<->khach (round trip flight time) <= drone_range (L_D).
+    (drone_range la GIOI HAN THOI GIAN BAY theo giay, KHONG phai gioi han
+    khoang cach - day la 1 bug da phat hien va sua, xem muc "cac bug" trong
+    README.md). Them dieu kien: thoi gian bay tu khach ve depot <= max_wait (L_w).
+  - TRUCK: demand <= truck_capacity (M_T), thoi gian tu khach ve depot <= L_w.
+
+Neu khong thoa, toan tu se KHONG sinh move dat khach do vao xe/drone tuong ung.
+
+2.4 Makespan va cac loai vi pham (evaluate.hpp)
+-------------------------------------------------
+  Makespan C_max = max(completionTime cua tat ca xe) -> xe ve CUOI CUNG quyet
+  dinh makespan, goi la xe "critical" (muc 4.3 se dung lai khai niem nay khi
+  chon move).
+  4 loai vi pham cong don tu tat ca trip/xe:
+    V_Q  = vuot tai trong xe (so sanh load voi capacity)
+    V_D  = drone bay vuot tam (flightTime vuot drone_range)
+    V_TW = den khach tre hon due_i (vi pham time window)
+    V_W  = hang cho tren xe qua lau (waitingTime vuot max_wait)
+  + unassignedCount (so khach CHUA duoc chen vao nghiem nao ca) - cong rat
+    nang (he so 1000) vao penalizedObjective de thuat toan luon uu tien phuc
+    vu du khach truoc khi toi uu makespan.
+  Ham so (tinh theo chuan hoa H = max{1, C_max(s0), max(l_i)}):
+    F_lambda(s) = C_max/H + lambdaQ*V_Q + lambdaD*V_D + lambdaTW*V_TW
+                  + lambdaW*V_W + 1000*unassignedCount(chuan hoa theo n)
+  lambda* la cac he so phat, khoi dau = 1, duoc Strategic Oscillation (Phan 7)
+  tu dong tang/giam trong qua trinh chay.
+
+
+################################################################################
+PHAN 3. 6 TOAN TU SINH MOVE (LAN CAN) - operators.hpp
+################################################################################
+
+Moi toan tu chi tra ve mot danh sach struct Move (mo ta thao tac can lam, CHUA
+sua nghiem thuc su) - viec ap dung thuc su nam o buoc danh gia (Phan 4/6).
+
+  1. Relocate (khach)      Go 1 khach, chen vao moi vi tri cua moi trip tren xe
+                            tuong thich (hoac tao trip moi). Gioi han <=80 vi
+                            tri/khach, vuot thi lay mau ngau nhien.
+  2. Or-opt(2) (trip)      Lay 2 khach LIEN TIEP trong 1 trip, chen ca cum di
+                            noi khac nhu Relocate. Gioi han <=80 vi tri/cum.
+  3. Swap (khach)          Hoan doi vi tri 2 khach i,j (cung trip hay khac xe
+                            deu duoc). Gioi han <=600 cap.
+  4. 2-opt (trip)          Dao nguoc 1 doan [p..q] trong CUNG 1 trip. Khong
+                            gioi han so luong (O(m^2) moi trip).
+  5. Cross-trip (cap trip) Cat 2 trip A,B tai 1 vi tri roi trao doi phan duoi
+                            cho nhau. Gioi han <=40 to hop/cap, tong <=800.
+  6. Trip-Relocate (trip)  Chuyen CA 1 trip sang vi tri khac trong chuoi trip
+                            cua xe nay hoac xe khac. Khong gioi han.
+
+Vi du: xe 1 co trip 0->2->5->7->0, xe 2 co trip 0->3->4->0.
+  Relocate khach 5 sang xe 2, vi tri 1: xe1 = 0->2->7->0, xe2 = 0->3->5->4->0.
+  2-opt tren trip xe1 voi p=0,q=2: 0->7->5->2->0.
+  Cross-trip cutA=1,cutB=1: xe1 = 0->2->4->0, xe2 = 0->3->5->7->0.
+  Trip-Relocate: chuyen trip [3,4] sang xe 1 -> xe1 chay 2 chuyen lien tiep.
+
+Moi toan tu dat khach sang xe khac deu goi staticCompatible (Phan 2.3) de loc
+som cac move chac chan khong hop le. Khi tap hop vi tri kha di qua lon (vuot
+nguong 80/600/40), code lay mau ngau nhien thay vi duyet het (de ngan thoi
+gian sinh move khi instance lon).
+
+
+################################################################################
+PHAN 4. CACH SINH CANDIDATE POOL - 4 CHE DO all / random / seq / adaptive
+################################################################################
+(candidate_pool.hpp - day la phan MOI so voi ban dau, tra loi truc tiep cau
+hoi "code chon move nhu the nao")
+
+Moi vong lap, BUILD_CANDIDATE_POOL lam 2 buoc:
+  (a) selectSearchComponents (Phan 4.1) -> chon tap khach + tap trip can xet,
+      KHONG xet toan bo nghiem de do nhanh hon.
+  (b) Sinh move tu 6 toan tu TREN tap da chon o (a), roi danh gia tung move
+      (evaluateMove, Phan 6.1) -> candidatePool.
+Buoc (b) khac nhau theo --mode:
+
+  4.1.1 ALL (mac dinh, thuat toan goc)
+  -------------------------------------
+  Chay CA 6 toan tu, lay HET move sinh ra, danh gia toan bo. Chac chan khong
+  bo sot lan can nao trong tap da chon, nhung moi vong lap rat nang (danh gia
+  rat nhieu move) -> it vong lap trong cung 1 ngan sach thoi gian.
+
+  4.1.2 RANDOM (RANDOM_OP)
+  ------------------------
+  Xao thu tu 6 toan tu ngau nhien (shuffle), thu toan tu DAU TIEN trong thu tu
+  do: sinh move cua toan tu nay, neu qua nhieu thi lay mau ngau nhien toi da
+  --sample move, danh gia. Neu toan tu nay KHONG sinh duoc candidate hop le
+  nao (candidatePool rong), chuyen sang toan tu tiep theo trong thu tu da xao
+  (khong phai chon lai ngau nhien tu dau).
+
+  4.1.3 SEQUENTIAL (seq)
+  -----------------------
+  Giong RANDOM ve cach lay mau, nhung thu tu toan tu co dinh, xoay vong theo
+  SO VONG LAP: Relocate -> OrOpt2 -> Swap -> 2opt -> CrossTrip -> TripRelocate
+  -> Relocate -> ... (vong lap i dung toan tu thu (i-1) mod 6). Neu toan tu dang
+  xoay khong sinh duoc candidate, chuyen sang toan tu KE TIEP trong vong xoay.
+  -> RANDOM va SEQUENTIAL dung CHUNG kieu lay mau, chi khac cach chon toan tu,
+  nen so sanh truc tiep duoc hieu qua cua "chon ngau nhien" vs "xoay vong".
+
+  4.1.4 ADAPTIVE
+  --------------
+  Thay vi chon deu/ngau nhien, chon toan tu theo TRONG SO (xem Phan 7.3,
+  operator_weights.hpp): vong Roulette wheel, toan tu co trong so cao hon co
+  xac suat duoc chon cao hon. Neu toan tu duoc chon khong sinh duoc candidate,
+  rut tiep roulette trong CAC TOAN TU CON LAI (khong hoan lai) cho den khi co
+  candidate hoac het 6 toan tu. Lay mau move cung giong RANDOM/SEQUENTIAL.
+  Trong so duoc code tu cap nhat dan theo hieu qua thuc te cua toan tu trong
+  qua trinh chay (chi tiet Phan 7.3) - day la diem khac biet chinh so voi
+  RANDOM/SEQUENTIAL (2 che do do co trong so/thu tu CO DINH, khong doi theo
+  thoi gian).
+
+  Nhan xet khi so sanh (README cung nhan manh): phai so sanh RANDOM/SEQ/
+  ADAPTIVE voi ALL theo CUNG THOI GIAN (--time), KHONG theo cung so vong lap,
+  vi moi vong ALL danh gia nhieu move hon han nen cham hon rat nhieu.
+
+4.2 Chon vung tim kiem - SELECT_SEARCH_COMPONENTS (select_components.hpp:65)
+-----------------------------------------------------------------------------
+  Khi CHUA co nghiem kha thi (tap trung SUA VI PHAM):
+    1. Tinh muc vi pham tung khach (customerTWContribution = do tre + phan
+       cho vuot muc), sap giam dan, lay n/3 khach vi pham nang nhat.
+    2. Them toan bo khach tren trip qua tai hoac drone bay qua tam.
+    3. Them max(3, 30%*n) khach NGAU NHIEN (tranh tim kiem bi dong vao 1 cho).
+    4. selectedTrips = cac trip dang chua nhung khach vua chon.
+  Khi DA co nghiem kha thi (tap trung GIAM MAKESPAN):
+    1. Tim xe "critical": completionTime == makespan (xe quyet dinh makespan).
+    2. Lay TOAN BO khach + trip cua cac xe critical.
+    3. Them max(3,30%*n) khach ngau nhien va max(2,30%*so_trip) trip ngau nhien.
+  -> Ly do: makespan chi giam duoc khi xe critical ve SOM HON, nen tim kiem tap
+  trung vao dung xe do thay vi toan bo nghiem.
+
+
+################################################################################
+PHAN 5. CO CHE TABU (CAM THEO THUOC TINH CUNG DUONG) - tabu.hpp, move.hpp
+################################################################################
+(Xem giai_thich_tabu_search.txt Phan 1 de biet chi tiet day du hon, kem 1 nhan
+xet ve bug nho o ASSIGN/TRIP_RETURN - khong anh huong toi phan Cross-trip/
+2-opt/Relocate/OrOpt2 theo cung duong, chi lam giam hieu luc cua tabu "gan
+khach vao lai xe cu" trong vai truong hop.)
+
+Tom tat: KHONG cam ca nghiem/move, chi cam cac CUNG (vehicleId, from, to) cu
+the tren tuyen. VD trip "0->5->3->0" cua xe 2 sinh 2 cung (2,0,5) va (2,5,3)
+va (2,3,0).
+
+  - Khi 1 move duoc thuc hien: lay removedAttributes = cung bi pha (co truoc,
+    mat sau khi ap move). Dat tabuUntil[cung] = iteration + tenure, voi
+    tenure = random trong [tau0, 2*tau0] (tau0 = --tabu, mac dinh 7).
+  - Khi xet 1 candidate: no la TABU neu co BAT KY cung nao trong
+    addedAttributes (cung MOI se duoc tao ra neu chon move nay) dang con trong
+    thoi gian cam.
+  - Y nghia: cung vua bi pha thi KHONG duoc tao lai trong vai vong toi -> tranh
+    thuat toan quay nguoc ngay ve tuyen cu (chong xoay vong/cycling).
+
+
+################################################################################
+PHAN 6. CHON MOVE TOT NHAT + ASPIRATION
+################################################################################
+
+6.1 Danh gia tung move - EVALUATE_MOVE (evaluate_move.hpp:114)
+-----------------------------------------------------------------
+Voi tung Move m trong tap sinh ra:
+  1. sPrime = copy toan bo nghiem hien tai (deep copy)
+  2. Ghi lai cung CU cua cac xe bi anh huong (de tinh tabu attribute)
+  3. applyMove(sPrime, m)          sua danh sach khach trong (cac) trip lien quan
+  4. Xoa trip rong (neu move lam 1 trip het khach)
+  5. Kiem tra rang buoc cau truc (khach trung/thieu, sai loai xe) -> loai neu vi pham
+  6. recomputeVehicle cho CAC XE BI ANH HUONG (Phan 2.2) -> tinh lai lich trinh
+  7. Tong hop makespan + 4 loai vi pham + F_lambda cho ca nghiem
+  8. Loai move neu tong vi pham tho > 5.0 (nguong an toan, chua nhan lambda)
+  9. Ghi cung MOI cua cac xe bi anh huong -> removedAttributes/addedAttributes
+Ket qua la 1 Candidate = {nghiem moi, move, removedAttributes, addedAttributes}.
+CHI cac xe bi move tac dong moi duoc tinh lai (cac xe khac giu nguyen so lieu
+cu) -> do la diem toi uu toc do duy nhat hien co (chua lam incremental o muc
+tung khach, van deep-copy ca nghiem).
+
+6.2 Loc theo Tabu + Aspiration (tabu_search.hpp:192-222)
+-----------------------------------------------------------
+Voi moi candidate: giu lai neu KHONG tabu, HOAC thoa aspiration:
+  - Da co nghiem kha thi tot nhat (bestFeasible): candidate THOA aspiration
+    neu nghiem moi kha thi VA makespan < makespan cua bestFeasible hien tai
+    (tuc la "pha le cam" chi khi no cho ra ket qua tot nhat tu truoc den nay).
+  - Chua co bestFeasible: candidate thoa aspiration neu no "tot hon" nghiem
+    khong kha thi tot nhat hien tai (so theo tong vi pham, roi makespan, roi
+    quang duong).
+Neu TAT CA candidate deu tabu: giai phong ngay cac thuoc tinh sap het han SOM
+NHAT trong tabu list, roi cho phep toan bo candidatePool. Neu van khong co
+candidate nao (pool rong tu dau) -> ep vong SAU chay Ruin & Recreate (dat
+hDiv = nguong diversification).
+
+6.3 Chon move tot nhat - SELECT_BEST_CANDIDATE (select_move.hpp:12)
+-----------------------------------------------------------------------
+So sanh LEXICOGRAPHIC (tieu chi truoc bang nhau moi xet tieu chi sau, sai lech
+cho phep 1e-9):
+  Chua co nghiem kha thi : (1) tong vi pham  (2) makespan/H  (3) quang duong
+  Da co nghiem kha thi   : (1) F_lambda (penalizedObjective) (2) tong vi pham
+                           (3) makespan/H  (4) quang duong
+Move tot nhat trong admissiblePool LUON duoc thuc hien, KE CA KHI no lam
+nghiem xau di so voi hien tai - day chinh la co che giup Tabu Search THOAT
+khoi cuc tri dia phuong (khac han hill-climbing thuan tuy chi nhan move tot
+hon).
+Sau khi chon: current = nghiem cua candidate do; registerTabu cam cac cung
+VUA bi pha (removedAttributes) trong tenure random [tau0,2*tau0] vong tiep.
+
+
+################################################################################
+PHAN 7. CAC CO CHE BO TRO
+################################################################################
+
+7.1 Strategic Oscillation - UPDATE_PENALTIES (strategic_oscillation.hpp)
+---------------------------------------------------------------------------
+Moi vong, collectFeasibilityStats dem xem nghiem hien tai (current) co thoa
+TUNG rang buoc Q/D/TW/W hay khong (4 bo dem % thoa man). Cu moi
+penaltySegmentLength vong (mac dinh 20, --tabu khong doi thong so nay):
+  - Rang buoc duoc thoa < 20% so vong trong doan -> lambda tuong ung x 1.5
+    (phat NANG HON de keo nghiem ve vung kha thi).
+  - Rang buoc duoc thoa > 80% so vong -> lambda x 0.85 (noi phat de thuat toan
+    "dam" sang vung khong kha thi ma tim duong tat, tranh ket cung o 1 vung
+    kha thi hep).
+  - lambda luon bi gioi han trong [0.001, 1000]. Sau moi lan chinh, reset bo dem.
+Luu y quan trong: khi CHUA co nghiem kha thi, tieu chi chon move (Phan 6.3)
+KHONG dung lambda (chi toi thieu tong vi pham THO) -> lambda van duoc cap nhat
+nhung chi THUC SU anh huong den qua trinh chon move SAU KHI da co nghiem kha
+thi dau tien.
+
+7.2 Ruin & Recreate - diversification (ruin_recreate.hpp)
+---------------------------------------------------------
+Kich hoat khi hDiv >= diversificationStagnation (= 30, co dinh trong main.cpp,
+khong co co --xxx rieng de doi tu dong lenh):
+  - RUIN: go khoang 15% so khach khoi nghiem (ruinRate=0.15), uu tien khach
+    dang vi pham time window/thoi gian cho, khach tren xe "critical", phan con
+    lai chon ngau nhien.
+  - RECREATE: chen lai cac khach do theo best-insertion (giong construction
+    heuristic, Phan tiep theo). Neu chen lai thi hong, giam ti le ruin (rho *=
+    0.8) va thu lai, toi da 5 lan (ruinMaxAttempts).
+  - Thanh cong -> current = nghiem moi, XOA SACH tabu list (tabuList.clear()) -
+    cho phep thuat toan "doi huong" hoan toan khong bi rang buoc boi lich su
+    tabu cu.
+  - hDiv duoc reset = 0 sau MOI lan thu (du thanh cong hay khong), tranh vong
+    lap vo tan chi lam Ruin & Recreate ma khong quay lai tim kiem thuong.
+
+7.3 Adaptive Operator Selection (operator_weights.hpp) - chi dung khi --mode=adaptive
+-----------------------------------------------------------------------------------------
+Giong y tuong ALNS (Ropke & Pisinger 2006):
+  1. Ban dau moi toan tu co trong so w_i = 1. Chon toan tu i theo xac suat
+     p_i = w_i / tong(w) (Roulette wheel).
+  2. Sau khi move duoc THUC HIEN (da qua loc tabu + duoc selectBestCandidate
+     chon), toan tu VUA SINH RA move do duoc cong diem theo ket qua:
+       NEW_BEST (sigma1=33)  : tao ra nghiem tot nhat moi (bestFeasible hoac
+                                bestInfeasible duoc cai thien)
+       IMPROVED (sigma2=9)   : tot hon nghiem hien tai truoc do (it vi pham
+                                hon, hoac cung vi pham ma makespan nho hon)
+       ACCEPTED (sigma3=1)   : move chi duoc thuc hien, khong cai thien gi
+  3. Sau moi doan --aos-seg vong (mac dinh 100), cap nhat trong so cac toan tu
+     DA DUOC DUNG trong doan:
+         w_i <- (1-r)*w_i + r*(tong diem_i / so lan dung_i)      r = --aos-r (0.1)
+         w_i <- max(w_i, 0.05)     (chan duoi, khong bao gio loai han 1 toan tu)
+     roi reset diem/so lan dung cua doan, bat dau doan moi.
+  -> Theo thoi gian, toan tu "hieu qua" (hay tao nghiem tot) duoc uu tien chon
+     nhieu hon; toan tu it hieu qua van con co hoi (>=0.05) de khong bi "chet".
+
+
+################################################################################
+PHAN 8. TOAN BO 1 VONG LAP CHINH - ADAPTIVE_TABU_SEARCH (tabu_search.hpp:86)
+################################################################################
+
+Tham so hien hanh (main.cpp doc tu dong lenh, gia tri mac dinh neu khong truyen):
+    maxIterations (N_max)              2000              --iter
+    timeLimitSeconds (T_lim)           200000s (~khong gioi han)  --time / --time-coef
+    stoppingStagnation (H_stop)        5000              --hstop (0 = tat)
+    diversificationStagnation (H_div)  30 (co dinh trong main.cpp)
+    baseTabuTenure (tau0)              7                 --tabu
+    penaltySegmentLength (L_lambda)    20 (co dinh, TabuSearchParams)
+    ruinRate                           0.15 (co dinh)
+    maxAllowedInfeasibility            5.0 (co dinh, nguong loc candidate tho)
+
+Giai doan A - Khoi tao (tabu_search.hpp:96-149)
+--------------------------------------------------
+  1. H = 1.0 (chuan hoa tam thoi); current = buildInitialSolution (Greedy
+     Insertion theo EDD - khach han chot som duoc chen truoc, moi khach thu
+     TAT CA vi tri tren moi xe, chon vi tri tot nhat).
+  2. evaluateSolution(current) -> tinh makespan/vi pham/F_lambda.
+  3. Neu current kha thi -> bestFeasible = current; nguoc lai -> bestInfeasible
+     = current.
+  4. tabuList rong; feasibleCounts = 0; iteration = hDiv = hStop = 0.
+  5. opWeights khoi tao (chi dung khi mode=adaptive).
+
+Giai doan B - Vong lap chinh (tabu_search.hpp:155-269)
+-----------------------------------------------------------
+Dieu kien tiep tuc (CA 3 dung thi moi vao vong): iteration < N_max VA thoi
+gian da chay < T_lim VA (CHUA co bestFeasible HOAC hStop < H_stop).
+(-> dieu kien dung theo H_stop CHI ap dung sau khi DA tim duoc nghiem kha thi;
+truoc do thuat toan luon chay het thoi gian/so vong de co co hoi tim nghiem
+kha thi dau tien.)
+
+  B0. Neu hDiv >= 30: chay Ruin & Recreate (Phan 7.2), cap nhat best, reset
+      hDiv=0, hStop theo ket qua, roi continue sang vong sau (BO QUA B1-B7).
+  B1. buildCandidatePool (Phan 4): chon vung tim kiem + sinh + danh gia move
+      theo che do --mode (all/random/seq/adaptive).
+  B2. Loc tabu + aspiration (Phan 6.2) -> admissiblePool. Neu rong: no long tabu
+      roi thu lai; neu van rong -> ep Ruin & Recreate vong sau, continue.
+  B3. selectBestCandidate (Phan 6.3) -> current = nghiem cua candidate duoc chon.
+  B4. registerTabu: cam cac cung vua bi pha trong tenure random [tau0,2*tau0].
+  B5. updateBestSolutions: cap nhat bestFeasible/bestInfeasible neu tot hon;
+      neu cai thien -> hDiv=hStop=0, nguoc lai ca hai +1.
+  B6. Neu mode=adaptive: ghi nhan outcome (NEW_BEST/IMPROVED/ACCEPTED) cho toan
+      tu vua dung (opWeights.recordOutcome, Phan 7.3).
+  B7. collectFeasibilityStats; cu 20 vong goi updatePenalties (Strategic
+      Oscillation, Phan 7.1).
+
+Giai doan C - Ket thuc
+-----------------------
+  - Co bestFeasible -> tra ve do, in "Feasible found: YES".
+  - Khong co -> tra ve bestInfeasible (hoac current), in canh bao "No feasible
+    solution found".
+  - main.cpp in makespan/quang duong/vi pham/tuyen tung xe, roi goi
+    validateSolution (validator.hpp) de kiem tra lai nghiem MOT CACH DOC LAP
+    (khong dung lai logic cua evaluate.hpp) - dung de doi chung khi bao ve rang
+    ket qua khong bi "tu danh gia sai cho minh".
+
+So do tong hop 1 vong lap (dung de ve hinh minh hoa khi bao ve):
+
+    hDiv >= 30 ? --yes--> Ruin & Recreate -> xoa tabu list -> (continue)
+        | no
+        v
+    selectSearchComponents (chon khach/trip can xet)
+        v
+    sinh move theo che do --mode (1 hoac 6 toan tu) -> evaluateMove tung move
+    (ap dung thu -> recomputeVehicle cac xe anh huong -> tinh makespan/vi pham)
+        v
+    loc: khong tabu HOAC thoa aspiration -> admissiblePool
+        v
+    selectBestCandidate (so sanh tu dien, F_lambda/vi pham/makespan/quang duong)
+        v
+    current = candidate duoc chon (CO THE lam nghiem tam thoi xau hon)
+        v
+    registerTabu (cam cung vua pha) -> cap nhat bestFeasible/bestInfeasible
+        v
+    (adaptive) cong diem cho toan tu vua dung -> cu 20 vong chinh lambda (OSC)
+
+
+################################################################################
+PHAN 9. CAU HOI PHAN BIEN DU KIEN + GOI Y TRA LOI
+################################################################################
+
+Q1. Vi sao chon Tabu Search thay vi thuat toan khac (GA, SA, ALNS thuan...)?
+  - Tabu Search cho phep CHAP NHAN move lam xau nghiem tam thoi (khac
+    hill-climbing), nho co che cam quay lai (tabu list) de thoat local optimum
+    ma khong can tham so nhiet do phuc tap nhu Simulated Annealing.
+  - Them Strategic Oscillation + Ruin&Recreate de bu lai nhuoc diem de bi ket
+    cung cua Tabu Search co ban khi khong gian tim kiem lon (nhieu xe, nhieu
+    trip).
+  - Che do "adaptive" (muc 7.3) thuc chat la vay muon y tuong chon toan tu cua
+    ALNS, ket hop them vao Tabu Search chu khong thay the hoan toan.
+
+Q2. Vi sao co 4 che do sinh lan can (all/random/seq/adaptive)?
+  - ALL la ban goc, day du nhung CHAM: moi vong phai sinh+danh gia move cua
+    CA 6 toan tu -> instance lon it vong lap trong 1 khoang thoi gian.
+  - RANDOM/SEQUENTIAL/ADAPTIVE moi vong chi dung 1 toan tu (+ lay mau) -> MOI
+    vong NHE hon rat nhieu -> trong CUNG 1 khoang thoi gian co the chay duoc
+    NHIEU vong lap hon, danh doi "do rong moi vong" lay "so vong lap".
+  - Muc dich thuc nghiem (chuong 5 cua luan van, run_seq_random.ps1): so sanh
+    xem voi cung ngan sach thoi gian, cach chon toan tu nao (ngau nhien, xoay
+    vong, hay thich nghi theo hieu qua) cho ket qua tot hon.
+
+Q3. Lam sao xu ly khi chua tim duoc nghiem kha thi?
+  - Tieu chi chon move chuyen hoan toan sang toi thieu TONG VI PHAM THO (khong
+    dung lambda/penalizedObjective) - Phan 6.3.
+  - selectSearchComponents tap trung vao dung CAC KHACH dang vi pham nang nhat
+    (Phan 4.2) thay vi toan bo nghiem.
+  - Dieu kien dung H_stop (dung khi khong cai thien) CHI ap dung SAU khi da co
+    nghiem kha thi - truoc do thuat toan luon chay het ngan sach thoi gian/so
+    vong de co co hoi tim duoc nghiem kha thi dau tien.
+
+Q4. Do phuc tap cua cac toan tu?
+  - Swap: O(n^2) cap khach. Cross-trip: O(so_trip^2 * do_dai_trip^2). Cac toan
+    tu con lai xap xi O(n) hoac O(m) voi m la do dai trip. Co co che gioi han
+    (80/600/40 - Phan 3) + lay mau ngau nhien de kiem soat chi phi khi instance
+    lon.
+
+Q5. Vi sao mot move duoc chon co the lam nghiem XAU HON ma van duoc thuc hien?
+  - Day la ban chat cua Tabu Search: SELECT_BEST_CANDIDATE luon chon candidate
+    tot nhat trong admissiblePool va THUC HIEN no, du no co the xau hon current
+    hien tai. Co che tabu list dam bao thuat toan khong lap tuc "quay lai" cung
+    duong vua pha, nho vay co the thoat khoi cuc tri dia phuong thay vi dung yen.
+
+Q6. Cach chon tham so (tau0, H_stop, H_div, sample...) dua tren co so gi?
+  - tau0=7 (tenure~[7,14]) va H_div=30 la gia tri thuc nghiem (ghi chu ngay
+    trong main.cpp: H_div=360 ban dau qua cao so voi so vong lap kha dung trong
+    ngan sach thoi gian cua instance lon, da ha xuong 30 de Ruin&Recreate thuc
+    su co co hoi duoc kich hoat).
+  - sample=100 (mac dinh) la so move toi da lay mau khi mode khac ALL; co the
+    thu nghiem nhieu gia tri (50/100/200/0) de xem anh huong (muc 6, README).
+  - Can neu ro: day la tham so THUC NGHIEM (tuning), khong phai suy ra tu cong
+    thuc ly thuyet - neu bi hoi "vi sao dung 7 ma khong phai 10" thi tra loi
+    trung thuc la "thu nghiem nhieu gia tri va chon gia tri cho ket qua on
+    dinh/tot nhat tren bo test", chu khong co cong thuc dong dong.
+
+Q7. Lam sao biet nghiem cuoi cung la DUNG (khong bi loi logic tu-danh-gia)?
+  - main.cpp goi validateSolution (validator.hpp) - mot module kiem tra DOC LAP,
+    khong dung lai cac ham evaluate.hpp/schedule.hpp cua thuat toan, de doi
+    chung tai/thoi gian/time window tren tuyen cuoi cung tu dau.
+  - Instance mau 6_5_1.json da duoc doi chung thu cong voi result.csv (benchmark
+    thuc te): Makespan solver = 699.6657, khop voi Cost chuan 699.6656534991815.
