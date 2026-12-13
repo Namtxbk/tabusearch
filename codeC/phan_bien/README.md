@@ -12,6 +12,7 @@ Mọi khẳng định đều có dẫn chiếu `file:dòng` để bạn mở cod
 | [04_phat_da_dang_hoa_dung.md](04_phat_da_dang_hoa_dung.md) | Strategic Oscillation, Ruin & Recreate, AOS, điều kiện dừng, validator | Câu hỏi về cơ chế thoát cực tiểu |
 | [05_cau_hoi_phan_bien.md](05_cau_hoi_phan_bien.md) | ~45 câu hỏi có thể bị hỏi + câu trả lời ngắn gọn | Ôn trước buổi bảo vệ |
 | [06_diem_yeu_va_khac_biet.md](06_diem_yeu_va_khac_biet.md) | Những chỗ code **khác** với mô tả trong luận văn / điểm yếu thầy có thể bắt bẻ, và cách trả lời | **Bắt buộc đọc** |
+| [07_ly_thuyet_bao_ve.md](07_ly_thuyet_bao_ve.md) | Lý thuyết nền: phân loại phương pháp giải, NP-khó của VRP, khung lý thuyết Tabu Search (Glover), intensification/diversification, cơ sở Strategic Oscillation/Ruin\&Recreate/ALNS, so sánh TS vs SA/GA/ALNS, giới hạn lý thuyết cần thừa nhận | Câu hỏi "cơ sở lý thuyết của..." / "vì sao phương pháp này đúng" |
 
 ## Tóm tắt 30 giây (để mở đầu khi được hỏi "trình bày thuật toán")
 

@@ -1,0 +1,93 @@
+======================================================================================================================================================================================
+BAO CAO TONG HOP KET QUA ADAPTIVE TABU SEARCH (MVRPD-TW)
+Che do sinh lan can: random | sample=1000 | seed=42 | iter=1000000000 | time=30s | hstop=5000 | tabu0=7
+Bat dau chay : 13/12/2026 19:22
+Hoan thanh   : 13/12/2026 19:23
+So file test : 1 | Co loi giai hop le: 1 | Khong co loi giai hop le: 0 | Loi khi chay: 0
+Tong thoi gian chay: 14.04s
+======================================================================================================================================================================================
+
+THONG KE THOI GIAN
+  Thoi gian chay (Time, moi instance):      Tong=     14.04s | TB=    14.04s | Min=    14.04s (50.10.1) | Max=    14.04s (50.10.1) | so instance=1
+  Ra loi giai hop le dau tien (T_first):    Tong=      0.23s | TB=     0.23s | Min=     0.23s (50.10.1) | Max=     0.23s (50.10.1) | so instance=1
+  Ra ket qua - hop le tot nhat (T_best):    Tong=      8.94s | TB=     8.94s | Min=     8.94s (50.10.1) | Max=     8.94s (50.10.1) | so instance=1
+  Thoi gian thuc te ca lan chay:            14.05s (wall-clock, gom ca doc du lieu, ghi record)
+  Ghi chu: T_first/T_best chi tinh tren cac instance co loi giai hop le.
+======================================================================================================================================================================================
+
+BANG TONG HOP
+  - Hop le tot nhat   : makespan cua loi giai tot nhat hop le ('-' neu khong tim duoc)
+  - Tot nhat tim duoc : makespan nho nhat trong cac loi giai da duyet (co the vi pham);
+                        cac cot vi pham (Tong VP, Q, D, TW, W, Chua PV) la cua loi giai nay
+  - T_first / T_best  : giay luc co loi giai hop le dau tien / luc ra loi giai hop le tot nhat ('-' neu khong co)
+
+File          n   T   D   Time(s)   Iter T_first(s)  T_best(s) Iter_best  Hop le tot nhat  Tot nhat tim duoc     Tong VP          Q          D         TW          W  Chua PV
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+50.10.1      50   3   3     14.04  13720       0.23       8.94      8720        1893.3764          1893.3764      0.0000     0.0000     0.0000     0.0000     0.0000        0
+
+
+CHI TIET LOI GIAI TUNG FILE
+
+======================================================================================================================================================================================
+File: data/50.10.1.json | Instance: 50.10.1
+Khach hang=50 | Truck=3 | Drone=3
+Thoi gian chay: 14.04s | Iterations: 13720 | T_first=0.23s | T_best=8.94s (iter 8720) | Hoan thanh luc: 13/12/2026 19:23
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+[LOI GIAI TOT NHAT HOP LE]
+Makespan: 1893.3764
+Total distance: 259284.4177
+Tong vi pham: 0.0000 | Q (tai trong)=0.0000 | D (tam bay drone)=0.0000 | TW (khung thoi gian)=0.0000 | W (thoi gian cho)=0.0000 | Khach chua phuc vu=0
+Feasible: YES
+Vehicle 0 [TRUCK] completion=1885.8666
+  Trip 0 (uid=1468684): 0 -> 40 -> 34 -> 7 -> 33 -> 6 -> 18 -> 11 -> 20 -> 16 -> 10 -> 0 | start=0.0000 return=1885.8666 load=95.4449 dist=29507.0230
+Vehicle 1 [TRUCK] completion=1893.3764
+  Trip 0 (uid=1000077): 0 -> 45 -> 19 -> 49 -> 0 | start=0.0000 return=1893.3764 load=40.5232 dist=29624.5249
+Vehicle 2 [TRUCK] completion=1840.1721
+  Trip 0 (uid=1238433): 0 -> 9 -> 27 -> 42 -> 24 -> 15 -> 21 -> 3 -> 0 | start=0.0000 return=1840.1721 load=60.1859 dist=28792.0690
+Vehicle 3 [DRONE] completion=1868.9232
+  Trip 0 (uid=1490477): 0 -> 12 -> 28 -> 35 -> 0 | start=0.0000 return=561.5655 load=1.1665 dist=17572.9580
+  Trip 1 (uid=1574283): 0 -> 22 -> 30 -> 8 -> 0 | start=561.5655 return=756.4654 load=2.0085 dist=6098.9629
+  Trip 2 (uid=1575932): 0 -> 1 -> 46 -> 0 | start=756.4654 return=1262.4166 load=1.2790 dist=15832.6285
+  Trip 3 (uid=1549302): 0 -> 48 -> 17 -> 4 -> 0 | start=1262.4166 return=1868.9232 load=1.8781 dist=18979.2904
+Vehicle 4 [DRONE] completion=1806.3084
+  Trip 0 (uid=1564602): 0 -> 50 -> 14 -> 47 -> 0 | start=0.0000 return=601.8310 load=2.1042 dist=18832.9775
+  Trip 1 (uid=1565347): 0 -> 13 -> 25 -> 0 | start=601.8310 return=1210.1554 load=2.2085 dist=19036.1724
+  Trip 2 (uid=1559166): 0 -> 2 -> 43 -> 38 -> 0 | start=1210.1554 return=1670.3705 load=1.8733 dist=14401.4203
+  Trip 3 (uid=1576569): 0 -> 41 -> 0 | start=1670.3705 return=1806.3084 load=0.8363 dist=4253.8785
+Vehicle 5 [DRONE] completion=1800.8140
+  Trip 0 (uid=1537082): 0 -> 5 -> 44 -> 23 -> 32 -> 0 | start=0.0000 return=444.1309 load=2.1018 dist=13898.0990
+  Trip 1 (uid=1573324): 0 -> 29 -> 26 -> 39 -> 0 | start=444.1309 return=1101.7968 load=1.8374 dist=20580.2088
+  Trip 2 (uid=1541447): 0 -> 36 -> 37 -> 31 -> 0 | start=1101.7968 return=1800.8140 load=1.6503 dist=21874.2044
+=== VALIDATOR (doc lap) ===
+Ket qua: HOP LE | makespan=1893.3764 | distance=259284.4177
+
+[LOI GIAI TOT NHAT TIM DUOC (co the khong hop le)]
+Makespan: 1893.3764
+Total distance: 259284.4177
+Tong vi pham: 0.0000 | Q (tai trong)=0.0000 | D (tam bay drone)=0.0000 | TW (khung thoi gian)=0.0000 | W (thoi gian cho)=0.0000 | Khach chua phuc vu=0
+Feasible: YES
+Vehicle 0 [TRUCK] completion=1885.8666
+  Trip 0 (uid=1468684): 0 -> 40 -> 34 -> 7 -> 33 -> 6 -> 18 -> 11 -> 20 -> 16 -> 10 -> 0 | start=0.0000 return=1885.8666 load=95.4449 dist=29507.0230
+Vehicle 1 [TRUCK] completion=1893.3764
+  Trip 0 (uid=1000077): 0 -> 45 -> 19 -> 49 -> 0 | start=0.0000 return=1893.3764 load=40.5232 dist=29624.5249
+Vehicle 2 [TRUCK] completion=1840.1721
+  Trip 0 (uid=1238433): 0 -> 9 -> 27 -> 42 -> 24 -> 15 -> 21 -> 3 -> 0 | start=0.0000 return=1840.1721 load=60.1859 dist=28792.0690
+Vehicle 3 [DRONE] completion=1868.9232
+  Trip 0 (uid=1490477): 0 -> 12 -> 28 -> 35 -> 0 | start=0.0000 return=561.5655 load=1.1665 dist=17572.9580
+  Trip 1 (uid=1574283): 0 -> 22 -> 30 -> 8 -> 0 | start=561.5655 return=756.4654 load=2.0085 dist=6098.9629
+  Trip 2 (uid=1575932): 0 -> 1 -> 46 -> 0 | start=756.4654 return=1262.4166 load=1.2790 dist=15832.6285
+  Trip 3 (uid=1549302): 0 -> 48 -> 17 -> 4 -> 0 | start=1262.4166 return=1868.9232 load=1.8781 dist=18979.2904
+Vehicle 4 [DRONE] completion=1806.3084
+  Trip 0 (uid=1564602): 0 -> 50 -> 14 -> 47 -> 0 | start=0.0000 return=601.8310 load=2.1042 dist=18832.9775
+  Trip 1 (uid=1565347): 0 -> 13 -> 25 -> 0 | start=601.8310 return=1210.1554 load=2.2085 dist=19036.1724
+  Trip 2 (uid=1559166): 0 -> 2 -> 43 -> 38 -> 0 | start=1210.1554 return=1670.3705 load=1.8733 dist=14401.4203
+  Trip 3 (uid=1576569): 0 -> 41 -> 0 | start=1670.3705 return=1806.3084 load=0.8363 dist=4253.8785
+Vehicle 5 [DRONE] completion=1800.8140
+  Trip 0 (uid=1537082): 0 -> 5 -> 44 -> 23 -> 32 -> 0 | start=0.0000 return=444.1309 load=2.1018 dist=13898.0990
+  Trip 1 (uid=1573324): 0 -> 29 -> 26 -> 39 -> 0 | start=444.1309 return=1101.7968 load=1.8374 dist=20580.2088
+  Trip 2 (uid=1541447): 0 -> 36 -> 37 -> 31 -> 0 | start=1101.7968 return=1800.8140 load=1.6503 dist=21874.2044
+=== VALIDATOR (doc lap) ===
+Ket qua: HOP LE | makespan=1893.3764 | distance=259284.4177
+
+======================================================================================================================================================================================
+Hoan thanh luc: 13/12/2026 19:23

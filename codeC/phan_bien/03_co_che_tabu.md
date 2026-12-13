@@ -10,6 +10,34 @@
 - Cấm "move ngược" thì phải định nghĩa move ngược cho 6 toán tử khác nhau; còn cấm theo cung thì **chung cho mọi toán tử**
   và tự động chặn mọi cách (bằng toán tử nào cũng vậy) để quay lại cấu trúc vừa rời đi.
 
+## 1bis. Kịch bản trả lời miệng khi giám khảo hỏi "em cấm như thế nào" + ví dụ dễ hình dung
+
+**Trả lời 1 câu trước:**
+> "Em không cấm cả lời giải, cũng không cấm cả move. Em cấm từng **cung** (đoạn nối có hướng giữa 2 điểm, gắn với
+> 1 xe cụ thể) vừa bị phá — trong vài vòng lặp tiếp theo, bất kỳ move nào tạo lại đúng cung đó đều bị từ chối."
+
+**Ví dụ cụ thể (nói kèm khi trình bày):** xe tải đang chạy `0 → 2 → 5 → 7 → 0`. Thuật toán chọn Relocate khách 5
+ra khỏi giữa 2 và 7, kết quả `0 → 2 → 7 → 0`.
+- Cung **mất đi** (bị cấm tái tạo): `2→5` và `5→7`.
+- Cung **mới xuất hiện**: `2→7`.
+
+Trong ~10 vòng tới (tenure ngẫu nhiên 7–14 vòng), thuật toán **không được phép** đưa khách 5 trở lại đúng vị trí
+giữa 2 và 7 nữa (vì sẽ tái tạo 1 trong 2 cung đang bị cấm) — đây là cách chặn quay đầu ngay lập tức. Nhưng vẫn được
+phép đưa khách 5 vào vị trí khác hẳn (ví dụ `0→5→2→7→0`, tạo cung `0→5`/`5→2` chưa từng bị cấm), hoặc di chuyển các
+khách khác.
+
+**Van an toàn (aspiration) — trả lời nếu hỏi tiếp "lỡ cấm nhầm move tốt thì sao":**
+> "Nếu move đang bị cấm lại cho ra lời giải tốt nhất từ trước đến giờ, em vẫn chấp nhận, bỏ qua lệnh cấm — vì chắc
+> chắn nó không phải đang quay lại lời giải cũ (lời giải cũ không thể tốt hơn chính kỷ lục của nó)."
+
+**Vì sao không cấm cả lời giải cho đơn giản — trả lời nếu hỏi:**
+> "Lời giải là tổ hợp nhiều xe/nhiều chuyến/nhiều khách nên gần như không bao giờ lặp lại y hệt, lưu cả lời giải để
+> so sánh vừa tốn bộ nhớ vừa vô ích. Cấm theo cung thì gọn, và áp dụng chung cho cả 6 toán tử mà không cần định
+> nghĩa 'move ngược' riêng cho từng toán tử."
+
+Ví dụ chi tiết hơn (nhiều xe, có drone, tra bảng tabu/aspiration cụ thể) xem Mục 9 bên dưới — dùng khi giám khảo
+muốn đi sâu hơn ví dụ miệng ở trên.
+
 ## 2. Các loại thuộc tính (`move.hpp:70-110`)
 
 | Loại | Khóa | Ý nghĩa |
