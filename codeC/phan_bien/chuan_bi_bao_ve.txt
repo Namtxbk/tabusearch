@@ -1,7 +1,7 @@
 TAI LIEU CHUAN BI BAO VE - GIAI THICH CODE ADAPTIVE TABU SEARCH (MVRPD-TW)
 ===========================================================================
 Cap nhat: dua theo code hien tai (sau khi them --mode all/random/seq/adaptive,
-candidate_pool.hpp, operator_weights.hpp). File giai_thich_tabu_search.txt cu
+candidate_pool.hpp, operator_weights.hpp). File docs/giai_thich_tabu_search.txt cu
 hon, thieu phan che do sinh lan can va mot vai so lieu da loi thoi (da sua o
 day). Nen doc ca 2 file: file nay tap trung "chay code nhu the nao" + "chon
 move / di chuyen xe nhu the nao" cho de trinh bay khi bao ve; file cu di sau
@@ -30,7 +30,7 @@ Can MSYS2/MinGW (g++ ho tro C++17). Trong thu muc codeC:
     $env:PATH = "C:\msys64\ucrt64\bin;$env:PATH"
     g++ -std=c++17 -O2 -static main.cpp -o solver.exe
 
-Hoac don gian hon: nhap dup run_all.bat (tu build roi chay het data\).
+Hoac don gian hon: nhap dup scriptsun_all.bat (tu build roi chay het data\).
 
 Code la "header-only": main.cpp include tabu_search.hpp, tabu_search.hpp lai
 include cac header con (candidate_pool.hpp, tabu.hpp, select_move.hpp,...).
@@ -70,7 +70,7 @@ Vi du hay dung khi bao ve / demo:
     solver.exe data\50.10.1.json --mode=seq  --sample=1000 --time=60 --iter=1000000000
     solver.exe data\50.10.1.json --mode=random --sample=1000 --time=60 --iter=1000000000
     solver.exe data\50.10.1.json --mode=adaptive --sample=1000 --time=60 --iter=1000000000
-    run_compare.bat     tu build + chay ca 3 che do all/random/seq tren toan bo data\
+    scriptsun_compare.bat tu build + chay ca 3 che do all/random/seq tren toan bo data\
 
 1.3 Output
 ----------
@@ -289,7 +289,7 @@ Buoc (b) khac nhau theo --mode:
 ################################################################################
 PHAN 5. CO CHE TABU (CAM THEO THUOC TINH CUNG DUONG) - tabu.hpp, move.hpp
 ################################################################################
-(Xem giai_thich_tabu_search.txt Phan 1 de biet chi tiet day du hon, kem 1 nhan
+(Xem docs/giai_thich_tabu_search.txt Phan 1 de biet chi tiet day du hon, kem 1 nhan
 xet ve bug nho o ASSIGN/TRIP_RETURN - khong anh huong toi phan Cross-trip/
 2-opt/Relocate/OrOpt2 theo cung duong, chi lam giam hieu luc cua tabu "gan
 khach vao lai xe cu" trong vai truong hop.)
@@ -514,7 +514,7 @@ Q2. Vi sao co 4 che do sinh lan can (all/random/seq/adaptive)?
   - RANDOM/SEQUENTIAL/ADAPTIVE moi vong chi dung 1 toan tu (+ lay mau) -> MOI
     vong NHE hon rat nhieu -> trong CUNG 1 khoang thoi gian co the chay duoc
     NHIEU vong lap hon, danh doi "do rong moi vong" lay "so vong lap".
-  - Muc dich thuc nghiem (chuong 5 cua luan van, run_seq_random.ps1): so sanh
+  - Muc dich thuc nghiem (chuong 5 cua luan van, scriptsun_seq_random.ps1): so sanh
     xem voi cung ngan sach thoi gian, cach chon toan tu nao (ngau nhien, xoay
     vong, hay thich nghi theo hieu qua) cho ket qua tot hon.
 
@@ -555,5 +555,5 @@ Q7. Lam sao biet nghiem cuoi cung la DUNG (khong bi loi logic tu-danh-gia)?
   - main.cpp goi validateSolution (validator.hpp) - mot module kiem tra DOC LAP,
     khong dung lai cac ham evaluate.hpp/schedule.hpp cua thuat toan, de doi
     chung tai/thoi gian/time window tren tuyen cuoi cung tu dau.
-  - Instance mau 6_5_1.json da duoc doi chung thu cong voi result.csv (benchmark
+  - Instance mau 6_5_1.json da duoc doi chung thu cong voi benchmark/result.csv (benchmark
     thuc te): Makespan solver = 699.6657, khop voi Cost chuan 699.6656534991815.

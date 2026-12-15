@@ -3,9 +3,9 @@
 # moi gia tri chay voi nhieu seed, tren TAT CA file trong data\.
 #
 # Cach dung (PowerShell, trong thu muc codeC):
-#   .\run_tabu_size.ps1                              # tau0 in (3,5,7,9,11,15), 5 seed, chay song song
-#   .\run_tabu_size.ps1 -Sequential                   # chay lan luot (do thoi gian chinh xac hon)
-#   .\run_tabu_size.ps1 -TabuSizes 3,5,7,9 -Seeds 1,2,3
+#   .\scripts\run_tabu_size.ps1                              # tau0 in (3,5,7,9,11,15), 5 seed, chay song song
+#   .\scripts\run_tabu_size.ps1 -Sequential                   # chay lan luot (do thoi gian chinh xac hon)
+#   .\scripts\run_tabu_size.ps1 -TabuSizes 3,5,7,9 -Seeds 1,2,3
 # Neu bi chan chay script: Set-ExecutionPolicy -Scope Process Bypass
 
 param(
@@ -17,7 +17,7 @@ param(
     [switch]$Sequential
 )
 
-Set-Location $PSScriptRoot
+Set-Location (Split-Path $PSScriptRoot -Parent)   # ve thu muc codeC
 $env:PATH = "C:\msys64\ucrt64\bin;$env:PATH"
 
 Write-Host "[1/3] Build solver.exe ..."

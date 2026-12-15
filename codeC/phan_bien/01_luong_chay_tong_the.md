@@ -19,7 +19,7 @@ solver.exe [file.json] [max_wait] --mode=seq|random|all|adaptive --sample=N --se
 
 **Cấu hình thí nghiệm trong luận văn (Chương 5):**
 - Thí nghiệm chính: `--mode=seq` và `--mode=random`, `--sample=1000`, seed 1..5, `T_lim = 3000 s`, `N_max = 10^9`, `H_stop = 5000`.
-- Thí nghiệm giới hạn thời gian (`run_time_limit.ps1`): `--sample=1000 --time-coef=0.002|0.001 --hstop=0 --iter=1000000000`
+- Thí nghiệm giới hạn thời gian (`scripts/run_time_limit.ps1`): `--sample=1000 --time-coef=0.002|0.001 --hstop=0 --iter=1000000000`
   (tắt H_stop để hai chế độ dùng đúng cùng ngân sách thời gian; mỗi tiến trình gắn vào 1 nhân P).
 
 ## 2. Dữ liệu (`instance.hpp`)

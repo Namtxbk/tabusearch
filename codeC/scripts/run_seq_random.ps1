@@ -2,9 +2,9 @@
 # tren TAT CA file trong data\, roi tong hop thanh 2 bang + sinh lai Phu luc A cua luan van.
 #
 # Cach dung (PowerShell, trong thu muc codeC):
-#   .\run_seq_random.ps1                 # chay song song 10 tien trinh (~35-40 phut; T_lim=3000s nhu luan van, dung theo H_stop)
-#   .\run_seq_random.ps1 -Sequential     # chay lan luot tung lan (cham hon, thoi gian do chinh xac hon)
-#   .\run_seq_random.ps1 -Sample 500 -Seeds 1,2,3
+#   .\scripts\run_seq_random.ps1                 # chay song song 10 tien trinh (~35-40 phut; T_lim=3000s nhu luan van, dung theo H_stop)
+#   .\scripts\run_seq_random.ps1 -Sequential     # chay lan luot tung lan (cham hon, thoi gian do chinh xac hon)
+#   .\scripts\run_seq_random.ps1 -Sample 500 -Seeds 1,2,3
 # Neu bi chan chay script: Set-ExecutionPolicy -Scope Process Bypass
 
 param(
@@ -14,7 +14,7 @@ param(
     [switch]$Sequential
 )
 
-Set-Location $PSScriptRoot
+Set-Location (Split-Path $PSScriptRoot -Parent)   # ve thu muc codeC
 $env:PATH = "C:\msys64\ucrt64\bin;$env:PATH"
 
 Write-Host "[1/3] Build solver.exe ..."

@@ -167,7 +167,7 @@ chứ không phải cài đặt lại ALNS.
 
 - **Tabu Search không có bằng chứng toán học đảm bảo hội tụ tới lời giải tối ưu toàn cục** — đây là đặc điểm chung
   của mọi metaheuristic, không riêng đồ án. Chất lượng lời giải chỉ được đánh giá bằng thực nghiệm (so với benchmark
-  `result.csv`), không phải bằng chứng minh lý thuyết.
+  `benchmark/result.csv`), không phải bằng chứng minh lý thuyết.
 - Tham số (tenure, H_stop, H_div, sample...) là **tham số thực nghiệm (tuning)**, không suy ra từ công thức lý
   thuyết đóng — đã nêu ở Q6, `chuan_bi_bao_ve.txt` Phần 9.
 - Việc dùng λ điều chỉnh động (Strategic Oscillation) giúp **thực nghiệm tốt hơn** nhưng cũng không có chứng minh
@@ -186,7 +186,7 @@ nhất khó bằng TSP; TSP đã NP-khó nên VRP cũng NP-khó.
 **Q. Vì sao không chứng minh được Tabu Search hội tụ tới tối ưu, vậy làm sao tin được kết quả?**
 Không ai chứng minh metaheuristic hội tụ tối ưu toàn cục (đó là lý do chúng được gọi là *heuristic*, không phải
 *exact method*). Độ tin cậy đến từ (i) validator độc lập xác nhận lời giải đúng ràng buộc, (ii) đối chiếu với
-benchmark `result.csv` cho thấy makespan sát với lời giải tối ưu đã biết trên instance có thể kiểm chứng.
+benchmark `benchmark/result.csv` cho thấy makespan sát với lời giải tối ưu đã biết trên instance có thể kiểm chứng.
 
 **Q. Aspiration criterion về bản chất giải quyết vấn đề gì của cấm theo thuộc tính?**
 Giải quyết hệ quả phụ của việc cấm theo thuộc tính (thay vì cấm cả lời giải cụ thể): có thể cấm nhầm 1 lời giải tốt

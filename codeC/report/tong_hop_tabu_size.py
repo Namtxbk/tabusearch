@@ -1,6 +1,6 @@
 """Tong hop anh huong cua kich thuoc tabu co so (tau0) toi hieu qua thuat toan.
 
-Doc cac file report/report_<mode>_sample<N>_tabu<K>_seed<S>_*.txt sinh ra boi run_tabu_size.ps1,
+Doc cac file report/report_<mode>_sample<N>_tabu<K>_seed<S>_*.txt sinh ra boi scripts/run_tabu_size.ps1,
 nhom theo kich thuoc bai toan n (6, 10, 12, 20, 50, 100) + dong Tong, va theo tung gia tri tau0.
 
 Cach dung: python report/tong_hop_tabu_size.py [mode] [sample] [tabu1,tabu2,...] [seed1,seed2,...]

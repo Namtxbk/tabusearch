@@ -89,12 +89,12 @@
 
 | Seq_tong_lan_tot_nhat | Seq_tong_trung_binh | Rnd_tong_lan_tot_nhat | Rnd_tong_trung_binh | Tong_gap_best(%) | Tong_gap_avg(%) | Thoi_gian_seq_TB(s) | Thoi_gian_rnd_TB(s) |
 |---|---|---|---|---|---|---|---|
-| 367190.2431 | 367397.1376 | 367356.8160 | 367533.4911 | -5.6477 | -6.9789 | 1958.72 | 1802.62 |
+| 367190.2431 | 367397.1376 | 367356.8160 | 367533.4911 | -5.6477 | -6.9789 | 1105.22 | 977.93 |
 
 - So instance tinh tong: 80/80; o '*' = lan chay khong co loi giai hop le, gia tri la ham vi pham (Tong VP) thay cho makespan
 - So instance tinh gap: 80/80
 - Tong makespan tung lan seq: 367833.86, 367314.66, 367190.24, 367261.64, 367385.29
 - Tong makespan tung lan random: 367360.68, 367677.85, 367356.82, 367461.94, 367810.16
-- Tong Time(s) 80 instance tung lan seq: 1844.91, 2065.73, 2398.33, 1445.56, 2039.09
-- Tong Time(s) 80 instance tung lan random: 1715.33, 1849.82, 1339.46, 2213.48, 1895.00
+- Tong Time(s) 80 instance tung lan seq: 959.30, 1146.24, 1583.58, 742.00, 1094.99
+- Tong Time(s) 80 instance tung lan random: 875.94, 932.58, 742.28, 1323.37, 1015.50
 - Gap trung binh / instance: best=-0.0706%, avg=-0.0872%

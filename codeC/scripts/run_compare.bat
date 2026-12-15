@@ -6,7 +6,7 @@ REM   seq    : xoay vong tuan tu 6 toan tu, lay mau ngau nhien SAMPLE move
 REM Ca 3 che do dung chung ngan sach TIME (giay/instance) de so sanh cong bang.
 REM Ket qua: report\report_<mode>_<ngay-gio>.txt cho tung che do.
 
-cd /d "%~dp0"
+cd /d "%~dp0.."
 set "PATH=C:\msys64\ucrt64\bin;%PATH%"
 set TIME_LIMIT=30
 set ITER=1000000000

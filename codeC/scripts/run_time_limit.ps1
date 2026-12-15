@@ -4,8 +4,8 @@
 # tranh truong hop tien trinh roi vao nhan E (cham hon) lam lech ket qua giua cac lan chay.
 #
 # Cach dung (PowerShell, trong thu muc codeC):
-#   .\run_time_limit.ps1                       # C = 0.002 va 0.001, 5 seed
-#   .\run_time_limit.ps1 -Coefs 0.002 -Seeds 1,2,3
+#   .\scripts\run_time_limit.ps1                       # C = 0.002 va 0.001, 5 seed
+#   .\scripts\run_time_limit.ps1 -Coefs 0.002 -Seeds 1,2,3
 # Tong hop: python report\tong_hop_theo_nhom.py <tag>   (vd tag = _tc0.002_hs0)
 
 param(
@@ -15,7 +15,7 @@ param(
     [int[]]$Cores = @(0, 2, 4, 6, 8, 10)
 )
 
-Set-Location $PSScriptRoot
+Set-Location (Split-Path $PSScriptRoot -Parent)   # ve thu muc codeC
 $env:PATH = "C:\msys64\ucrt64\bin;$env:PATH"
 
 Write-Host "[1/2] Build solver.exe ..."

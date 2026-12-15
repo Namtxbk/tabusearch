@@ -1,7 +1,22 @@
 # MVRPD-TW Tabu Search Solver (C++)
 
 Giải bài toán Multi-Vehicle Routing Problem with Drones and Time Windows (Multi-Trip),
-theo đúng pseudocode trong tài liệu `thuat_toan_tabu_search_NAM.pdf`.
+theo đúng pseudocode trong tài liệu `docs/thuat toan tabu search_NAM.pdf`.
+
+## Cấu trúc thư mục
+
+| Thư mục        | Nội dung                                                                 |
+|----------------|--------------------------------------------------------------------------|
+| (gốc)          | Mã nguồn C++ (`main.cpp`, `*.hpp`), `solver.exe`                        |
+| `scripts/`     | Script build + chạy thí nghiệm (`.bat`/`.ps1`), tự `cd` về `codeC`      |
+| `data/`        | Bộ instance chạy thí nghiệm (solver chạy mọi `*.json` ở đây)            |
+| `data_mau/`    | Instance mẫu lẻ để thử nhanh (`6_5_1.json`, `easy_test.json`, ...)       |
+| `benchmark/`   | `result.csv` – bảng benchmark tham chiếu                                |
+| `record/`, `logs/` | Log chi tiết từng lần chạy (không commit)                           |
+| `report/`      | Báo cáo tổng hợp + script Python tổng hợp/sinh bảng                     |
+| `docs/`        | Tài liệu giải thích thuật toán, tóm tắt code, PDF thuật toán            |
+| `phan_bien/`   | Tài liệu chuẩn bị bảo vệ / phản biện                                    |
+| `latex/`       | Luận văn (`11_03_2026/`), slide (`slide/`), bản nháp cũ                 |
 
 ## Cấu trúc file (theo 16 phần trong tài liệu)
 
@@ -26,10 +41,10 @@ theo đúng pseudocode trong tài liệu `thuat_toan_tabu_search_NAM.pdf`.
 | `operator_weights.hpp`        | Trọng số chọn toán tử + hàm cập nhật trọng số (chế độ adaptive)        |
 | `tabu_search.hpp`             | ADAPTIVE_TABU_SEARCH — vòng lặp chính (mục 16)                         |
 | `main.cpp`                    | Entry point: đọc tham số dòng lệnh, chạy solver, ghi record/report     |
-| `run_all.bat`                 | Build + chạy tất cả `data/` (chế độ all)                              |
-| `run_compare.bat`             | Build + chạy so sánh 3 chế độ all / random / seq                       |
-| `run_seq_random.ps1`          | Thí nghiệm luận văn: seq vs random, 5 seed, chạy đến điều kiện dừng H_stop |
-| `run_time_limit.ps1`          | Thí nghiệm luận văn: seq vs random, 5 seed, ngân sách thời gian T_lim = C·n² |
+| `scripts/run_all.bat`         | Build + chạy tất cả `data/` (chế độ all)                              |
+| `scripts/run_compare.bat`     | Build + chạy so sánh 3 chế độ all / random / seq                       |
+| `scripts/run_seq_random.ps1`  | Thí nghiệm luận văn: seq vs random, 5 seed, chạy đến điều kiện dừng H_stop |
+| `scripts/run_time_limit.ps1`  | Thí nghiệm luận văn: seq vs random, 5 seed, ngân sách thời gian T_lim = C·n² |
 | `report/tong_hop_seq_random.py` | Tổng hợp 10 report seq/random thành bảng so sánh tổng (+ CSV)          |
 | `report/tong_hop_theo_nhom.py`  | Tổng hợp 10 report seq/random theo nhóm kích thước n (6, 10, 12, 20, 50, 100) |
 | `report/sinh_phu_luc_A.py`    | Sinh lại Phụ lục A của luận văn từ các report                          |
@@ -139,7 +154,7 @@ thì thay `.\solver.exe` bằng `./solver.exe` và `data\` bằng `data/`.
 
 ```powershell
 # Cách 1: dùng script có sẵn (tự build + chạy cả 3 chế độ trên tất cả data\)
-.\run_compare.bat
+.\scripts\run_compare.bat
 
 # Cách 2: chạy tay trên 1 file
 foreach ($m in "all", "random", "seq") {
@@ -200,8 +215,8 @@ Các lệnh tổng hợp cần Python 3.
 **a) Chạy đến điều kiện dừng H_stop** (Bảng 5.4–5.7 và Phụ lục A):
 
 ```powershell
-.\run_seq_random.ps1 -TimeLimit 3000           # 10 tiến trình song song: seq/random × seed 1..5
-.\run_seq_random.ps1 -TimeLimit 3000 -Sequential   # chạy lần lượt, thời gian đo chính xác hơn
+.\scripts\run_seq_random.ps1 -TimeLimit 3000           # 10 tiến trình song song: seq/random × seed 1..5
+.\scripts\run_seq_random.ps1 -TimeLimit 3000 -Sequential   # chạy lần lượt, thời gian đo chính xác hơn
 ```
 
 Script tự build, chạy `--mode=seq|random --sample=1000 --iter=1000000000`, rồi gọi
@@ -221,8 +236,8 @@ ngày 03/11 lúc 10h). Bỏ trống thì script lấy report mới nhất khớp
 **b) Ngân sách thời gian giới hạn `T_lim = C · n²`** (Mục 5.7, Bảng 5.8–5.9):
 
 ```powershell
-.\run_time_limit.ps1                         # C = 0.002 và 0.001, seed 1..5 (~25 phút)
-.\run_time_limit.ps1 -Coefs 0.002 -Seeds 1,2,3
+.\scripts\run_time_limit.ps1                         # C = 0.002 và 0.001, seed 1..5 (~25 phút)
+.\scripts\run_time_limit.ps1 -Coefs 0.002 -Seeds 1,2,3
 python report\tong_hop_theo_nhom.py _tc0.002_hs0
 python report\tong_hop_theo_nhom.py _tc0.001_hs0
 ```
@@ -288,9 +303,9 @@ Các hàm chính, dùng lại được nếu sau này muốn đổi cách thư�
 - `OperatorWeights::updateWeights()`: công thức cập nhật trọng số ở bước 3.
 - Chỗ quyết định `outcome` của mỗi move nằm trong vòng lặp chính ở `tabu_search.hpp`.
 
-### So sánh 3 chế độ: `run_compare.bat`
+### So sánh 3 chế độ: `scripts\run_compare.bat`
 
-Nhấp đúp `run_compare.bat`, hoặc gõ `run_compare.bat` trong terminal. Script sẽ build `solver.exe`
+Nhấp đúp `scripts\run_compare.bat`, hoặc gõ `scripts\run_compare.bat` trong terminal. Script sẽ build `solver.exe`
 rồi lần lượt chạy `all`, `random`, `seq` trên toàn bộ `data/`, mỗi chế độ ra 1 file
 `report/report_<tag>_...txt`. Các tham số chỉnh ở đầu file:
 
@@ -312,15 +327,15 @@ Lưu ý khi đánh giá kết quả:
   (`stoppingStagnation` trong `main.cpp`). Điều kiện này **chỉ áp dụng khi đã tìm được nghiệm hợp lệ**.
   Khi chưa có nghiệm hợp lệ, solver chạy tiếp đến khi hết `--time` hoặc `--iter`, nên instance khó
   có thể chạy hết toàn bộ `TIME_LIMIT`.
-- `result.csv` (benchmark) là lời giải của bài toán **không có khung thời gian**: thời gian xe chỉ tính
+- `benchmark/result.csv` (benchmark) là lời giải của bài toán **không có khung thời gian**: thời gian xe chỉ tính
   quãng đường / vận tốc, không xét [open, close]. Vì vậy makespan của solver (có TW) bằng hoặc lớn hơn
   benchmark là bình thường; benchmark chỉ dùng làm mốc tham khảo.
 - Kết quả phụ thuộc seed. Nên chạy vài seed (ví dụ `--seed=1` … `--seed=5`) rồi lấy trung bình / tốt nhất.
 - Có thể thử thêm vài giá trị `--sample` (50, 100, 200) để xem ảnh hưởng của kích thước mẫu.
 
-## Lưu ý quan trọng về instance mẫu `6_5_1.json`
+## Lưu ý quan trọng về instance mẫu `data_mau/6_5_1.json`
 
-Đã verify với `result.csv` (benchmark thực tế): solver cho `Makespan = 699.6657`,
+Đã verify với `benchmark/result.csv` (benchmark thực tế): solver cho `Makespan = 699.6657`,
 khớp gần khít với đáp án chuẩn `Cost = 699.6656534991815` (route truck giống hệt
 `[0,2,0]`; route drone khác cách chia trip nhưng phục vụ đúng tập khách và cho
 makespan tương đương).
@@ -337,7 +352,7 @@ makespan tương đương).
 2. **Đơn vị thời gian toàn hệ thống là GIÂY, không phải phút.**
    `max_wait` (L_w) mặc định phải là **3600** (= 60 phút), không phải 60 như
    `instance.py` gợi ý (file đó tính bằng phút cho mục đích khác). Xác nhận từ
-   cột `Waiting time limit = 3600` trong `result.csv`. Đã sửa mặc định trong
+   cột `Waiting time limit = 3600` trong `benchmark/result.csv`. Đã sửa mặc định trong
    `instance.hpp`. Nếu JSON của em không có trường `"max_wait"`, solver dùng
    3600 — đúng theo mọi instance trong bộ benchmark (README dự án ghi rõ
    "L_w = 60 phút cho tất cả các instance").
@@ -352,7 +367,7 @@ makespan tương đương).
    nặng (hệ số 1000) trong `penalizedObjective` để Tabu Search luôn ưu tiên
    phục vụ đủ khách trước khi tối ưu makespan.
 
-**File đính kèm `result.csv`**: bảng benchmark đầy đủ (nhiều instance khác nhau,
+**File đính kèm `benchmark/result.csv`**: bảng benchmark đầy đủ (nhiều instance khác nhau,
 mỗi instance có thể có nhiều dòng lời giải tối ưu tương đương) — dùng để so
 sánh `Makespan` solver tìm được với cột `Cost [minute]` cho cùng `Problem`.
 Lưu ý: cột 13 = `Truck paths`, cột 14 = `Drone paths` (dễ đọc nhầm ngược).

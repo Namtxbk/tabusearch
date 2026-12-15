@@ -8,7 +8,7 @@ Nguyên tắc: **thừa nhận thẳng thắn + giải thích tác động + nê
 <a id="1"></a>
 ## 1. ⚠️ Thuộc tính ASSIGN và TRIP_RETURN gần như không có tác dụng (quan trọng nhất)
 
-**Luận văn nói** (Bảng "Các loại thuộc tính Tabu", `3_De_xuat.tex`): ASSIGN áp dụng cho Relocate, Or-opt(2), Swap; TRIP_RETURN cho Trip-relocate.
+**Luận văn nói** (Bảng "Các loại thuộc tính Tabu", `latex/11_03_2026/Chuong/3_De_xuat.tex`): ASSIGN áp dụng cho Relocate, Or-opt(2), Swap; TRIP_RETURN cho Trip-relocate.
 
 **Code làm**: `diffTabuAttributes` (`evaluate_move.hpp:244-247`) tính
 `extractExtraAttributes(s, m)` và `extractExtraAttributes(s', m)` rồi lấy hiệu tập hợp.

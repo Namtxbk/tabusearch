@@ -1,4 +1,4 @@
-"""Sinh latex/11_03_2026/Chuong/Phu_luc_A.tex tu report/so_sanh_seq_random_bang1.csv va result.csv.
+"""Sinh latex/11_03_2026/Chuong/Phu_luc_A.tex tu report/so_sanh_seq_random_bang1.csv va benchmark/result.csv.
 
 Cach dung: python report/sinh_phu_luc_A.py  (chay lai sau khi chay tong_hop_seq_random.py)
 """
@@ -10,7 +10,7 @@ ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "latex", "11_03_2026", "Chuong", "Phu_luc_A.tex")
 
 ref = {}
-with open(os.path.join(ROOT, "result.csv"), encoding="utf-8") as f:
+with open(os.path.join(ROOT, "benchmark", "result.csv"), encoding="utf-8") as f:
     for r in csv.DictReader(f):
         c = float(r["Cost [minute]"]) * 60
         ref[r["Problem"]] = min(ref.get(r["Problem"], float("inf")), c)
