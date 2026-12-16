@@ -1,0 +1,228 @@
+\documentclass[../main.tex]{subfiles}
+
+% \documentclass{article}
+
+\usepackage{amsmath}
+\newtheorem{property1}{\textbf{Rule}}
+\newtheorem{property2}{\textbf{Suggestion}}
+
+\begin{document}
+
+In this section, we introduce three distinct approaches to solve the CMP, each leveraging a different data structure. The first approach utilizes a large-scale simple graph, where nodes represent individuals and edges denote parental relationships. The second approach employs an self-balancing tree (AVL tree) \cite{avl_tree}, with each node storing a triple of individuals' 12-digit ID numbers, providing a unique structure compared to the graph-based method. The third approach relies on a hash table to manage the data.
+
+Each approach is explored in a subsequent subsection, where we analyze the time complexity of several key operations. These operations include \textit{building} the necessary data structures for each approach, \textit{adding} new records to integrate the data of a new citizen into the current structure, and \textit{checking} whether two individuals have a familial relationship within three generations. Note that we disregard the update operation for a record due to its very low frequency.
+
+
+\section{Approach Based on a Simple Graph}
+This approach directly implements the graph defined in the CMP using three equally sized arrays: \(A\), \(B\), and \(C\). The array \(A\) stores the 12-digit ID numbers of \(n\) citizens, while arrays \(B\) and \(C\) store the positions (or indexes) of each citizen's father and mother within array \(A\). Specifically, the element \(A[i]\) represents the 12-digit ID number of the \(i\)-th individual, and \(A[B[i]]\) and \(A[C[i]]\) correspond to the 12-digit ID numbers of that individual's father and mother, respectively.
+
+To prepare these three arrays, the array \(A\) is first populated and then sorted in ascending or descending order of the 12-digit ID numbers by Quicksort algorithm. After sorting, the arrays \(B\) and \(C\) are constructed to reference the parental relationships based on their positions in array \(A\). The total time complexity for preparing these three arrays is \(O(n \log n)\) \cite{clrs2009}. Inserting a new record, which involves adding three new elements to the arrays, requires \(O(n)\) time. The checking operation to determine if two individuals have a familial relationship within three generations has a time complexity of \(O(\log n)\), which is needed to locate their positions in array \(A\). After identifying these positions, a Breadth-First Search is performed to check if a path of six edges or fewer exists between them.
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        Index & A & B & C \\
+        \hline
+        1 & 035064002111 & 12993 & 12994 \\
+        \hline
+        \vdots & \vdots & \vdots & \vdots \\
+        \hline
+        12993 & 035191002172 & 23123 & 25012 \\
+        12994 & 035091002173 & 25123 & 27009 \\
+        \hline
+        \vdots & \vdots & \vdots & \vdots \\
+        \hline
+    \end{tabular}
+    \caption{An example of the simple graph method representing kinship relationships, where nodes are indexed for efficient traversal.}
+    \label{tab:kinship_simple_graph}
+\end{table}
+The algorithm \ref{alg:kinship_search} searches for and identifies kinship relationships based on the Simple Graph method, using the data structure defined in Table \ref{tab:kinship_simple_graph}.
+\begin{algorithm}
+\caption{Simple Graph method}
+\label{alg:kinship_search}
+\begin{algorithmic}[1]
+  
+    
+    \Function{\textbf{Search}}{$ID1$, $ID2$}
+        \State \textbf{Simplify Graph}($ID1$)
+        \State \textbf{Simplify Graph}($ID2$)
+        \State \textbf{DFS}($ID1$, $ID2$)
+    \EndFunction
+
+  \Function{\textbf{Simplify Graph}}{$ID$, $indexID$} \Comment{Determine the set of vertices and edges necessary to identify the relationship between $ID1$ and $ID2$} 
+    \If{index = null} \Comment{Check whether the index of $ID$ exists in the sorted array} 
+        \State index $\gets$ Perform Binary Search on $ID$ in \textbf{Sorted\_data} \Comment{Perform Binary Search on $ID$ in the sorted data to retrieve the record containing $ID$, Father’s Index, and Mother’s Index in the array} 
+    \EndIf  
+    \If{index = null} \Comment{If $ID$ is not found in the data}
+        \State Return that the citizen does not exist in the National Residents Database and exit. 
+    \EndIf
+    \State Vertex list $\gets$ Vertex list $\cup$ $ID$ \Comment{Add $ID$ to the vertex list}
+    \State $e$ $\gets$ $e$ $\cup$ (ID, \text{Father’s ID}) $\cup$ (ID, \text{Mother’s ID}) \Comment{Add edges connecting $ID$ to its father and mother}
+    \State Increase the current generation count by 1
+    \State Call the \textbf{Simplify Graph}($Father's ID$, $index$ of $Father's ID$) recursively \Comment{Recursively call the Simplify Graph function with the father's ID and its index from the sorted array}
+    \State Call the \textbf{Simplify Graph Function}($Mother's ID$, $index$ of $Mother's ID$) recursively  
+    \If{current generation count $\geq$ 3} \Comment{Check if the number of generations has exceeded 3}
+        \State Return 
+    \EndIf
+\EndFunction
+
+
+    \Function{\textbf{DFS}}{$ID1$, $ID2$}
+        \State Mark $ID1$ as visited
+        \For{each neighboring vertex of $ID1$}
+            \If{the neighboring vertex has not been visited}
+                \State Visit the neighboring vertex
+                \State \textbf{DFS}(neighbor)
+            \EndIf
+        \EndFor
+        \If{$ID2$ is visited}
+            \State There exists a relationship between $ID1$ and $ID2$ through a common ancestor within 3 generations
+        \Else
+            \State No such relationship exists
+        \EndIf
+    \EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\section{Approach Based on a AVL Tree}
+\begin{spacing}{1.5}
+In the approach based on a simple graph proposed in the previous subsection, constructing the arrays \(A\), \(B\), and \(C\) might require reading the dataset from a flat file twice: once to build array \(A\) and again to construct arrays \(B\) and \(C\). This repeated reading process is time-consuming in practice. Additionally, inserting a new record, with a complexity of \(O(n)\), becomes particularly costly when dealing with more than one million births in a single year in Vietnam. To address these inefficiencies, we propose the following two improvements: (1)  Retaining the array \(A\) as in the simple graph-based approach and supplementing it with an AVL tree for citizens born before 2025; (2) Introducing a separate AVL tree for new citizens born from 2025 onwards.
+
+The array \(A\) serves the same purpose and functions as in the simple graph-based approach, but it is specifically for citizens born before 2025. This means it contains the 12-digit ID numbers of these citizens, sorted in either ascending or descending order. Meanwhile, the AVL tree for citizens born in 2025 represents each individual as a node, with the node's value being the individual's 12-digit ID number, along with the positions (or indexes) of their father's and mother's records. Figure \ref{fig:avl_tree_1} illustrates a portion of this AVL tree.
+
+For citizens born on 2025 onwards, a separate AVL tree is used. In this tree, each node also represents an individual, storing their 12-digit ID number as the node's value, along with the 12-digit ID numbers of their father and mother. The choice of the year 2025 (the current year) as the division point for storing records in either array \(A\) or the AVL tree is based on the characteristics of residents data. The choice of the year 2025 (the current year) as the dividing point for storing data in either array \(A\) or the AVL tree is based on the characteristics of the residents data. In the current year, many citizens are born and newly added to the National Residents Database. Using an AVL tree helps reduce the time complexity of insert operations from \(O(n)\) to \(O(\log n)\) compared to the simple graph-based approach. Meanwhile, verification operations benefit from the structure of array \(A\), maintaining a time complexity of \(O(\log n)\).
+Figure \ref{fig:avl_tree_2} illustrates a portion of this AVL tree.
+
+% \begin{figure}[h!]
+%     \centering
+%     \includegraphics[width=0.8\textwidth]{image/AVL_TREE_SORTED.png}
+%     \caption{A portion of the AVL tree for citizens born before 2025}
+%     \label{fig:optimal_balanced_tree}
+% \end{figure}
+% \vspace*{-1cm}
+% \begin{figure}[h!]
+%     \centering
+%     \includegraphics[width=0.8\textwidth]{image/AVLtree_1.PNG}
+%     \caption{A portion of the AVL tree}
+%     \label{fig:balanced_tree_description}
+% \end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    
+    \begin{minipage}{0.8\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/AVL_TREE_SORTED.png}
+        \caption{A portion of the AVL tree for citizens born before 2025}
+        \label{fig:avl_tree_1}
+    \end{minipage}
+    
+    \vspace{1cm} % khoảng cách giữa 2 ảnh
+    
+    \begin{minipage}{0.8\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/AVLtree_1.PNG}
+        \caption{A portion of the AVL tree for citizens born in 2025}
+        \label{fig:avl_tree_2}
+    \end{minipage}
+    
+\end{figure}
+
+
+\vspace* {0.1 cm} 
+The time complexity of this AVL tree approach is more favorable in several ways. Constructing the data structure requires \(O(n \log n)\) time due to the sorting the array \(A\). Additionally, adding new records is more efficient than in the graph-based method, taking only \(O(\log n)\) time (note that we do not need to add these records into the array \(A\)). Moreover, the checking operation to determine familial relationships also runs in \(O(log(n))\) time.
+
+\section{Approach Based on a Hash Table}
+\begin{spacing}{1.5 }
+Given that the value of \(n\) can exceed 100 million, the difference in time complexity between \(O(n \log n)\) and \(O(n)\) becomes significant. This motivates us to use a hash table data structure instead of the simple graph or AVL tree approaches discussed in the previous subsections. With a well-designed hash table, the time complexity for building the necessary data structure can be reduced to \(O(n)\), while adding records and performing the checking operation can be achieved in \(O(1)\). These advantages make the hash table approach highly efficient; however, it requires more memory to store the data structure. Figure \ref{fig:optimal_hashtable} below will provide an overview of the Hash Table method.
+
+
+\begin{figure}[h!]
+    \centering
+
+    \includegraphics[width= \textwidth]{image/Hash_table.png}
+    \caption{Description of the Hash Table method}
+    \label{fig:optimal_hashtable}
+    
+\end{figure} 
+
+The structure of a 12-digit ID number is divided into four distinct parts: the first three digits represent the province code, the next digit indicates gender, the following two digits correspond to the last two digits of the citizen's birth year, and the final six digits are randomly generated \cite{socc}. With this unique structure, the hash table is divided into zones based on citizens' birth years, province codes, and gender. This ensures that individuals born in the same year, in the same province, and of the same gender are placed in a designated zone. This method is practical, as the number of citizens born before 2025 is fixed and remains constant. After this partitioning, the hash function is heuristically designed as follows: $\left( \left (  ID \ \mathbf{Modulo} \ 10^6 \right ) \ \mathbf{Modulo} \ Prime_{k} \right ) + first\_index $
+
+In this formula, \(ID\) represents the 12-digit ID number of an individual, \(first\_index\) refers to the starting position of the zone predefined for the individual's birth year, province code, and gender, and \(Prime_{k}\) is the smallest prime number greater than \(k\), where \(k\) is the ratio of the number of individuals sharing the same birth year, province code, and gender as the individual with the 12-digit ID number \(ID\), divided by a predefined load factor. The hash function heuristically selects the parameter \(10^6\), corresponding to the last 6 randomly generated digits of the 12-digit ID number, and uses \(Prime_{k}\) to reduce collisions.
+The algorithm in \ref{alg:Init} below describes the initialization of the hash table for all Vietnamese citizens.
+\end{spacing}
+\end{spacing}
+\begin{algorithm}[H]
+\caption{InitializeHashTable}
+\label{alg:Init}
+\begin{algorithmic}[1]
+
+\State Load data from the National Residents Database \Comment{Load data from the national database}
+\State Calculate the number of citizens for each birth year, province, and gender \Comment{Calculate the number of citizens for each combination of year, province, and gender}
+
+\For{each combination of year, province, and gender} \Comment{Iterate through each combination of year, province, and gender}
+    \State \textit{Count} $\gets$ Calculate number of citizens \Comment{Calculate the number of citizens in the current combination}
+    \State \textit{Segment\_length} $\gets$ \textit{Next\_prime(Count / \textit{load\_factor)}} \Comment{Calculate the segment length as the next prime number greater than the division of the number of citizens by the load factor to avoid collisions when using the mod function in the hash function}
+    \State Initialize hash array with \textit{Segment\_length} segments \Comment{Initialize the hash array with the calculated segment length}
+\EndFor
+
+\For{each entry in Data} \Comment{Traverse each record in the data}
+    \State \textit{ID} $\gets$ Get ID from entry \Comment{Retrieve ID from the record}
+    \State \textit{Birth\_year, Province, Gender} $\gets$ Extract details from ID \Comment{Extract details based on the special structure of the ID}
+    \State \textit{Hash\_value} $\gets$ (\textit{ID} \mod 1000000) \mod \textit{Segment\_length} + \textit{i} \Comment{Compute the hash value of the ID}
+    \State \textit{Hash\_array[Hash\_value]} $\gets$ \textit{Hash\_array[Hash\_value].add(ID, FatherID, MotherID)} \Comment{Store ID, Father's ID, and Mother's ID in the hash array}
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+
+The algorithm \ref{alg:hashtable_search} below describes in detail the process of searching for a citizen’s family relationships within three generations.
+\begin{algorithm}[H]  
+\caption{SimplifyGraph}  
+\label{alg:hashtable_search}  
+\begin{algorithmic}[1]  
+
+\State \textit{Hash\_value} $\gets$ Hash(ID) \Comment{Calculate hash value from ID}  
+\For{each element in \textit{Hash\_array[Hash\_value]}} \Comment{Iterate through each element in the same memory slot}  
+    \If{element.ID == ID} \Comment{If the element's ID matches the target ID}  
+        \State SimplifyGraph(Father); \Comment{Recursively continue searching with Father's ID}  
+        \State SimplifyGraph(Mother); \Comment{Recursively continue searching with Mother's ID}  
+        \State Continue \Comment{Exit the loop}  
+    \EndIf  
+    \If{element is not found} \Comment{If the element with the matching ID is not found}  
+        \State Return \Comment{Exit the search process}  
+    \EndIf  
+\EndFor  
+
+\State \textit{Vertex\_list} $\gets$ \textit{Vertex\_list} $\cup$ \{ID\} \Comment{Add ID to the vertex list}  
+\If{Current\_generation >= 3} \Comment{If the number of generations is greater than or equal to 3}  
+    \State Return \Comment{Exit the recursion}  
+\EndIf  
+
+\State \textit{e} $\gets$ \textit{e} $\cup$ \{(ID, Parent\_ID)\} $\cup$ \{(ID, Mother\_ID)\} \Comment{Add edges connecting ID to father and mother}  
+\State Increase Current\_generation by 1 \Comment{Increment the current generation count by 1}  
+\end{algorithmic}  
+\end{algorithm}  
+
+ The following algorithm describes the process when a new citizen is added to the hash table. The steps are carried out as follows:
+\begin{algorithm}[H]
+\caption{Insert}
+\begin{algorithmic}[1]
+
+\State \textit{Birth\_year, Province, Gender} $\gets$ ExtractDetails(ID) \Comment{Trích xuất năm sinh, tỉnh, giới tính từ cấu trúc đặc biệt của ID}
+\State \textit{Hash\_value} $\gets$ Hash(ID) \Comment{Tính giá trị băm của ID}
+\State Append \{ID, Parent\_ID, Grandparent\_ID\} to \textit{Data\_array} \Comment{Thêm thông tin công dân vào mảng dữ liệu}
+\State \textit{Hash\_array[Hash\_value]} $\gets$ \textit{Hash\_array[Hash\_value].add(ID, FatherID, MotherID)} \Comment{Store ID, Father's ID, and Mother's ID in the hash array}
+
+\end{algorithmic}
+\end{algorithm}
+
+\vspace*{-0.5cm}
+
+
+
+
+
+\end{document}
+

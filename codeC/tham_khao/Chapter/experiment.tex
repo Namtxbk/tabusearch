@@ -1,0 +1,201 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+This chapter consists of two subsections, in which the first one introduces the experimental setup such as the instance creation, while the second subsection discusses about the experimental results obtained.
+
+
+\section{Experimental Setup}
+
+We begin the experimental section by describing the test instances designed to evaluate and compare the effectiveness of the proposed algorithms. A total of 36 test instances
+were generated and categorized into four groups based on instance size: small, medium, large, and very large. These categories primarily differ in the values of $m$ (number of
+tasks) and $n$ (number of configurations). Each category comprises nine instances with
+identical $n$ and $m$ values, further divided into three subgroups of three instances each.
+These subgroups vary in the value of $k$, representing the maximum number of selected
+hardware resource configurations. The first four columns of Table \ref{tab:my-table} summarize the characteristics of these instances.
+
+
+In addition to the sizing parameters ($n,m,k$), resource-related parameters were simulated. This generation was based on historical datasets. The main criteria for instance generation include:
+\begin{itemize}
+    \item For any two configurations $c_1$ and $c_2$, either both resources of $c_1$ strictly exceed those of $c_2$, or vice versa. 
+
+    \item Task starting times in the set $T$ were also randomly assigned, ensuring that for any two consecutive tasks $i$ and $i+1$, the starting time of task $i$ satisfies $s_{i} \leq s_{i+1}$.
+
+    \item Furthermore, the cluster’s resource limits, denoted $UB^1$ and $UB^2$, were randomly determined based on the real-world configurations’ resource values.
+
+    \item  A critical parameter, the computational time $v(t,c)$ required to complete task $t$ using configuration $c$, was also carefully designed and generated. For a given task, a configuration with higher resources consistently results in a lower computational time compared to a configuration with fewer resources. This relationship is not linear.
+
+\end{itemize}
+
+ 
+
+
+The proposed algorithms were implemented in Python. For the integer programming approach, we employed Google’s OR-Tools library, a powerful open-source toolkit for optimization (13). All experiments were performed on a personal computer equipped
+with a 12th Gen Intel® Core™ i7-1260P CPU (2.10 GHz) and 16 GB of RAM.
+
+\section{Experimental Result Discussion}
+The summary of the experiments is presented in Table 1. In this table, the first four
+columns describe the attributes of the instance sets, while the last five columns summarize the experimental results. These results include the percentage of instances solved
+to optimality within a time limit, reported in the column \textbf{\%
+Opt.} for two approaches: the branch-and-bound algorithm (\textbf{BnB}) and the mixed integer
+programming approach (\textbf{MIP}). The columns \textbf{CT. (seconds)} provide the average
+computational times in seconds for instances in subgroups defined by the properties in
+the first four columns. Additionally, for \textbf{MIP}, the table reports the average number of
+iterations in the search tree. Upon examining the table, we make the following observations:
+
+\begin{itemize}
+    \item  For small-sized instances, both 
+    \textbf{BnB} and \textbf{MIP} achieved optimality for all nine instances. However, MIP is consistently faster, with computational times ranging from 0.18 to 0.41 seconds, compared to 0.36 to 22.21 seconds for \textbf{BnB}.
+
+    \item For medium-sized instances, \textbf{BnB} solved only the three smallest instances to optimality within the time limit. Its average computational time is significantly higher, reaching up to 88.18 seconds, compared to just 0.67 seconds for \textbf{MIP}.
+
+    \item While \textbf{BnB} failed for almost medium-sized instances and all large instances, \textbf{MIP} solved all such instances efficiently, with the longest computational time being less than 30 seconds. This is particularly notable for an instance with up to 100 tasks, where at most 10 configurations were selected from a set of 20.
+    \item A simple linear regression between the number of iterations and computational time for \textbf{MIP} yields an Adjusted R-Square value of 0.83, indicating a strong linear relationship.
+
+    \item A multiple linear regression between instance sizes ($n, m$, and $k$) and computational times for MIP results in an Adjusted R-Square value of 0.9, suggesting that computational time depends primarily on instance size.
+\end{itemize}
+
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+\begin{table}[!ht]
+\scriptsize
+\begin{tabular}{|l|c|c|c|cc|ccc|}
+\hline
+\multicolumn{1}{|c|}{\multirow{2}{*}{\textbf{Categories}}} &
+  \multirow{2}{*}{\textbf{n}} &
+  \multirow{2}{*}{\textbf{m}} &
+  \multirow{2}{*}{\textbf{k}} &
+  \multicolumn{2}{c|}{\textbf{BnB}} &
+  \multicolumn{3}{c|}{\textbf{MIP}} \\ \cline{5-9} 
+\multicolumn{1}{|c|}{} &
+   &
+   &
+   &
+  \multicolumn{1}{l|}{\textbf{\% Opt.}} &
+  \multicolumn{1}{l|}{\textbf{CT. (seconds)}} &
+  \multicolumn{1}{l|}{\textbf{\% Opt.}} &
+  \multicolumn{1}{l|}{\textbf{CT. (seconds)}} &
+  \multicolumn{1}{l|}{\textbf{No. Iterations}} \\ \hline
+\textit{Small} &
+  8 &
+  12 &
+  3 &
+  \multicolumn{1}{c|}{100} &
+  0.36 &
+  \multicolumn{1}{c|}{100} &
+  \multicolumn{1}{c|}{0.41} &
+  127 \\ \hline
+\textit{Small} &
+  8 &
+  12 &
+  5 &
+  \multicolumn{1}{c|}{100} &
+  3.34 &
+  \multicolumn{1}{c|}{100} &
+  \multicolumn{1}{c|}{0.18} &
+  19.33 \\ \hline
+\textit{Small} &
+  8 &
+  12 &
+  7 &
+  \multicolumn{1}{c|}{100} &
+  22.21 &
+  \multicolumn{1}{c|}{100} &
+  \multicolumn{1}{c|}{0.18} &
+  16 \\ \hline
+\textit{Medium} &
+  10 &
+  15 &
+  3 &
+  \multicolumn{1}{c|}{100} &
+  88.18 &
+  \multicolumn{1}{c|}{100} &
+  \multicolumn{1}{c|}{0.67} &
+  29.33 \\ \hline
+\textit{Medium} &
+  10 &
+  15 &
+  5 &
+  \multicolumn{1}{c|}{0} &
+   &
+  \multicolumn{1}{c|}{100} &
+  \multicolumn{1}{c|}{0.87} &
+  33.3 \\ \hline
+\textit{Medium} &
+  10 &
+  15 &
+  7 &
+  \multicolumn{1}{c|}{0} &
+   &
+  \multicolumn{1}{c|}{100} &
+  \multicolumn{1}{c|}{0.76} &
+  22 \\ \hline
+\textit{Medium} &
+  20 &
+  30 &
+  5 &
+  \multicolumn{1}{c|}{0} &
+   &
+  \multicolumn{1}{c|}{100} &
+  \multicolumn{1}{c|}{11.34} &
+  65 \\ \hline
+\textit{Medium} &
+  20 &
+  30 &
+  7 &
+  \multicolumn{1}{c|}{0} &
+   &
+  \multicolumn{1}{c|}{100} &
+  \multicolumn{1}{c|}{11.54} &
+  65 \\ \hline
+\textit{Medium} &
+  20 &
+  30 &
+  10 &
+  \multicolumn{1}{c|}{0} &
+   &
+  \multicolumn{1}{c|}{100} &
+  \multicolumn{1}{c|}{10.21} &
+  65 \\ \hline
+\textit{Large} &
+  20 &
+  100 &
+  5 &
+  \multicolumn{1}{c|}{0} &
+   &
+  \multicolumn{1}{c|}{100} &
+  \multicolumn{1}{c|}{26.58} &
+  339.33 \\ \hline
+\textit{Large} &
+  \multicolumn{1}{l|}{20} &
+  \multicolumn{1}{l|}{100} &
+  \multicolumn{1}{l|}{7} &
+  \multicolumn{1}{c|}{0} &
+   &
+  \multicolumn{1}{c|}{100} &
+  \multicolumn{1}{c|}{27.06} &
+  343.67 \\ \hline
+\textit{Large} &
+  \multicolumn{1}{l|}{20} &
+  \multicolumn{1}{l|}{100} &
+  \multicolumn{1}{l|}{10} &
+  \multicolumn{1}{c|}{0} &
+   &
+  \multicolumn{1}{c|}{100} &
+  \multicolumn{1}{c|}{26.16} &
+  308.67 \\ \hline
+\end{tabular}
+\caption{Comparison of the number of instances solved to optimality within 30 minutes and
+the average computational time (in seconds) between two approaches: \textbf{BnB}, representing the
+branch-and-bound algorithm, and \textbf{MIP}, representing the mixed integer programming approach,
+for solving 36 instances of SSPHRC}
+\label{tab:my-table}
+\end{table}
+
+
+These observations lead to two key conclusions: 
+\begin{itemize}
+    \item  MIP is significantly more effective than \textbf{BnB} in solving SSPHRC; and
+    \item \textbf{MIP} is a highly practical approach for real-world SSPHRC applications.
+\end{itemize} 
+
+\end{document}

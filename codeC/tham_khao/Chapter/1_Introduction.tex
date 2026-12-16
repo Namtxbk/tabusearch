@@ -1,0 +1,85 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+
+\section{Background of Big Data Analytics}
+
+It is evident that big data analytics is fundamentally transforming how modern organizations operate by converting vast amounts of raw data into actionable business insights. In today's digital economy, organizations generate enormous volumes of structured and unstructured data from various sources, including customer transactions, social media interactions, sensor networks, and enterprise systems. The ability to effectively analyze this data has become a critical competitive advantage.
+
+Big data analytics enables organizations to predict future trends, optimize operational processes, and make data-driven strategic decisions. For instance, General Electric leveraged big data analytics through its Predix platform to optimize energy production, reportedly achieving up to a 10\% increase in efficiency \cite{mickey}. In the retail sector, companies like Amazon and Netflix have revolutionized customer experience through sophisticated recommendation engines that analyze user behavior in real-time \cite{maddodi2019netflix,fu2021interactive,spiceworks}. Similarly, in healthcare, big data techniques are used to manage millions of patient records, enabling improved diagnostics, personalized treatment plans, and enhanced operational efficiency \cite{belle2015big}.
+
+The impacts of big data analytics are far-reaching. Organizations benefit from significant cost savings through process optimization, improved customer engagement via personalized services, and accelerated innovation by uncovering previously hidden patterns and market insights \cite{araz2020data}. Furthermore, big data analytics supports proactive risk management, such as fraud detection in financial services and predictive maintenance in manufacturing, thereby providing companies with a substantial competitive edge in an increasingly data-driven global marketplace.
+
+Among the various tools available for big data processing, Apache Spark has emerged as one of the most powerful and widely adopted frameworks. Apache Spark is an open-source, distributed computing system designed specifically for large-scale data analytics. It is renowned for its speed, scalability, fault tolerance, and ease of use. Unlike traditional disk-based systems such as Hadoop MapReduce, Spark utilizes in-memory computing, allowing it to perform certain tasks up to 100 times faster \cite{David2024, salloum2016big}. This capability makes Spark particularly suitable for iterative algorithms, machine learning workloads, and real-time data processing.
+
+Despite its advantages, effectively utilizing Apache Spark in production environments presents several challenges, particularly concerning resource management in shared computing clusters.
+
+\section{Problem Context}
+
+This research is conducted within the context of a large organization that operates a shared Apache Spark cluster to support various business analytics tasks. The cluster is accessed by multiple data scientists and analysts who submit jobs concurrently for different business purposes, ranging from daily reporting to complex predictive modeling.
+
+For each analytics task, data scientists are responsible for estimating and requesting appropriate hardware resources, primarily CPU cores and RAM, before submitting their Spark jobs. Because Spark relies heavily on in-memory computing, proper resource allocation is critical for job performance. However, due to differences in experience levels and time constraints, many data scientists tend to use oversimplified or identical resource configurations across jobs of vastly different scales and complexities. This practice frequently results in either resource shortages (causing job failures or severe slowdowns) or significant resource over-provisioning (leading to poor cluster utilization and increased operational costs).
+
+To address these inefficiencies, the organization implemented a standardized policy that defines a limited set of predefined hardware resource configurations categorized as small, medium, and large jobs. Data scientists are now required to select one of these predefined configurations when submitting their tasks. While this policy simplifies the submission process, it introduces a new and important challenge: \textbf{how to define an optimal set of resource configurations that best balances job performance and overall cluster efficiency}.
+
+Senior experts initially compile a broad list of possible hardware configurations. The key difficulty lies in selecting the most effective subset of these configurations (subject to an upper limit) that minimizes the total execution time of historical jobs when assigned optimally. This selection process is computationally complex and constitutes an NP-hard combinatorial optimization problem, which we refer to as the \textbf{Subset Selection Problem for Hardware Resource Configuration} (SSPHRC) in shared Spark clusters.
+
+\section{Problem Statement}
+
+In shared Spark environments, inefficient resource allocation leads to two major issues: degraded job performance and underutilized cluster capacity. Although data scientists possess domain knowledge, they often lack deep expertise in Spark’s internal architecture and cluster resource dynamics. Consequently, resource requests are frequently based on intuition rather than systematic analysis.
+
+The current approach of using a fixed set of resource templates aims to reduce decision complexity for users. However, determining the best possible configurations within this limited set remains a significant challenge. Formally, given:
+
+\begin{itemize}
+    \item A set of historical Spark jobs with their performance characteristics,
+    \item A large pool of candidate hardware resource configurations (CPU, RAM combinations),
+    \item An upper bound $K$ on the number of configurations to be selected,
+\end{itemize}
+
+the problem is to select a subset of at most $K$ configurations such that the total computational time across all historical jobs (when each job is assigned its best configuration from the selected subset) is minimized.
+
+This problem is a variant of the classic subset selection problem and is proven to be NP-hard, making exact solutions difficult for large instances. The challenge is further compounded by the dynamic nature of real-world workloads and the need to balance multiple performance metrics beyond just execution time, such as cluster utilization rate and fairness among users.
+
+\section{Research Objectives}
+
+The primary objective of this thesis is to develop effective optimization methods for solving the Subset Selection Problem for Hardware Resource Configuration (SSPHRC) in shared Apache Spark clusters. Specific objectives include:
+\begin{enumerate}
+    \item To formally model the SSPHRC as a combinatorial optimization problem.
+    \item To design and implement exact solution approaches, including a branch-and-bound algorithm and a Mixed Integer Programming (MIP) based branch-and-cut algorithm.
+    
+    \item To evaluate the performance and scalability of the proposed algorithms using realistic simulated and real-world job trace data.
+   
+    \item To provide practical recommendations for implementing the optimized configuration sets in production Spark environments.
+\end{enumerate}
+
+\section{Contributions}
+
+This thesis makes several important contributions to both the academic literature and industry practice:
+
+\begin{itemize}
+    \item \textbf{Problem Modeling:} We provide the first formal mathematical formulation of the SSPHRC specifically tailored for shared Spark computing environments.
+    
+    \item \textbf{Solution Methods:} We propose two novel exact solution approaches — a customized branch-and-bound algorithm and an advanced branch-and-cut algorithm based on a mixed integer programming formulation. The latter demonstrates superior performance in terms of solution quality and computational efficiency.
+    
+    \item \textbf{Empirical Evaluation:} Through extensive computational experiments on various instance sizes (from small to very large), we thoroughly analyze the effectiveness, scalability, and practical applicability of the proposed methods.
+    
+    \item \textbf{Practical Framework:} We develop a systematic methodology that organizations can adopt to optimize their Spark cluster resource templates, potentially leading to significant improvements in cluster efficiency and cost reduction.
+\end{itemize}
+
+In short, the main results of this thesis have been published as follows: \textit{Bui, Q.T., Van-Trong, N., Thi-Thanh-Binh, H. (2026). Mixed Integer Programming for the Selection of Hardware Resource Configurations in a Spark Cluster. In: Choudrie, J., Tuba, E., Perumal, T., Joshi, A. (eds) ICT for Intelligent Systems. ICTIS 2025. Smart Innovation, Systems and Technologies, vol 126. Springer, Singapore. \url{https://doi.org/10.1007/978-981-95-1361-1_14}}
+
+\section{Thesis Outline}
+
+The remainder of this thesis is organized as follows:
+
+Chapter 2 presents a comprehensive backgrounds of this thesis. It includes introduction to Apache Spark, resource configuration, introduction to combinatorial optimization, and solution approaches for combinatorial optimization.
+
+Chapter 3 provides a detailed mathematical formulation of the SSPHRC problem, including all parameters, decision variables, and constraints. Moreover, this chapter provides literature review on resource management in big data systems, Spark performance optimization.
+
+Chapter 4 describes the proposed solution methodologies, including the branch-and-bound algorithm and the mixed integer programming-based branch-and-cut approach.
+
+Chapter 5 details the experimental design, presents computational results, and provides comparative analysis between the proposed algorithms.
+
+Chapter 6 concludes the thesis by summarizing key findings, discussing limitations, and suggesting directions for future research.
+
+\end{document}

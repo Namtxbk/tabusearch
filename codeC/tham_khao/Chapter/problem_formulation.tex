@@ -1,0 +1,75 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{Problem Formulation}
+
+This section proposes a mathematical model for SSPHRC, in which the details of the description of inputs, decision variables, constraints, and objective are mathematically provided in each paragraph.
+
+
+\subsection{Inputs}
+\begin{itemize}
+    \item A set $T =\{1, \dots, m\}$ of $m$ tasks, where each task $t$ in $T$ has a start time $s_t$ and $s_t \leq s_{t+1}$ for all $t \in \{1, \dots, m-1\}$;
+    \item A set $C= \{1, \dots, n\}$ of $n$ hardware resource configurations, where each configuration $i$ in $C$ is associated with two amounts of resources $i^1$ and $i^2$;
+    \item  A pair consisting of a task $t$ and a hardware resource configuration $c$, with $t \in T, c \in C$, is associated with an amount of computation time in hours $v(t,c)$;
+    \item An integer $k$ that represents the maximum number of predefined hardware resource configurations we should select from the set $C$;
+    \item $UB^1$ and $UB^2$ are the maximum amounts of two resources that we can use at any given time, respectively;
+    \item $M$ is a very large random integer.
+\end{itemize}
+
+
+\subsection{Variables}
+\begin{itemize}
+    \item A set $X = \{x_1, \dots, x_n\}$  of $n$ binary variables, where $x_i$ for $i\in \{1, \dots, n\}$ takes the value 1 if the hardware resource configuration $i$ in $C$ is selected as a predefined configuration, and 0 otherwise, indicating that the configuration is not selected.
+    \item A set $Y = \{y^1, \dots, y^m\}$ of $m$ integer-valued variables, where $y^i$ denotes the hardware resource configuration assigned to task $i$. The domain of $y^i$ for some $i \in T$ is the set $C$, or $y^i \in \{1, \dots, n\}$.
+    \item Two sets $R^1 = \{r^1_1, \dots, r^1_m\}$ and $R^2 = \{r^2_1, \dots, r^2_m\}$, each containing $m$ continuous-valued variables, where $r_i^1$ and $r_i^2$ represent the total amounts of the two resources required at the time point $s_i$ for task $i \in T$.
+\end{itemize}
+
+\subsection{Constraints}
+\begin{itemize}
+    \item This constraint ensures that the number of selected hardware resource configurations
+does not exceed the predefined integer $k$.
+    \begin{equation}
+        \sum_{i \in C} x_i \leq k
+    \end{equation}
+
+    \item This constraint ensures that if a configuration $i \in C$ is not selected ($x_i = 0$), it cannot be assigned to any task $ j \in T$.
+    \begin{equation}
+        \text{If} \ x_i = 0 \ \text{for} \ i \in C \ \text{then} \ y^t \neq i \ \forall t \in T
+    \end{equation}
+
+    \item This constraint calculates the total amount of the first resource required at time $s_i$, accounting for tasks starting at $s_i$ and those still active from earlier start times
+    \begin{equation}
+        r_i^1 = \sum_{t \in T, s_t \leq s_i} \sum_{j \in C, y^t = j, s_t + v(t,j) > s_i} c_j^1, \forall i \in T
+    \end{equation}
+
+    \item This constraint calculates the total amount of the second resource required at time $s_i$, accounting for tasks starting at $s_i$ and those still active from earlier start times
+    \begin{equation}
+        r_i^2 = \sum_{t \in T, s_t \leq s_i} \sum_{j \in C, y^t = j, s_t + v(t,j) > s_i} c_j^2, \forall i \in T
+    \end{equation}
+
+    \item This constraint ensures that the total amount of the first resource at any time $s_i$ does not exceed the upper bound $UB^1$.
+    \begin{equation}
+        r^1_i \leq UB^1, \forall i \in T
+    \end{equation}
+
+    \item This constraint ensures that the total amount of the second resource at any time $s_i$ does not exceed the upper bound $UB^1$.
+    \begin{equation}
+        r^2_i \leq UB^2, \forall i \in T
+    \end{equation}
+\end{itemize}
+
+
+\subsection{Objective} 
+The goal is to minimize the total computational time across all tasks, expressed as:
+\begin{equation}
+    \text{Minimize} \ \sum_{i\in T} \sum_{j \in C, y^i =j} v(i,j)
+\end{equation}
+This objective function sums the computation time $v(i,j)$ for each task $i \in T$ assigned
+to configuration $j \in C$.
+
+\section{Related Works}
+Subset Selection Problem (SSP) has been extensively studied across various domains, including operations research, computer science, and machine learning, due to its wide applicability in optimization tasks such as resource allocation, feature selection, and scheduling \cite{lagarias1985solving} \cite{al2005feature} \cite{10013860} \cite{rothengn}. Early works, such as those by \cite{nemhauser1978analysis}, focused on the submodular subset selection problem, demonstrating that greedy algorithms can achieve near optimal solutions with a $(1-1/e)$-approximation guarantee for maximizing monotone submodular functions under cardinality constraints. This foundational result spurred further research into exact and heuristic methods for more complex variants. For instance, integer programming approaches, as explored by \cite{wolsey1982analysis}, provided exact solutions
+by formulating SSP as a binary optimization problem, though computational complexity limited their scalability for large instances. Branch-and-bound techniques, introduced
+by \cite{1674939}, offered an alternative by systematically exploring the solution space, albeit with exponential time complexity in the worst case. More recently, mixed integer programming (MIP) formulations have gained traction, leveraging advances in solver technology to tackle SSP variants with additional constraints, such as those in scheduling or robust optimization (e.g., \cite{bertsimas2003robust}.
+
+\end{document}

@@ -1,0 +1,186 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+
+
+\section{Test Data Generation}
+
+We proceed with generating a simulated data set consisting of three fields: citizen ID (ID), father's ID, and mother's ID. The number of citizens is generated based on different periods in Vietnam, corresponding to the current National Residents Database, with a total of 96,029,806 citizen records. The distribution of this data set is visualized as follows:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{experiment.png}
+    \caption{Distribution of the simulated dataset}
+    \label{fig:dataset_distribution}
+\end{figure}
+
+\subsection*{Generating and Evaluating Data}
+
+\begin{itemize}
+    \item \textbf{For search operation:} Randomly sample 50,000 records from the simulated residents dataset.
+    \item \textbf{For insert operations:} Generate 50,000 records randomly according to the simulation rules.
+\end{itemize}
+
+\section{Experimental setup}
+We use the development/testing environment of the National Residents Data Center with the following configuration for the Ubuntu 20.04 virtual machine:
+\begin{itemize}
+    \item \textbf{CPU:} Intel(R) Xeon(R) CPU, model E5504, 2.00GHz
+    \item \textbf{RAM:} 32GB
+    \item \textbf{HDD:} 256GB
+\end{itemize}
+\subsection{Programming Language and Libraries}
+    The core of the program is written in Python, chosen for its versatility and ease of use in data processing and visualization tasks. Key libraries utilized in the program include:
+    \begin{itemize}
+        \item \textbf{Pandas}: A powerful data manipulation and analysis library that enables efficient handling of large datasets. Provides data structures such as DataFrames, which are ideal for storing and processing tabular data.
+        \item \textbf{NumPy}: This library is essential for numerical computations and the handling of arrays. It offers support for a wide range of mathematical operations, which are vital for data processing tasks.
+    \end{itemize}
+\subsection{Evaluation Scenarios and Experimentation}
+We conduct tests with the same dataset and environment using three different methods:
+\begin{itemize}
+    \item \textbf{Indexed method combined with balanced trees}
+    \item \textbf{Hashing method}
+    \item \textbf{Query method using the Oracle database management system}
+\end{itemize}
+We compare and evaluate the time and memory usage for operations such as Init, search, insert, with the following considerations:
+\begin{itemize}
+    \item \textbf{For Oracle:} Ensure to open a single connection session for multiple queries to reduce connection latency, and only measure the time taken for the operations.
+    \item \textbf{For the other two methods:} Perform the operations after initialization.
+\end{itemize}
+
+\section{Experimental Results and Discussion}
+
+
+The primary research question of this work is to search for approaches that are faster than the existing one, which currently utilizes the Oracle database management system. To address this, the first experiment compared the computational time and memory usage of the new approaches against the existing one. In terms of memory, the existing approach requires 9.9 GB of RAM and 8.32 GB of storage, while the approaches based on a simple graph and AVL tree require 13.2 GB and 13.5 GB of RAM, respectively, with negligible storage since necessary data is already loaded into RAM. The approach based on a hash table, with three different load factors (0.4, 0.5, and 0.6), consumes 25.3 GB, 20.5 GB, and 18.5 GB of RAM, respectively, and similarly requires negligible storage as data is loaded into RAM. Among the new approaches, the simple graph-based approach uses the least memory, while the hash table approach demands the most. However, the existing approach still requires significantly less memory in terms of RAM than any of the new approaches.
+In terms of CPU, we used only a single core for all three solutions, configured on the virtualized server as described above.
+
+The computational time comparison for the approaches is shown in Table \ref{tab:my-table2}. The \textit{building} operation measures the time to construct the necessary data structure; the \textit{adding} operation refers to adding 50000 new records into the existing structure; and the \textit{checking} operation involves verifying whether two individuals are related within three generations for 50000 pairs. For the hash table approach, five distinct load factors were tested. At first glance, the hash table approach outperforms the others across all operations—building the data structure, inserting records, and checking family relations. This experimental result aligns with the theoretical analysis from the previous section. 
+
+In more detail, when constructing the necessary data structures, the computational time difference between the simple graph-based approach and the AVL tree-based approach is minimal—12320 seconds compared to 10894 seconds. However, the hash table-based approach significantly outperforms both, reducing the time by about sixfold. For inserting new records, the simple graph-based approach is the slowest, operating in \(O(n)\), while the AVL tree and hash table approaches run in \(O(log(n))\) and \(O(1)\), respectively. The hash table-based approach is the fastest, taking just half a second to insert 50000 records, compared to 2.6 seconds for the AVL tree approach and 352.5 seconds for the existing approach. 
+
+For the critical operation of checking family relationships within three generations, the hash table-based approach again leads, completing the task in about 4 seconds for 50000 cases, whereas both the simple graph and AVL tree approaches take twice as long. Nonetheless, they are much faster than the existing approach, which requires 3588 seconds. This makes the hash table approach 900 times faster than the existing method. In summary, the research demonstrates success, with the new approaches being significantly faster than the current one.
+
+
+
+
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+\begin{table}[ht!]
+\resizebox{\textwidth}{!}{
+\begin{tabular}{|l|r|r|r|rrr|}
+\hline
+\multicolumn{1}{|c|}{\multirow{2}{*}{\textbf{Operation}}} &
+  \multicolumn{1}{c|}{\multirow{2}{*}{\textbf{\begin{tabular}[c]{@{}c@{}}Existing \\ Approach\end{tabular}}}} &
+  \multicolumn{1}{c|}{\multirow{2}{*}{\textbf{\begin{tabular}[c]{@{}c@{}}Approach based on \\ simple graph\end{tabular}}}} &
+  \multicolumn{1}{c|}{\multirow{2}{*}{\textbf{\begin{tabular}[c]{@{}c@{}}Approach based \\ on AVL tree\end{tabular}}}} &
+  \multicolumn{3}{c|}{\textbf{Approach based on hash table}} \\ \cline{5-7} 
+\multicolumn{1}{|c|}{} &
+  \multicolumn{1}{c|}{} &
+  \multicolumn{1}{c|}{} &
+  \multicolumn{1}{c|}{} &
+  \multicolumn{1}{c|}{\textit{\textbf{LF = 0.4}}} &
+  \multicolumn{1}{c|}{\textit{\textbf{LF = 0.5}}} &
+  \multicolumn{1}{c|}{\textit{\textbf{LF = 0.6}}} \\ \hline
+\textit{Building} &
+   &
+  10738.0 &
+  10894 &
+  \multicolumn{1}{r|}{1796} &
+  \multicolumn{1}{r|}{1663} &
+  1683 \\ \hline
+\textit{Checking} &
+  3588.0 &
+  9.6 &
+  8.3 &
+  \multicolumn{1}{r|}{4.0} &
+  \multicolumn{1}{r|}{4.2} &
+  4.5 \\ \hline
+\textit{Adding} &
+  352.5 &
+   13448.0&
+  2.6 &
+  \multicolumn{1}{r|}{0.5} &
+  \multicolumn{1}{r|}{0.5} &
+  0.5 \\ \hline
+\end{tabular}}
+\caption{Comparison of computational times (in seconds) for three proposed approaches and the existing approach across three operations}
+\label{tab:my-table2}
+\end{table}
+
+\vspace*{-0.5cm}
+
+
+In the hash table-based approach, Table \ref{tab:my-table2} shows that the computational time required for all three operations does not vary significantly. Meanwhile, Table \ref{tab:my-table_collision} presents the average and maximum collisions for different load factors. The table indicates that these values remain relatively consistent across load factors ranging from 0.4 to 0.6, suggesting the stability of the hash table approach. For implementation in the product, a load factor of 0.5 was selected to balance memory usage and computational efficiency.
+
+%\vspace*{-1cm}
+
+\begin{table}[ht!]
+\centering
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Collision} &
+  \multicolumn{1}{l|}{\textbf{LF = 0.4}} &
+  \textbf{LF = 0.45} &
+  \multicolumn{1}{l|}{\textbf{LF = 0.5}} &
+  \textbf{LF = 0.55} &
+  \multicolumn{1}{l|}{\textbf{LF = 0.6}} \\ \hline
+\textit{Average} &
+  1.21 &
+  1.24 &
+  1.27 &
+  1.30 &
+  1.33 \\ \hline
+\textit{Max} &
+  8 &
+  8 &
+  8 &
+  9 &
+  9 \\ \hline
+\end{tabular}
+\caption{Summary of collisions for various load factors in the approach based on hash table}
+\label{tab:my-table_collision}
+\end{table}
+
+
+
+%\vspace*{-1.7\baselineskip}
+In summary, the main conclusions from this study are as follows:
+
+\textbf{Conclusion 1. The Simple Graph-based Algorithm is the Slowest and Unsuitable for Real-Time Applications}
+
+The Simple Graph-based algorithm demonstrates the slowest computational performance among all operations.
+
+\begin{itemize}
+    \item Building the data structure takes 12,320 seconds, significantly longer than other methods.
+    \item Adding 50,000 new records takes 13,448 seconds, the longest time among all tested methods.
+    \item Checking family relationships within three generations for 50,000 pairs takes 9.6 seconds. Although faster than the existing method, it is still less efficient compared to the new approaches.
+    \item Memory usage is 13.2 GB of RAM, higher than the existing method, making it unsuitable for real-time and large-scale applications.
+\end{itemize}
+
+\textbf{Conclusion 2. The AVL Tree-based Algorithm Shows Moderate Efficiency but is Inferior to the Hash Table Method}
+
+The AVL Tree-based algorithm performs better than the Simple Graph-based approach but remains inferior to the hash table method.
+
+\begin{itemize}
+    \item Building the data structure takes 10,894 seconds, faster than the simple graph but still slow for practical applications.
+    \item Adding 50,000 new records takes only 2.6 seconds, significantly faster than the simple graph and the existing method.
+    \item Checking family relationships takes 8.3 seconds for 50,000 pairs, faster than the simple graph but twice as long as the hash table method.
+    \item Memory usage is 13.5 GB of RAM, slightly higher than the simple graph.
+\end{itemize}
+
+\textbf{Conclusion 3. The Hash Table-based Algorithm is the Fastest and Most Practical Solution}
+
+The Hash Table-based algorithm is the fastest and most scalable among all evaluated methods, suitable for real-time applications, especially in systems like social insurance, healthcare, and education, where the use of a personal identification number as a primary key greatly optimizes search, retrieval, and update operations. In this study, the results are as follows:
+
+\begin{itemize}
+    \item Building the data structure takes only 1,796 seconds (with LF = 0.4), about six times faster than AVL tree and simple graph methods.
+    \item Adding 50,000 new records is extremely efficient, taking just 0.5 seconds, compared to 352.5 seconds for the existing method.
+    \item Checking family relationships within three generations for 50,000 pairs takes only 4 seconds, 900 times faster than the existing method.
+    \item Memory usage ranges from 18.5 GB to 25.3 GB, depending on the load factor (LF), which is reasonable considering the significant speed improvement.
+    \item Among various load factors (0.4, 0.5, 0.6), LF = 0.5 is optimal, balancing memory efficiency and computational speed.
+    \item Due to its superior speed and scalability, the hash table method is the best choice for large-scale, real-time family relationship analysis.
+\end{itemize}
+
+\vspace*{-0.5cm}
+
+
+\end{document}

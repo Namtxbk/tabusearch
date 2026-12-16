@@ -1,0 +1,106 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\label{sec:cacnghiencuulienquan}
+\section {Background on the National Residents Database}
+
+According to Article 9 of the 2023 Identity Law of Vietnam, the fields of information in the National Residents Database include 25 specific fields and the 26th field as detailed by the Government as follows: (1) Surname, middle name, and given name; (2) Other names; (3) Personal identification number; (4) Date of birth; (5) Gender; (6) Place of birth; (7) Place of birth registration; (8) Hometown; (9) Ethnicity; (10) Religion; (11) Nationality; (12) Blood type; (13) 9-digit ID card number; (14) Date, month, year of issue, place of issue, validity period of issued identity cards, citizen identity cards, and 12-digit ID cards; (15) Surname, middle name, and given name, personal identification number, 9-digit ID card number, nationality of father, mother, spouse, child, legal representative, and represented person; (16) Permanent residence; (17) Temporary residence; (18) Current place of residence; (19) Temporary absence status; (20) Residence file number; (21) Marital status; (22) Relationship with the household head; (23) Surname, middle name, and given name, personal identification number, 9-digit ID card number of the household head and family members; (24) Date, month, year of death or missing status; (25) Mobile phone number, email address; (26) Other information as prescribed by the Government.
+
+The information is organized, collected, updated, standardized, and cleaned according to strict regulations in Article 10 of this Law to ensure the information is always accurate, complete, and up-to-date. Each citizen is assigned a 12-digit personal identification number structured to include some of the citizen's information: (1) The first 3 digits are the code of the province, city directly under the central government where the citizen registers their birth, or the code of the country where the citizen registers their birth; (2) The next 3 digits are the century of birth code, gender code, and year of birth code; (3) The remaining 6 digits are random numbers.
+\section{Techniques}
+\subsection{Introduction to Self-Balancing Trees (AVL)}
+
+Thus, each citizen will have information about their relationships with parents, spouse, and children in the National Residents Database. We only need to focus on these familial relationships in the residents database to determine whether any two citizens have any familial relationship. In this article, we only need information about the citizen identification number, the father's identification number, and the mother's identification number (which any citizen has at birth, except in some special cases where it is not determinable, such as orphans).
+
+In computer science, an AVL tree is a self-balancing binary search tree \cite{avl_tree}. It is the first such data structure to be invented. In an AVL tree, the height of the two child subtrees of any node differs by at most one; if at any time they differ by more than one, rebalancing is performed to restore this property.
+
+Searching, insertion, and deletion all take $\mathcal{O}(\log_2 n)$ time in both the average and worst cases, where $n$ is the number of nodes in the tree before the operation. Insertion and deletion may require the tree to be rebalanced with one or more tree rotations.
+
+The AVL tree is named after the two Soviet inventors, Georgy Adelson-Velsky and E. M. Landis, who published it in their 1962 paper \textit{``An algorithm for the organization of information''}. AVL trees are often compared to red-black trees as both support the same set of operations and take $\mathcal{O}(\log_2 n)$ time for basic operations.
+
+For search-intensive applications, AVL trees are faster than red-black trees because they are more strictly balanced. Similar to red-black trees, AVL trees are height-balanced. Both are generally not weight-balanced or $\mu$-balanced for any $\mu \leq 1/2$; that is, sibling nodes can have a significantly different number of descendants.
+\subsection{Hash table}
+
+A hash table \cite{clrs2009} is a data structure that efficiently maps keys to values using a hash function to compute an index into an array. This index directs where the value is stored in one of the table's buckets or slots.
+
+The hash function aims to distribute keys evenly to minimize collisions, where different keys hash to the same index. When collisions occur, they are handled using methods such as chaining, where each bucket points to a linked list of entries, or open addressing, which involves probing for an available slot.
+
+Hash tables offer average $O(1)$ time complexity for operations like insertion, deletion, and lookup. However, they require additional space and can suffer performance degradation if collisions are not well managed. To maintain efficiency, hash tables often resize and rehash when the load factor—the ratio of the number of elements to the number of buckets—becomes too high. The image \ref{fig:complexity} below describes in detail the algorithmic complexity of various common data structures:
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=\textwidth]{image/Timecomplexility.png}
+  \caption{Common Data Structure Operations. Source: Big-O Cheat Sheet.}
+  \label{fig:complexity}
+\end{figure}
+
+Hash tables are widely used in applications like databases for indexing, caches for storing frequently accessed data, and symbol tables in programming language compilers.
+\subsubsection*{Hash Function}
+\begin{itemize}
+    \item A hash function takes an input (or key) and computes an index in an array where the corresponding value is stored.
+    \item The goal of the hash function is to distribute keys uniformly across the array to minimize collisions, where different keys hash to the same index.
+\end{itemize}
+
+\subsubsection*{Buckets or Slots}
+\begin{itemize}
+    \item The hash table is essentially an array of buckets or slots. Each slot holds a collection of key-value pairs.
+    \item When multiple keys hash to the same index, these pairs are stored in a data structure at that slot, such as a linked list or another hash table.
+\end{itemize}
+
+\subsubsection*{Collision Resolution}
+\begin{itemize}
+    \item \textbf{Chaining}: In this method, each bucket points to a linked list of key-value pairs. When a collision occurs, the new key-value pair is added to the linked list at the appropriate bucket.
+    \item \textbf{Open Addressing}: This technique involves finding another open slot within the array according to a probing sequence (e.g., linear probing, quadratic probing, or double hashing) when a collision occurs.
+\end{itemize}
+
+\subsubsection*{Load Factor}
+\begin{itemize}
+    \item The load factor is the ratio of the number of elements in the hash table to the number of buckets. A high load factor indicates that the hash table is becoming full, which can lead to more collisions and degrade performance.
+    \item To maintain efficiency, hash tables typically resize and rehash when the load factor exceeds a certain threshold.
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{image/hashtable.png}
+     \caption{Illustration of the structure of a hash table. Source: \href{https://en.wikipedia.org/wiki/Hash_table}{Wikipedia: Hash Table}.}
+\end{figure}
+
+\section{Literature Review}
+To the best of our knowledge, there is no existing research in the literature that directly addresses the CMP. This may be due to the fact that NRD is relatively new, having been fully established in 2023, along with the unique structure of the data records for citizens. However, the literature does offer several studies that indirectly support the CMP. These studies can be grouped into two categories. The first category involves problems related to visualizing familial relationships and solving the shortest path problem in large-scale graphs.
+\subsection{Familial Relation Visualizations}
+
+\textbf{\textit{Genograms}} record information about family members and their relationships across at least three generations \cite{mcgoldrick2008genograms}. They visually represent this information in a way that offers a quick overview of complex family dynamics. The term ``genogram'' first appeared in the literature in 1972, where it was defined as a ``schematic diagram of the three-generational family relationship system'' \cite{ReferenceID,doi01926180701291055}. The applications of genograms range from simply displaying basic demographic details of a family \cite{ReferenceID} to multigenerational mapping of the family’s emotional system, often completed over the course of therapy. Genogram interviews help diagram and clarify intricate family patterns.
+
+\textbf{ \textit{Family diagrams}} visually capture functional details across at least three generations of a multigenerational family \cite{doi01926180701291055}. These functional details include factual information such as physical health issues, emotional symptoms, and educational achievements, all represented on the family diagrams \cite{doi01926180701291055}. The term ``family diagram'' first appeared in family therapy literature in 1972, although they were originally referred to as ``family tree diagrams'' \cite{ReferenceID2}.
+
+\textbf{\textit{family tree}}, also known as a genealogical graph, is a highly practical chart used to represent kinship information within a social network, such as a family, in a tree-like structure. This structure helps tackle several scientific challenges \cite{Siqueira2016OnCA}. While genealogical graphs are often referred to as family trees, this can be somewhat misleading. Each person has both a tree of ancestors and a tree of descendants, which can be visualized in familiar and easily understandable formats \cite{1532124}. As noted by \cite{FatimahARO}, a family tree typically depicts family relationships across at least three generations in a conventional tree structure. Family trees have distinct structural features that can be effectively utilized for information recording, retrieval, and interactive visualization \cite{1532124}.
+
+According to the classification in \cite{Siqueira2016OnCA}, there are primarily two models of family trees, each suited for different cultural contexts: the Western Family Trees (WFT) and Oriental Family Trees, with the latter further divided into segments such as the Chinese Family Trees (CFT) and Japanese Family Trees. Both models are well-defined and feature intricate structures. The WFT model is simpler and contains fewer structural elements, making it easier to identify kinship relationships. However, this simplicity often leads to the omission of important personal relationships or information. On the other hand, the CFT model is more complex and time-consuming for queries, but it captures a fuller range of information, providing more complete and accurate results that align closely with real-life relationships.
+
+A review of 40 implicit tree visualization techniques, as referenced in \cite{5473227}, expands this visual survey to encompass a wider variety of visualization methods. These include explicit node-link tree visualizations, hybrid tree visualizations, and specialized visualizations designed for specific output devices (such as tabletops or handhelds) or optimized for particular input data types, such as space- or time-dependent trees. Currently, there are numerous libraries, tools, and software available in the literature for visualizing family trees \cite{FatimahARO}. PAF (Personal Ancestral File), first released in 1983, helps users organize family history records by generating pedigree charts, family group records, and other reports to assist in the search for missing ancestors, either on screen or on paper \cite{pad}. MyHeritage, on the other hand, leverages the power of the internet to help people worldwide discover their heritage and strengthen family and social bonds \cite{myheritage}. Unlike PAF, MyHeritage uses distinct pink and blue colors to easily identify gender. GenoPro is a user-friendly and comprehensive software that allows users to create and share family trees and genograms \cite{genepro}. It also encodes emotional aspects of relationships through tree edges and allows the use of colors and shapes to represent node attributes such as gender. Dual-tree, originally designed for genealogical graphs, is adaptable to other domains as well \cite{1532124}. 
+It allows for the visualization of large genealogical datasets by displaying a subset of the data at a time, with the ability to dynamically change that subset. Neo4j, a powerful open-source graph database management system, is designed to store, manage, query, and visualize highly connected data, capable of handling hundreds of millions of nodes efficiently. 
+
+\subsection{Shortest Path on Large-Scale Graphs}
+Since individuals and their relationships are modeled using a graph data structure, verifying the kinship between two individuals can be easily achieved through graph search algorithms, such as Depth-First Search (DFS), Breadth-First Search (BFS), Best-First Search, and others \cite{Siqueira2016OnCA}. While DFS is the most commonly used, BFS offers several advantages over DFS \cite{Nedunuri2012TheoryAT}. BFS is one of the simplest and most foundational algorithms for searching a tree or graph \cite{1614191}.
+
+In \cite{3448016.3452826}, the authors explored the shortest-path-graph problem, which focuses on efficiently computing a graph that includes all shortest paths between any pair of vertices in complex networks. The objective of their work was to develop an exact solution that can scale to graphs with millions or even billions of vertices and edges. To achieve this level of scalability, they introduced a novel approach called Query-by-Sketch. This method utilizes offline labeling, where precomputed labels are used to guide the online search. The approach employs a fast sketching process to summarize key structural features of the shortest paths, enabling efficient responses to shortest-path-graph queries.
+
+In \cite{3551793.3551820}, the authors introduced a novel extension-based approach called Monotonic Landmark Labeling, which aims to reduce space requirements while maintaining guaranteed query performance. They evaluated the performance of different methods on ten large-scale real-world graphs, with sizes reaching up to 5.5 billion edges. The experimental results highlighted the unique characteristics of each method, providing insights for practitioners to choose the most suitable approach for their specific use case.
+
+In \cite{a13020036}, the authors proposed an efficient and more precise approximation algorithm suitable for large-scale networks. Their approach iteratively builds hierarchical levels of networks through a node condensation process, continuing this construction until a predefined threshold is met. The shortest paths between nodes in the original network are approximated by using the corresponding shortest paths in the highest hierarchy. Experiments conducted on real-world datasets demonstrated that the algorithm achieves superior efficiency and accuracy compared to other methods.
+\subsubsection*{Classical Shortest Path Algorithms}
+
+Some classical algorithms commonly used to solve the shortest path problem include: Dijkstra, Bellman-Ford, Floyd-Warshall, Johnson, and A*.
+
+Dijkstra's algorithm is a greedy algorithm for finding the shortest paths from a single source vertex to all other vertices in a graph with positive edge weights \cite{dijkstra1959note}. The algorithm continuously selects the vertex with the smallest distance from the source and updates the distances of its neighboring vertices. The time complexity of the algorithm is $O(V^2)$.
+
+The Bellman-Ford algorithm is designed to handle graphs with negative edge weights \cite{bellman1958routing}. It uses dynamic programming to update distances from the source through edges. The time complexity is $O(VE)$.
+
+The Floyd-Warshall algorithm finds the shortest paths between all pairs of vertices in a graph using dynamic programming \cite{floyd1962algorithm}. The time complexity is $O(V^3)$.
+
+Johnson's algorithm combines Bellman-Ford and Dijkstra to find the shortest paths between all pairs of vertices in a weighted graph, including those with negative edges but no negative cycles \cite{johnson1977efficient}. The time complexity is $O(V^2 \log V + VE)$.
+
+The A* algorithm uses a heuristic function to optimize the shortest path search process, often applied in AI systems and games \cite{hart1968formal}. The time complexity is $O(E + V \log V)$ when the heuristic function is good.
+
+\end{document}
+

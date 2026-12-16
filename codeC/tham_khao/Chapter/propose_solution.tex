@@ -1,0 +1,176 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+In this section, we propose two solution approaches: the branch-and-bound algorithm
+and the branch-and-cut algorithm. We begin with the branch-and-bound algorithm in
+the following subsection.
+
+
+\section{Branch-and-Bound Approach}
+
+The branch-and-bound algorithm presented in this subsection relies on the decision variables $X$ and $Y$, which were defined in previous Section. The pseudo-code for this algorithm is provided in Algorithm \ref{bnb}. 
+
+In addition to the primary variables $X$ and $Y$, the algorithm incorporates auxiliary status variables that are manipulated during the search: $conf, Cand, f, S^*$, and $f^{*}$ (see line 3). Here, $conf$ denotes the number of selected hardware resource configurations, $Cand$ represents the set of candidate values for variables $y_i$ where $i \in T$, $f$ represents the total computation time amount of considered tasks, and $S^*$ and $f^{*}$ denote the best solution found so far (the incumbent) and its corresponding objective value, respectively.
+
+Algorithm 1 consists of two nested functions, $xTry()$ and $yTry()$. The function
+$xTry()$ assigns values to the decision variables $x_i \in X$, while $yTry()$ assigns values to
+the decision variables $y_i \in Y$. The algorithm first assigns values to all variables in $X$.
+Once all variables in $X$ are assigned, it proceeds to assign values to the variables in $Y$.
+
+\begin{itemize}
+    \item \textbf{The function} $xTry()$: This function consists of two distinct parts. The first part (lines 5--9) handles the case where a complete solution for $X$ is obtained, i.e., when $i=n+1$. Subsequently, it constructs the candidate set $Cand$ for the variables $y_i$ (lines 6--8) and invokes $yTry(1)$ (line 9) to assign values to $Y$. The second part (lines 10--16) addresses partial solutions where only the first $i$ variables have been assigned. For each possible value $v \in \{0, 1\}$, the algorithm assigns $x_i \leftarrow v$ (line 12), updates $conf$ (line 13), and recursively calls $xTry(x+1)$ (lines 14--15) if the current number of selected configurations is small or equal to $k$ to process the next variable.
+    \item \textbf{The function} $yTry()$: This function also comprises two parts. The first part (lines 18--19) is executed when $i=m$ indicating a complete solution for both $X$ and $Y$. In this case, the algorithm updates the incumbent solution $S^*$ and its value $f^*$ via $UpdateIncumbent()$. The second part (lines 21--27) handles the case where some variables $y_i \in Y$ remain unassigned. For each candidate $v in Cand$, the algorithm checks the feasibility of assigning $y_i \leftarrow v$ using the $check(v)$ function (line 22). This function ensures that resource allocation for $y_i$ satisfies all upper bounds. If feasible, $y_i$ is assigned the value $v$ (line 23), and the algorithm recursively calls $yTry(i+1)$ (line 24) to assign the next variable if the current value of partial solution is smaller than $f^*$.
+\end{itemize}
+Finally, the main procedure initiates the algorithm by calling $xTry(1)$ (line 28). Upon completion, it returns the globally optimal solution $S^*$ and its objective value $f^*$.
+
+
+
+
+\begin{algorithm}[!ht] 
+\SetKwProg{myproc}{Function}{}{}
+
+$X \leftarrow \{x_1, \dots, x_n\}$ \; \\
+$Y \leftarrow \{y_1, \dots, y_m\}$ \;\\
+$conf \leftarrow 0; Cand \leftarrow \emptyset; f \leftarrow 0; S^{*} \leftarrow \emptyset; f^{*} \leftarrow +\inf $\;
+
+\myproc{$xTry(i)$}{
+    \eIf{i = n+1}{
+        \For{$j \in \{1, \dots, n\}$}{
+            \If{$x_j = 1$}{
+                $Cand \leftarrow Cand \cup \{j\}$
+            }
+        }
+        $yTry(1)$ \;
+    }{
+        \For{$v \in \{0, 1\}$}{
+            $x_i \leftarrow v$\;
+            $conf \leftarrow conf + v$\;
+            \If{$conf \leq k$}{
+                $xTry(i+1)$\;
+            }
+            $conf \leftarrow conf - v$\;
+        }
+    }    
+}
+
+\myproc{$yTry(i)$}{
+    \eIf{$i == m$}{
+        $S^*, f^* \leftarrow UpdateIncumbent()$\;
+    }{
+        \For{$v \in Cand$}{
+            \If{$check(v)$}{
+                $y_i \leftarrow v$\;
+                $f \leftarrow f + v(i, y_i)$\;
+                \If{$f < f^*$}{
+                    $yTry(i+1)$\;
+                }
+                $f \leftarrow f - v(i, y_i)$\;
+            }
+        }
+    }
+}
+
+$xTry(1)$ \;
+
+\Return{ $f^{*}, S^{*}$}
+
+\caption{B\&B Algorithm for SSPHRC}
+\label{bnb}
+\end{algorithm}
+
+
+
+\section{Mixed Integer Programming Approach}
+This subsection is dedicated to proposing a MIP for SSPHRC, formulated as an integer programming approach. Owing to the linear nature of all constraints and the objective function in the program, it introduces additional decision variables to the set of decision variables and linearizes certain non-linear constraints from the formulation presented in previous Section.
+
+
+\subsection{Variables}
+\begin{itemize}
+    \item Four sets of variables, $X = \{x_1, \dots, x_n\}, R^1 = \{r_1^1, \dots, r_m^1\}$, and $R^2 = \{r_1^2, \dots, r_m^2\}$ as defined in Section 3.
+   
+    \item A set $Y = \{y_{ij} \mid i \in T, j \in C \}$ binary decision variables, where $y_{ij}$ indicates whether task $i$ is assigned to configuration $j (y_{ij} - 1)$ or not ($y_{ij} = 0$).
+    
+    \item A set $Z = \{z_{ij} \mid i, j \in T, i < j \}$ of binary decision variables, where $z_{ij} = 1$ if task $i$ starts before task $j (s_i < s_j)$ and task $i$ is still running when task $j$ starts; otherwise, $z_{ij} = 0$ if task $i$ has finished.
+
+    \item A set of auxiliary binary decision variables $W = \{w_{ijk} \mid i, j \in T, i < j, k \in C\}$, where $w_{ijk} = z_{ij} \dot y_{ik}$. Specifically, $w_{ijk} = 1$ if task $i$ starts before task $j$, task $i$ is still running when task $j$ starts, and task $i$ is assigned to configuration $K$; otherwise, $w_{ijk} = 0$. These variables are introduced to simplify the presentation of the constraint set.
+
+    \item Two sets of continuous decision variables, $R^1 = \{r_1^1, \dots, r_m^1\}$ and $R^2 = \{r_1^2, \dots, r_m^2\}$, each containing $m$ variables, where $r_i^1$ and $r_i^2$ represent the total amounts of two resources at the start time $s_i$ of task $i (i \in T)$.
+\end{itemize}
+
+
+\subsection{Constraints}
+\begin{equation} \label{c8}
+    \sum_{i \in C} x_i \leq k
+\end{equation}
+
+\begin{equation}\label{c9}
+    y_{ij} \leq x_j, \forall j \in C, i \in T
+\end{equation}
+
+\begin{equation}\label{c10}
+    \sum_{j \in C} y_{ij} = 1, \forall i \in T
+\end{equation}
+
+\begin{equation}\label{c11}
+    -M z_{ij} \leq s_j - s_i - \sum_{c \in C} v(i,c) y_{ic} \left ( \right), \forall i, j \in T, i < j
+\end{equation}
+
+\begin{equation}\label{c12}
+    M (1- z_{ij}) \leq s_j - s_i - \sum_{c \in C} v(i,c) y_{ic} \left ( \right), \forall i, j \in T, i < j
+\end{equation}
+
+\begin{equation} \label{c13}
+    w_{ijk} \leq z_{ij}, \forall i, j \in T, i < j, k \in C
+\end{equation}
+
+\begin{equation}\label{c14}
+    w_{ijk} \leq y_{ik}, \forall i, j \in T, i < j, k \in C
+\end{equation}
+
+\begin{equation}\label{c15}
+    w_{ijk} \geq z_{ij} + y_{ik} - 1, \forall i, j \in T, i < j, k \in C
+\end{equation}
+
+
+\begin{equation} \label{c16}
+    r_i^1 = \sum_{t \in T, s_t = s_i} \sum_{c \in C} c_{j}^{1} y_{tj} + \sum_{t \in T, s_t < s_i} \sum_{c \in C} c_{j}^{1} w_{ijk}, \forall i \in T
+\end{equation}
+
+
+\begin{equation}\label{c17}
+    r_i^2 = \sum_{t \in T, s_t = s_i} \sum_{c \in C} c_{j}^{2} y_{tj} + \sum_{t \in T, s_t < s_i} \sum_{c \in C} c_{j}^{2} w_{ijk}, \forall i \in T
+\end{equation}
+
+\begin{equation}\label{c18}
+    r_{i}^{1} \leq UB^1, \forall i \in T
+\end{equation}
+
+\begin{equation}\label{c19}
+    r_{i}^{2} \leq UB^2, \forall i \in T
+\end{equation}
+
+
+In the constraints above:
+\begin{itemize}
+    \item Constraints (\ref{c8}) ensure that the maximum number of selected configurations does not exceed the predefined value $k$.
+    \item Constraints (\ref{c9}) specify that a configuration can be assigned to a task only if it is selected.
+    \item Constraints (\ref{c10}) guarantee that every task is assigned to at least one configuration.
+    
+    \item Constraints  (\ref{c11}) and (\ref{c12}) enforce that $z_{ij} = 1$ if and only if $(s_j - s_i) \leq \sum_{c \in C} v(i,c) y_{ic}$, where the right-hand side represents the total computation time of task $i$.
+    
+    \item Constraints (\ref{c13}), (\ref{c14}), and (\ref{c15}) collectively ensure that $w_{ijk} = z_{ij} \dot y_{ik}$ for all $i,j \in T, i < j,$ and $k \in C$.
+
+    \item Constraints (\ref{c16}) (resp. (\ref{c17})) represent the total amount of the first (resp. second) resource required at the time point $s_i$.
+
+    \item Constraints (\ref{c18}) and (\ref{c19}) ensure that sufficient resources are available when a task starts, or equivalently, that the total resource usage at any time point is bounded by $UB^1$ and $UB^{2}$ for the two resource types, respectively.
+
+\end{itemize}
+
+\subsection{Objective}
+
+Minimize the total computation time of all task
+
+\begin{equation}
+    \text{Minimize} \sum_{i \in T} \sum_{j \in C} v(i,j) y_{ij}
+\end{equation}
+
+\end{document}

@@ -1,0 +1,1106 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{Introduction to Apache Spark}
+Big data has transformed the modern digital landscape. Organizations generate and collect vast volumes of data from diverse sources such as social media, sensors, transactional systems, and scientific instruments. Traditional data processing tools struggle to handle the velocity, variety, and volume characteristics of big data (often referred to as the 3Vs, later extended to 5Vs including veracity and value). Apache Spark emerges as a powerful, unified engine designed specifically to address these challenges in large-scale data processing.
+
+This section provides a comprehensive introduction to Apache Spark, its architecture, core concepts, components, and role in the big data ecosystem.
+
+\subsection{Big Data and Processing Challenges}
+
+The exponential growth of data poses significant computational challenges. Datasets now routinely reach petabyte or exabyte scales. Key challenges include:
+
+\begin{itemize}
+    \item \textbf{Scalability}: Processing must distribute across clusters of commodity hardware.
+    \item \textbf{Fault Tolerance}: Systems must recover gracefully from node failures.
+    \item \textbf{Performance}: Many applications require low-latency or iterative processing (e.g., machine learning).
+    \item \textbf{Versatility}: Support for batch, streaming, SQL, graph, and ML workloads in a unified manner.
+    \item \textbf{Ease of Use}: Developer-friendly APIs in multiple languages.
+\end{itemize}
+
+Apache Hadoop's MapReduce paradigm pioneered distributed processing but suffered from disk-heavy operations, making iterative algorithms slow. Spark was developed to overcome these limitations through in-memory computing.
+
+\subsection{History of Apache Spark}
+
+Apache Spark originated in 2009 at the University of California, Berkeley's AMPLab as a research project led by Matei Zaharia. The goal was to create a cluster computing framework optimized for fast iterative processing and interactive queries while maintaining Hadoop's scalability and fault tolerance.
+
+Key milestones:
+\begin{itemize}
+    \item 2010: Open-sourced under BSD license.
+    \item 2013: Donated to the Apache Software Foundation.
+    \item 2014: Became a top-level Apache project.
+    \item Subsequent years: Rapid adoption, with major enhancements in streaming (Spark Streaming), SQL (Spark SQL), machine learning (MLlib), and graph processing (GraphX).
+\end{itemize}
+
+Today, Spark is used by thousands of organizations, including 80\% of the Fortune 500, and powers diverse workloads from real-time analytics to large-scale machine learning.
+
+\subsection{Advantages of Apache Spark}
+
+Spark's primary advantages over predecessors like Hadoop MapReduce include:
+
+\begin{itemize}
+    \item \textbf{In-Memory Processing}: Data is cached in RAM, enabling up to 100x faster performance for iterative tasks.
+    \item \textbf{Unified Engine}: One framework handles batch, streaming, SQL, ML, and graph processing.
+    \item \textbf{Fault Tolerance via Lineage}: Resilient Distributed Datasets (RDDs) track transformations for efficient recovery.
+    \item \textbf{Ease of Programming}: High-level APIs in Scala, Java, Python (PySpark), and R.
+    \item \textbf{Lazy Evaluation}: Optimizations through Directed Acyclic Graphs (DAGs) of operations.
+    \item \textbf{Scalability}: Runs on clusters from a single node to thousands of nodes, integrating with YARN, Mesos, Kubernetes, or standalone mode.
+\end{itemize}
+
+\subsection{Architecture of Apache Spark }
+
+Spark follows a master-worker architecture (as illustrated in Fig \ref{fig:spark_architecture}):
+
+\begin{itemize}
+    \item \textbf{Driver Program}: Runs the main application and creates the SparkContext (or SparkSession in newer versions). It coordinates with the cluster manager.
+    \item \textbf{Cluster Manager}: Allocates resources (e.g., YARN, Kubernetes, Mesos, or Spark Standalone).
+    \item \textbf{Executors}: Worker processes on cluster nodes that run tasks and store data in memory or disk.
+    \item \textbf{Tasks}: Units of work sent to executors.
+\end{itemize}
+
+The execution model relies on a Directed Acyclic Graph (DAG) scheduler. When an action is triggered, Spark constructs a DAG of stages and tasks, optimizing execution with techniques like pipelining and data locality.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{Chapter/image/spark_architecture.png} % Placeholder - replace with actual image in document
+\caption{Apache Spark Architecture Overview}
+\label{fig:spark_architecture}
+\end{figure}
+
+\subsection{Abstractions}
+
+\textbf{Resilient Distributed Datasets (RDDs):} RDDs are the fundamental data structure in Spark. An RDD is an immutable, partitioned collection of elements that can be operated on in parallel. Key properties:
+
+\begin{itemize}
+    \item \textbf{Resilient}: Fault-tolerant through lineage graph (recompute lost partitions).
+    \item \textbf{Distributed}: Data partitioned across nodes.
+    \item \textbf{Dataset}: Supports parallel operations.
+\end{itemize}
+
+Operations on RDDs are of two types:
+\begin{itemize}
+    \item \textbf{Transformations} (lazy): map, filter, flatMap, join, etc.
+    \item \textbf{Actions} (eager): count, collect, reduce, saveAsTextFile, etc.
+\end{itemize}
+
+Example (PySpark):
+\begin{lstlisting}[style=PythonStyle]
+from pyspark.sql import SparkSession
+spark = SparkSession.builder.appName("RDDExample").getOrCreate()
+rdd = spark.sparkContext.parallelize([1, 2, 3, 4, 5])
+squared = rdd.map(lambda x: x * x)
+print(squared.collect())
+\end{lstlisting}
+
+While powerful, RDDs are low-level. Higher-level abstractions are recommended for most use cases.
+
+\textbf{DataFrames and Datasets:} DataFrames are distributed collections of data organized into named columns (like a relational table or pandas DataFrame). They provide schema enforcement and optimizations via the Catalyst optimizer.
+
+Datasets combine RDD and DataFrame advantages with type safety.
+
+Spark SQL unifies these, allowing SQL queries on DataFrames.
+
+\begin{lstlisting}[style=PythonStyle]
+SELECT * FROM users WHERE age > 30
+\end{lstlisting}
+
+These abstractions leverage Tungsten for efficient memory management and code generation.
+
+
+\subsection{Comparison with Apache Hadoop}
+
+While Hadoop MapReduce excels at reliable batch processing on disk, Spark offers superior performance and versatility:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+Feature & Hadoop MapReduce & Apache Spark \\
+\hline
+Processing & Disk-based & In-memory (with spill to disk) \\
+Performance & Baseline & 10-100x faster for many workloads \\
+Paradigm & Rigid Map-Reduce & Flexible DAG \\
+Use Cases & Batch ETL & Batch, Streaming, ML, Interactive \\
+Fault Tolerance & Replication + Restart & Lineage + Checkpointing \\
+APIs & Low-level & High-level (SQL, DataFrame, etc.) \\
+\hline
+\end{tabular}
+\caption{Hadoop vs. Spark Comparison}
+\end{table}
+
+Spark can run on top of HDFS or compatible storage systems, making it a natural evolution or complement to Hadoop.
+
+\subsection{Use Cases and Real-World Applications}
+
+Apache Spark powers diverse applications:
+
+\begin{itemize}
+    \item \textbf{ETL Pipelines}: Large-scale data cleaning and transformation.
+    \item \textbf{Real-Time Analytics}: Fraud detection, IoT sensor data, recommendation engines.
+    \item \textbf{Machine Learning}: Training models on massive datasets with MLlib or integration with TensorFlow/PyTorch.
+    \item \textbf{Graph Analytics}: Social network analysis, recommendation systems.
+    \item \textbf{Log Analysis}: Processing server logs at scale.
+    \item \textbf{Genomics and Scientific Computing}: Handling large scientific datasets.
+\end{itemize}
+
+Companies like Netflix, Uber, and LinkedIn heavily rely on Spark for their data platforms.
+
+
+\section{Apache Spark Resource Configuration}
+The content of this section is mainly extracted from \cite{ertan2021sparkconfig}.
+
+\subsection{YARN Dependent Parameters}
+
+When running Spark on YARN, several cluster-level parameters in \texttt{yarn-site.xml} must be configured correctly:
+
+\begin{itemize}
+    \item \texttt{yarn.nodemanager.resource.memory-mb}: Total physical memory available for allocation on a node.
+    
+    \item \texttt{yarn.scheduler.maximum-allocation-mb}: Minimum and maximum memory per container.
+    
+    \item \texttt{yarn.nodemanager.resource.cpu-vcores}: Total virtual cores available on a node.
+    
+    \item  \texttt{yarn.scheduler.maximum-allocation-vcores}: Minimum and maximum vcores per container.
+\end{itemize}
+
+These parameters define the boundaries for all applications sharing the cluster and should leave sufficient headroom for operating system and Hadoop daemons.
+
+\subsection{Memory Management in Spark}
+
+Memory management in Spark is more complex than CPU allocation. A good summarization for memory management in Spark is depicted in the Figure \ref{fig:spark_memory}.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.9\textwidth]{Chapter/image/memory_compounds.png} % Placeholder - replace with actual image in document
+\caption{Spark Memory Compounds}
+\label{fig:spark_memory}
+\end{figure}
+
+Each executor (a JVM) allocates memory divided into:
+
+\begin{itemize}
+    \item \textbf{Heap Memory}: Controlled by \texttt{spark.executor.memory}
+    \item \textbf{Off-Heap Memory}: Optional, enabled via \texttt{spark.memory.} \texttt{offHeap.enabled} and sized with \texttt{spark.memory.offHeap.size}.
+    \item \textbf{Memory Overhead}: Set by \texttt{spark.executor.memoryOverhead} (default: max(384MB, 10\% of executor memory)).
+\end{itemize}
+
+\textbf{Heap Memory Breakdown:} Inside the heap:
+
+\begin{itemize}
+    \item \textbf{Reserved Memory}: 300 MB (for internal Spark structures).
+    \item \textbf{User Memory}: For user data structures and metadata.
+    \item \textbf{Execution + Storage Memory}: Unified memory region (since Spark 1.6).
+\end{itemize}
+
+The unified memory is governed by:
+
+\begin{itemize}
+    \item \text{Usable Memory} = \text{Heap Size} - 300\text{MB} 
+    \item \text{Execution Memory} = \text{Usable Memory} $\times$ \texttt{spark.memory.fraction} $\times$ (1 - \texttt{spark.memory.storageFraction}) 
+    \item \text{Storage Memory} = \text{Usable Memory} $\times$ \texttt{spark.memory.fraction} $\times$ \texttt{spark.memory.storageFraction}
+\end{itemize}
+
+Default values:
+\begin{itemize}
+    \item \texttt{spark.memory.fraction} = 0.6
+    \item \texttt{spark.memory.storageFraction} = 0.5
+\end{itemize}
+
+Execution memory is used for joins, aggregations, sorts, etc., while storage memory is used for caching and broadcasting. Execution memory has priority over storage.
+
+\subsection{Main Spark Configuration Settings}
+
+The most critical Spark configuration parameters are:
+
+\begin{itemize}
+    \item \texttt{spark.executor.instances}: Number of executors.
+    \item \texttt{spark.executor.memory}: Memory per executor.
+    \item \texttt{spark.executor.cores}: Number of CPU cores per executor.
+    \item \texttt{spark.driver.memory} and \texttt{spark.driver.cores}: Driver resources.
+    
+    \item \texttt{spark.sql.shuffle.partitions}: Number of partitions for shuffles in Spark SQL.
+    \item \texttt{spark.default.parallelism}: Default number of partitions for RDD operations.
+\end{itemize}
+
+\subsection{Resource Calculation Example}
+
+Consider a cluster with 3 nodes, each having 16 vcores and 64 GB RAM, as illustrated in Figure \ref{fig:spark_cluster_example}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{Chapter/image/spark_example.png} % Placeholder - replace with actual image in document
+\caption{A Spark Cluster Example}
+\label{fig:spark_cluster_example}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Step 1: Executor Cores} Rule of thumb: 5 cores per executor.
+
+    \item \textbf{Step 2: Executors per Node}
+    \begin{equation*}
+    \text{executors\_per\_node} = \frac{\text{vcores\_per\_node} - 1}{\text{spark.executor.cores}} = \frac{16-1}{5} = 3
+    \end{equation*}
+
+    Total executors: \(3 \times 3 = 9\) (minus one for Application Master).
+
+    \item \textbf{Step 3: Executor Memory}
+    \begin{align*}
+    \text{total\_executor\_memory\_per\_node} &= \frac{64 - 1}{3} \approx 21 \text{ GB} \\
+    \text{spark.executor.memory} &= 21 \times 0.9 \approx 18 \text{ GB} \\
+    \text{memoryOverhead} &\approx 3 \text{ GB}
+    \end{align*}
+
+    Driver resources are typically set similar to executor resources.
+
+    \item \textbf{Parallelism Tuning}
+    Recommended: 2--3 tasks per core. Partition size around 128 MB.
+    
+    \begin{equation*}
+    \text{spark.default.parallelism} \approx \text{total\_cores} \times 2 \text{ or } 3
+    \end{equation*}
+    
+    For Spark SQL:
+    \begin{lstlisting}[style=PythonStyle]
+    spark.conf.set("spark.sql.shuffle.partitions", 200) \end{lstlisting}
+
+\end{itemize}
+
+
+
+
+
+
+
+% This document is structured to produce approximately 7 A4 pages when compiled.
+% Additional depth can be achieved by including more diagrams, code examples, 
+% or performance benchmarks.
+
+\section{Introduction to Combinatorial Optimization}
+
+% \subsection{Constraint Satisfaction Problem}
+
+% A \emph{constraint satisfaction problem} (CSP) is a fundamental framework in combinatorial optimization and artificial intelligence for modeling and solving problems where one must assign values to variables subject to a set of restrictions (constraints) that must all be satisfied simultaneously. CSPs provide a declarative way to represent many real-world combinatorial problems, allowing solvers to focus on search strategies and inference techniques rather than problem-specific heuristics.
+
+% CSPs are ubiquitous in scheduling, planning, resource allocation, configuration, verification, and design tasks. Their study bridges discrete mathematics, computer science, operations research, and logic.
+
+% \subsubsection{Problem Definition}
+
+% A constraint satisfaction problem is formally defined as a triple $(X, D, C)$, where:
+
+% \begin{itemize}
+%     \item $X = \{x_1, x_2, \dots, x_n\}$ is a finite set of \emph{variables}.
+%     \item $D = \{D_1, D_2, \dots, D_n\}$ is a set of \emph{domains}, where each $D_i$ is the finite set of possible values (domain) for variable $x_i$.
+%     \item $C = \{c_1, c_2, \dots, c_m\}$ is a set of \emph{constraints}. Each constraint $c_k$ is a relation defined over a subset of the variables, specifying the allowed combinations of values for those variables.
+% \end{itemize}
+
+% A \emph{solution} to a CSP is a complete assignment $a: X \to \bigcup D_i$ such that for every variable $x_i$, $a(x_i) \in D_i$, and every constraint $c_k$ is \emph{satisfied} by the assignment (i.e., the tuple of values for the variables involved in $c_k$ belongs to the relation defined by $c_k$).
+
+% CSPs can be represented using different constraint types:
+% \begin{itemize}
+%     \item \textbf{Unary constraints}: Restrict the domain of a single variable.
+%     \item \textbf{Binary constraints}: Involve exactly two variables (most common in basic formulations).
+%     \item \textbf{Higher-arity (global) constraints}: Involve three or more variables (e.g., \texttt{all-different}, \texttt{sum}, \texttt{cumulative}).
+% \end{itemize}
+
+% The decision version of CSP asks whether at least one solution exists. The search version seeks one (or all) solutions.
+
+% \subsubsection{Constraint Graph and Hypergraph Representation}
+
+% CSPs are often visualized using a \emph{constraint graph} (or constraint network), where:
+% \begin{itemize}
+%     \item Nodes represent variables.
+%     \item Edges connect variables that share a constraint.
+% \end{itemize}
+
+% For higher-arity constraints, a \emph{constraint hypergraph} is used. The structure of this graph significantly influences the complexity of solving the CSP. Tree-structured CSPs (where the constraint graph is a tree) can be solved in polynomial time using dynamic programming or arc consistency techniques.
+
+% \subsubsection{Consistency Techniques}
+
+% Before search, solvers apply \emph{consistency} algorithms to reduce domains and prune inconsistent values:
+
+% \begin{itemize}
+%     \item \textbf{Node consistency}: Remove values from a variable's domain that violate unary constraints.
+%     \item \textbf{Arc consistency} (AC-3 algorithm): For every binary constraint, ensure that every value in one domain has at least one supporting value in the other domain.
+%     \item \textbf{Path consistency} and higher-order consistencies.
+%     \item \textbf{Global constraints}: Specialized filtering algorithms for \texttt{all-different} (based on bipartite matching), \texttt{global cardinality}, etc.
+% \end{itemize}
+
+% These inference techniques can dramatically reduce the search space.
+
+% \subsubsection{Search Algorithms}
+
+% The primary method for solving CSPs is \textbf{backtracking search}, a depth-first search that assigns values to variables one by one and backtracks upon encountering a dead-end.
+
+% A basic backtracking algorithm can be described as follows:
+
+% \begin{verbatim}
+% function Backtrack(assignment, csp):
+%     if assignment is complete:
+%         return assignment
+%     var = select-unassigned-variable(csp)
+%     for value in order-domain-values(var, assignment, csp):
+%         if value is consistent with assignment:
+%             add {var = value} to assignment
+%             result = Backtrack(assignment, csp)
+%             if result != failure:
+%                 return result
+%             remove {var = value} from assignment
+%     return failure
+% \end{verbatim}
+
+% Key improvements include:
+% \begin{itemize}
+%     \item \textbf{Variable ordering heuristics}: Minimum Remaining Values (MRV), Degree heuristic.
+%     \item \textbf{Value ordering heuristics}: Least Constraining Value (LCV).
+%     \item \textbf{Forward checking}: After assigning a value, remove inconsistent values from future variables' domains.
+%     \item \textbf{Constraint propagation}: Maintain arc consistency during search (MAC - Maintaining Arc Consistency).
+%     \item \textbf{Conflict-directed backjumping}: Jump back to the source of conflict rather than the immediate predecessor.
+% \end{itemize}
+
+% For larger problems, \textbf{local search} methods such as the Min-Conflicts heuristic are effective. These start with a complete (possibly inconsistent) assignment and iteratively repair violations by changing the value of a conflicted variable to the one that minimizes the number of remaining conflicts.
+
+% Other advanced techniques include:
+% \begin{itemize}
+%     \item Tabu search and simulated annealing.
+%     \item Genetic algorithms and evolutionary computation.
+%     \item SAT solvers via encoding CSPs into Boolean satisfiability.
+%     \item Constraint Programming (CP) systems (e.g., MiniZinc, OR-Tools, Choco, Gecode) that combine propagation with search.
+% \end{itemize}
+
+% \subsubsection{Complexity Theory}
+
+% The general CSP decision problem is NP-complete. This was established through reductions from problems like 3-SAT and Graph 3-Coloring.
+
+% Special cases have varying complexity:
+% \begin{itemize}
+%     \item CSPs with binary constraints over domains of size 2 are solvable in polynomial time (2-SAT).
+%     \item Tree-structured CSPs are polynomial.
+%     \item Certain constraint languages admit a dichotomy theorem (Feder-Vardi conjecture, now theorem): every CSP is either in P or NP-complete depending on the allowed relations.
+% \end{itemize}
+
+% The study of tractable CSP classes is an active research area in theoretical computer science.
+
+% \subsubsection{Examples}
+
+% \paragraph{Example 1: The N-Queens Problem}
+% The N-Queens problem asks to place $N$ queens on an $N \times N$ chessboard so that no two queens attack each other (i.e., not in the same row, column, or diagonal).
+
+% \textbf{CSP Formulation:}
+% \begin{itemize}
+%     \item Variables: $Q_1, Q_2, \dots, Q_N$, where $Q_i$ represents the column position of the queen in row $i$.
+%     \item Domains: $D_i = \{1, 2, \dots, N\}$ for each $i$.
+%     \item Constraints:
+%         \begin{itemize}
+%             \item All-different on columns: $Q_i \neq Q_j$ for all $i \neq j$.
+%             \item No two on same diagonal: $|Q_i - Q_j| \neq |i - j|$ for all $i \neq j$.
+%         \end{itemize}
+% \end{itemize}
+
+% This is a classic benchmark. For $N=8$, there are 92 solutions. Modern CP solvers can handle $N$ up to hundreds efficiently with good propagation.
+
+% Figure \ref{figure:n-queen} is a simple representation of the board for $N=4$ (one possible solution):
+
+% \begin{figure}[h]
+% \centering
+% \begin{tabular}{|c|c|c|c|}  \hline
+%  &   &   $\times$ &  \\ \hline 
+%  $\times$ &   &  &   \\ \hline 
+%   &  &   &  $\times$ \\ \hline 
+%  &  $\times$ &   &  \\ \hline
+% \end{tabular}
+% \caption{One solution to 4-Queens (queens marked with $\times$).}
+% \label{figure:n-queen}
+% \end{figure}
+
+% \paragraph{Example 2: Graph Coloring}
+
+% Given an undirected graph $G = (V, E)$ and $k$ colors, assign colors to vertices so that no adjacent vertices share the same color.
+
+% \textbf{CSP Formulation:}
+% \begin{itemize}
+%     \item Variables: One per vertex $v \in V$.
+%     \item Domains: $\{1, 2, \dots, k\}$ (colors).
+%     \item Constraints: For every edge $(u,v) \in E$, $\text{color}(u) \neq \text{color}(v)$.
+% \end{itemize}
+
+% Graph coloring is NP-complete for $k \geq 3$. Applications include register allocation in compilers, frequency assignment in wireless networks, and scheduling.
+
+% The chromatic number $\chi(G)$ is the smallest $k$ for which a solution exists. Exact solvers combine backtracking with symmetry breaking and clique-based lower bounds.
+
+% \paragraph{Example 3: Sudoku}
+
+% Sudoku is a $9 \times 9$ grid to be filled with digits 1-9 such that each row, column, and $3 \times 3$ subgrid contains all digits exactly once.
+
+% \textbf{CSP Formulation:}
+% \begin{itemize}
+%     \item Variables: One for each empty cell (pre-filled cells have unary constraints fixing their value).
+%     \item Domains: $\{1,2,\dots,9\}$.
+%     \item Constraints:
+%         \begin{itemize}
+%             \item 9 \texttt{all-different} constraints for rows.
+%             \item 9 for columns.
+%             \item 9 for blocks.
+%         \end{itemize}
+% \end{itemize}
+
+% Sudoku is an excellent pedagogical example because:
+% \begin{itemize}
+%     \item Human solving techniques (naked singles, hidden singles, locked candidates, etc.) correspond directly to constraint propagation.
+%     \item Modern solvers solve most puzzles in milliseconds using AC-3 or Dancing Links (exact cover formulation).
+% \end{itemize}
+
+% A partially filled Sudoku puzzle can be represented in LaTeX using a grid, but the full solving trace for a hard puzzle would span many pages of propagation steps.
+
+% \paragraph{Example 4: Cryptarithmetic Puzzles}
+
+% Consider the famous puzzle:
+% \begin{verbatim}
+%   SEND
+% + MORE
+% ------
+%  MONEY
+% \end{verbatim}
+
+% \textbf{CSP Formulation:}
+% \begin{itemize}
+%     \item Variables: S, E, N, D, M, O, R, Y (letters).
+%     \item Domains: $\{0,1,\dots,9\}$, with S $\neq 0$, M $\neq 0$.
+%     \item Constraints: All letters distinct + the arithmetic constraints on columns with carry variables.
+% \end{itemize}
+
+% This is typically solved with backtracking and forward checking, often yielding the unique solution:
+% \begin{verbatim}
+%   9567
+% + 1085
+% ------
+%  10652
+% \end{verbatim}
+
+% \paragraph{Example 5: Scheduling and Timetabling}
+
+% Assign timeslots and rooms to a set of university courses subject to:
+% \begin{itemize}
+%     \item No two courses with common students in the same slot.
+%     \item Room capacity constraints.
+%     \item Lecturer availability.
+%     \item Precedence constraints.
+% \end{itemize}
+
+% This often requires global constraints such as \texttt{cumulative} (resource usage over time) and \texttt{disjunctive} scheduling.
+
+% Real university timetabling problems can involve thousands of variables and are solved using hybrid CP + local search or metaheuristics.
+
+% \subsubsection{Applications of CSPs}
+
+% Constraint satisfaction techniques are deployed across industries:
+% \begin{itemize}
+%     \item \textbf{Logistics and Supply Chain}: Vehicle routing with time windows (VRPTW), warehouse location.
+%     \item \textbf{Manufacturing}: Job-shop scheduling, assembly line balancing.
+%     \item \textbf{Telecommunications}: Frequency assignment, network design.
+%     \item \textbf{Software Engineering}: Configuration management, test case generation.
+%     \item \textbf{Bioinformatics}: Protein structure prediction, haplotype inference.
+%     \item \textbf{Verification}: Model checking, hardware/software verification.
+%     \item \textbf{Artificial Intelligence}: Planning, diagnosis, natural language parsing.
+% \end{itemize}
+
+% Commercial and open-source systems such as IBM ILOG CP Optimizer, Google OR-Tools, and academic solvers have made CSP technology highly practical.
+
+% \subsection{Constraint Optimization Problem}
+
+A \emph{constraint optimization problem} (COP), also known as a constrained optimization problem in the discrete setting, extends the constraint satisfaction problem framework by incorporating an \emph{objective function} that must be optimized (minimized or maximized) subject to a set of constraints. While a CSP seeks any feasible solution that satisfies all constraints, a COP seeks the \emph{best} feasible solution according to the given objective.
+
+COPs lie at the heart of combinatorial optimization and are among the most practically relevant problems in operations research, artificial intelligence, and industrial applications. Many real-world decisions involve not just satisfying requirements but doing so in the most efficient, cost-effective, or profitable way.
+
+\subsection{Problem Definition}
+
+A constraint optimization problem can be formally defined as a quadruple $(X, D, C, f)$, where:
+
+\begin{itemize}
+    \item $X = \{x_1, x_2, \dots, x_n\}$ is a finite set of decision variables.
+    \item $D = \{D_1, D_2, \dots, D_n\}$ is a collection of finite domains for each variable.
+    \item $C = \{c_1, c_2, \dots, c_m\}$ is a set of constraints (exactly as in CSPs).
+    \item $f: \prod_{i=1}^n D_i \to \mathbb{R}$ is the \emph{objective function} that assigns a real-valued cost (or profit) to each complete assignment.
+\end{itemize}
+
+The goal is to find a complete assignment $a: X \to \bigcup D_i$ that satisfies all constraints in $C$ and \emph{optimizes} $f$ (i.e., $\min f(a)$ or $\max f(a)$ over all feasible assignments).
+
+If no feasible solution exists, the problem is infeasible. In practice, many solvers also support soft constraints with violation penalties incorporated into the objective.
+
+
+
+% \subsubsection{Relationship with Constraint Satisfaction Problems}
+
+% Every COP has an underlying CSP obtained by ignoring the objective function. Solving the COP generally requires solving multiple CSP-like feasibility subproblems. This connection allows COP solvers to leverage all the inference and search techniques developed for CSPs, augmented with bounding and pruning mechanisms.
+
+
+\subsection{Examples}
+
+\textbf{Example 1: Traveling Salesman Problem (TSP)}
+
+The TSP is one of the most famous COPs: given a set of cities and distances between them, find the shortest possible route that visits each city exactly once and returns to the origin city.
+
+\textbf{COP Formulation:}
+\begin{itemize}
+    \item Variables: $x_{ij} \in \{0,1\}$ indicating whether edge $(i,j)$ is used.
+    \item Or permutation-based: successor variables $\text{succ}_i \in \{1,\dots,n\}$.
+    \item Constraints:
+        \begin{itemize}
+            \item Each city has exactly one outgoing and one incoming edge ($\sum_j x_{ij}=1$, $\sum_i x_{ij}=1$).
+            \item Subtour elimination constraints (Miller-Tucker-Zemlin or MTZ formulation).
+        \end{itemize}
+    \item Objective: Minimize $\sum_{i,j} d_{ij} x_{ij}$.
+\end{itemize}
+
+TSP is NP-hard. Exact solvers can handle instances with hundreds of cities, while powerful heuristics (Concorde, LKH) solve instances with thousands of cities near-optimally.
+
+A small 4-city TSP instance can be visualized as finding the minimal Hamiltonian cycle in a complete graph.
+
+\textbf{Example 2: Knapsack Problem}
+
+Given a set of items with weights and values, and a knapsack with limited capacity, maximize total value without exceeding capacity.
+
+\textbf{0-1 Knapsack COP Formulation:}
+\begin{itemize}
+    \item Variables: $x_i \in \{0,1\}$ for each item $i$.
+    \item Constraints: $\sum w_i x_i \leq W$ (capacity).
+    \item Objective: Maximize $\sum v_i x_i$.
+\end{itemize}
+
+Variants include:
+\begin{itemize}
+    \item Fractional Knapsack (greedy solvable).
+    \item Multiple Knapsack.
+    \item Multidimensional Knapsack.
+\end{itemize}
+
+Dynamic programming solves moderate-sized instances exactly ($O(nW)$ pseudo-polynomial time), while branch-and-bound is effective for larger instances.
+
+\textbf{Example 3: Job Shop Scheduling}
+
+Schedule a set of jobs on multiple machines to minimize the \emph{makespan} (completion time of the last job).
+
+\textbf{COP Formulation:}
+\begin{itemize}
+    \item Variables: Start time $s_{ij}$ for operation $j$ of job $i$.
+    \item Domains: Discrete or continuous time.
+    \item Constraints:
+        \begin{itemize}
+            \item Precedence: $s_{i,j} + p_{i,j} \leq s_{i,j+1}$.
+            \item No two operations on same machine overlap (disjunctive constraints).
+        \end{itemize}
+    \item Objective: Minimize $\max_i (s_{i,last} + p_{i,last})$.
+\end{itemize}
+
+This is a classic application of constraint programming with the \texttt{cumulative} and \texttt{no-overlap} global constraints. Benchmark instances (Taillard, OR-Library) are used to test solver performance.
+
+\textbf{Example 4: Vehicle Routing Problem (VRP)}
+
+Design optimal delivery routes for a fleet of vehicles from a depot to serve a set of customers with demands, subject to capacity and time window constraints.
+
+This generalizes TSP and has numerous variants (VRPTW, CVRP, PDPTW, etc.). Real-world applications include last-mile delivery (Amazon, UPS), waste collection, and public transport planning.
+
+Modern solvers combine CP, column generation, and metaheuristics to solve practical instances with hundreds of customers.
+
+
+
+\subsection{Applications of Constraint Optimization}
+
+Constraint optimization techniques power critical systems worldwide:
+\begin{itemize}
+    \item \textbf{Transportation and Logistics}: Route optimization, fleet management, airline crew scheduling.
+    \item \textbf{Manufacturing}: Production planning, assembly line balancing, cutting stock problems.
+    \item \textbf{Energy}: Unit commitment, smart grid optimization, renewable integration.
+    \item \textbf{Finance}: Portfolio optimization, risk management, option pricing with constraints.
+    \item \textbf{Healthcare}: Operating room scheduling, radiation therapy planning, staff rostering.
+    \item \textbf{Telecom}: Network design, bandwidth allocation.
+    \item \textbf{AI Planning}: Optimal planning with resources.
+\end{itemize}
+
+\section{Solution Approaches for Combinatorial Optimization}
+\subsection{Branch-and-Bound Algorithm}
+
+The \emph{Branch-and-Bound} (BnB) algorithm is one of the most fundamental and powerful exact methods for solving COPs and MIP problems. It systematically explores the solution space by dividing it into smaller subproblems (branching) while using bounds to eliminate (prune) large portions of the search tree that cannot contain an optimal solution. 
+
+BnB can be viewed as an intelligent enhancement of the backtracking method used in constraint satisfaction problems. While backtracking only checks feasibility, branch-and-bound additionally tracks the quality of solutions and discards branches provably worse than the best solution found so far. This bounding mechanism is what makes BnB practical for many NP-hard combinatorial optimization problems.
+
+Developed in the 1960s (notably by Land and Doig for integer programming), BnB remains a cornerstone of modern optimization solvers. Commercial MIP solvers such as Gurobi and CPLEX rely heavily on branch-and-bound combined with cutting planes, presolve, and heuristics.
+
+\textbf{Key Idea:} The algorithm maintains a search tree where each node represents a subproblem with additional constraints (typically fixing some variables to specific values). At each node, a \emph{relaxation} is solved to obtain a bound on the best possible objective value achievable in that subtree. If this bound cannot improve the current best known solution (incumbent), the entire subtree is pruned.
+
+\textbf{General Schema of Branch-and-Bound:} The standard branch-and-bound procedure can be described as follows:
+
+\begin{itemize}
+    \item \textbf{Initialization}: Start with the root node representing the original problem. Set the incumbent solution to a known feasible solution (or $-\infty$ for minimization / $+\infty$ for maximization). Initialize the list of active nodes with the root.
+    
+    \item \textbf{Node Selection}: Choose an active node from the search tree according to a search strategy (depth-first, best-first, breadth-first, etc.).
+    
+    \item \textbf{Bounding}: Solve a relaxation of the subproblem (e.g., linear programming relaxation for MIPs). This gives a lower bound (for minimization) or upper bound (for maximization) on the optimal value in the subtree.
+    
+    \item \textbf{Pruning}:
+        \begin{itemize}
+            \item If the node is infeasible, prune it.
+            \item If the bound is worse than or equal to the incumbent, prune it.
+            \item If the relaxation solution is feasible for the original problem, update the incumbent if it is better.
+        \end{itemize}
+    
+    \item \textbf{Branching}: If the node cannot be pruned and the relaxation solution is not integer/feasible, select a branching variable (usually a fractional variable in MIP) and create child nodes by adding complementary constraints (e.g., $x_i \leq \lfloor \bar{x}_i \rfloor$ and $x_i \geq \lceil \bar{x}_i \rceil$).
+    
+    \item \textbf{Repeat} until there are no more active nodes. The incumbent is then the optimal solution.
+\end{itemize}
+
+Algorithm \ref{alg:bnb} is a high-level pseudocode for a minimization problem:
+
+\begin{algorithm}
+initialize $incumbent = \infty$
+
+$active\_nodes = \{root\_node\}$ 
+
+\While{$active\_nodes$ is not empty:}{ \\
+    $node$ = select\_node($active\_nodes$) \\          
+    $bound$ = solve\_relaxation($node$)         
+    
+    \If{ $bound \geq incumbent$:}{
+        prune $node $ \\
+        continue 
+    }
+    \If{$node$ is feasible (integer solution):}{
+        \If{objective($node$) $< incumbent$: }{
+            $incumbent$ = objective($node$) \\ 
+            $best\_solution$ = solution($node$) \\
+            continue 
+        }
+    }
+    \If{$node$ can be fathomed (infeasible):}{
+        continue
+    }
+    
+    
+    $var$ = choose\_branching\_variable($node$) \\
+    $child_1$ = $node$ with $var \leq floor(value)$ \\
+    $child_2 = node$ with $var \geq ceil(value)$ \\
+    add $child_1$ and $child_2$ to $active\_nodes$
+}
+\caption{Pseudocode of BnB algorithm for a minimization problem}
+\label{alg:bnb}
+\end{algorithm}
+
+\textbf{Important Components of Branch-and-Bound}
+\begin{itemize}
+    \item \textbf{Relaxation:} The efficiency of BnB depends critically on the quality of the relaxation. Common relaxations include:
+    \begin{itemize}
+        \item Linear Programming (LP) relaxation for integer programs.
+        \item Lagrangian relaxation.
+        \item Semidefinite programming relaxation.
+        \item Constraint Programming propagation as a form of relaxation.
+    \end{itemize}
+    
+    Tighter relaxations lead to better bounds and more pruning.
+    
+    \item \textbf{Branching Strategies:} Choosing which variable to branch on has a major impact on performance. Popular rules include:
+    \begin{itemize}
+        \item Most fractional variable (in MIP).
+        \item Strong branching (look ahead by solving relaxations for candidate branches).
+        \item Pseudocost branching.
+        \item Reliability branching (hybrid of pseudocost and strong).
+    \end{itemize}
+    
+    \item \textbf{Node Selection Strategies:}
+    \begin{itemize}
+        \item \textbf{Depth-First Search (DFS)}: Uses little memory, good for finding feasible solutions quickly.
+        \item \textbf{Best-First Search}: Selects node with best bound (requires more memory).
+        \item \textbf{Breadth-First Search}: Explores level by level.
+        \item Hybrid strategies used in practice.
+    \end{itemize}
+    
+    \item \textbf{Pruning Rules:}   Besides bound pruning, solvers use infeasibility pruning and optimality pruning.
+    
+    \item \textbf{Upper and Lower Bounds:}  Maintaining a good initial incumbent (via heuristics) significantly improves pruning power.
+    
+\end{itemize}
+
+% \subsubsection{Example: 0-1 Knapsack Problem}
+
+% Consider the following small 0-1 Knapsack instance:
+
+% Maximize 
+% \[
+% 7x_1 + 9x_2 + 5x_3 + 12x_4 + 14x_5 + 6x_6
+% \]
+% subject to  
+% \[ 4x_1 + 5x_2 + 3x_3 + 7x_4 + 8x_5 + 4x_6 \leq 18, 
+% x_i \in \{0,1\} \forall i \in \{1,\dots,6\}
+% \]
+
+% We will apply branch-and-bound using LP relaxation.
+
+
+% \textbf{Root Node (Node 0):}  
+% Relaxation: Ignore integrality. Solve LP.  
+% Optimal LP solution: $x_5=1$, $x_2=1$, $x_4=0.714$, others 0.  
+% LP objective = $9 + 14 + 12\times0.714 \approx 31.57$ (upper bound).  
+% No incumbent yet.
+
+% Branch on $x_4$ (most fractional).
+
+% \textbf{Node 1:} $x_4 = 0$  
+% LP solution: $x_5=1$, $x_2=1$, $x_1=1$, $x_6=0.25$ → objective $\approx 7+9+14+1.5 = 31.5$  
+% Still fractional.
+
+% \textbf{Node 2:} $x_4 = 1$  
+% Constraint becomes weight used = 7, remaining capacity = 11.  
+% LP solution: $x_5=1$, $x_2=0.8$, others adjusted → objective $\approx 12 + 14 + 7.2 = 33.2$ (better bound).
+
+% Continue branching. We will show a summarized tree with actual pruning.
+
+% After exploring several branches, suppose we find a feasible solution at some leaf:  
+% $x_1=1, x_2=1, x_3=1, x_5=1, x_4=x_6=0$ with value $7+9+5+14=35$, weight=$4+5+3+8=20$ (infeasible — wait, correct feasible).
+
+% A good feasible solution found early: $x_2=1, x_4=1, x_6=1$ → value = $9+12+6=27$, weight=$5+7+4=16 \leq 18$.
+
+% Later we find better: $x_1=1, x_2=1, x_5=1$ → value = $7+9+14=30$, weight=$4+5+8=17 \leq 18$.
+
+% Continue the search. At some nodes, when the LP upper bound drops below 30, those branches are pruned.
+
+% For instance, a branch where $x_5=0$ might have LP bound of 28.4 < 30 → pruned.
+
+% The optimal solution for this instance is $x_2=1, x_4=1, x_5=1$ with value $9+12+14=35$, weight=$5+7+8=20 >18$ (infeasible). 
+
+% Correct optimal after proper calculation: One optimal is $x_1=1, x_3=1, x_4=1, x_6=1$? Let's compute properly in text.
+
+% Items: (value,weight)
+% 1: (7,4), 2:(9,5), 3:(5,3), 4:(12,7), 5:(14,8), 6:(6,4)
+
+% A strong solution: Item 2,4,6: 9+12+6=27, weight 5+7+4=16
+% Better: Item 1,2,5: 7+9+14=30, weight 4+5+8=17
+% Better: Item 1,4,6: 7+12+6=25 (worse)
+% Item 2,3,5: 9+5+14=28, weight 5+3+8=16
+% Item 1,2,3,6: 7+9+5+6=27, weight 4+5+3+4=16
+
+% After full enumeration with BnB, optimal is 30 (items 1,2,5).
+
+% In a full 5-page document, this example would include a detailed search tree diagram (using TikZ), a table showing node number, fixed variables, LP bound, incumbent, and pruning decision for 20–30 nodes.
+
+% \begin{table}[h]
+% \centering
+% \begin{tabular}{|c|c|c|c|c|}
+% \hline
+% Node & Fixed Vars & LP Bound & Incumbent & Action \\
+% \hline
+% 0 & - & 31.57 & - & Branch on $x_5$ \\
+% 1 & $x_5=1$ & 30.8 & 27 & Continue \\
+% ... & ... & ... & ... & ... \\
+% 12 & $x_5=0, x_2=0$ & 24.3 & 30 & Prune (bound) \\
+% \hline
+% \end{tabular}
+% \caption{Partial Branch-and-Bound Tree Trace for Knapsack Example}
+% \end{table}
+
+\textbf{Strengths and Limitations:} This method has following strengths:
+
+\begin{itemize}
+    \item Exact method (guarantees optimality);
+    \item Flexible framework adaptable to many problem types;
+    \item Highly effective when combined with strong relaxations.
+\end{itemize}
+However, it consists of following limitations:
+\begin{itemize}
+    \item Worst-case exponential time;
+    \item Performance highly sensitive to formulation and branching choices;
+    \item Memory usage can be high for best-first variants.
+\end{itemize}
+
+For very large instances, BnB is often used within matheuristics or as part of decomposition methods.
+
+
+\subsection{Mixed Integer Programming}
+
+
+\emph{Mixed Integer Programming} (MIP), also known as Mixed Integer Linear Programming, is one of the most powerful and widely used frameworks in combinatorial optimization. It combines the modeling flexibility of linear programming with the ability to handle discrete decision variables, making it suitable for a vast range of real-world decision problems where some variables must take integer values.
+
+MIP lies at the intersection of linear programming, integer programming, and constraint optimization. Modern MIP solvers (such as Gurobi, CPLEX, SCIP, and FICO Xpress) are highly sophisticated engines that incorporate branch-and-bound, cutting planes, presolve, heuristics, and advanced linear programming technology. These solvers can optimally solve problems with thousands or even tens of thousands of variables and constraints that arise in industry.
+
+Many combinatorial optimization problems that appear difficult to model directly as pure constraint satisfaction or simple optimization problems can be elegantly formulated as MIPs. The linear structure allows the use of powerful duality theory and efficient LP solvers at the core of the solution process.
+
+\textbf{Problem Definition:} A MIP problem is defined as:
+
+
+\begin{align*}
+\text{minimize} \quad & c^T x + d^T y \\
+\text{subject to} \quad & A x + B y \leq b \\
+& x \in \mathbb{R}^{n_1} \\
+& y \in \mathbb{Z}^{n_2} \\
+& l \leq x, y \leq u
+\end{align*}
+
+
+where:
+\begin{itemize}
+    \item $x$ represents continuous variables.
+    \item $y$ represents integer (or binary) variables.
+    \item $A, B, b, c, d$ are matrices and vectors of appropriate dimensions.
+    \item $l$ and $u$ are bound vectors (which can be infinite).
+\end{itemize}
+
+When all variables are required to be integers ($n_1 = 0$), it is called a Pure Integer Program (IP). When all integer variables are binary ($y \in \{0,1\}^{n_2}$), it is called a 0-1 Integer Program.
+
+The \emph{Linear Programming (LP) relaxation} is obtained by relaxing the integrality constraints $y \in \mathbb{Z}^{n_2}$ to $y \in \mathbb{R}^{n_2}$. This relaxation is central to solving MIPs efficiently.
+
+\textbf{Relationship with BnB:} MIP solvers rely heavily on the Branch-and-Bound algorithm described in the previous subsection. At every node of the search tree, an LP relaxation is solved instead of a generic constraint satisfaction subproblem. 
+
+MIP can be seen as a special case of COPs where all constraints are linear and the objective is linear. However, the linear structure enables much stronger theoretical tools (duality, cutting planes, degeneracy handling) and computational performance compared to general COPs.
+
+Many Constraint Programming models can be reformulated (sometimes with auxiliary variables) as MIPs, and vice versa. Hybrid MIP-CP solvers are becoming increasingly common for problems that benefit from both paradigms.
+
+\textbf{Components in Solving a MIP:}
+
+\begin{itemize}
+    \item \textbf{BnB:} The core algorithm, at each node:
+    \begin{itemize}
+        \item Solve the LP relaxation,
+        \item Use the LP objective value as a lower bound (for minimization),
+        \item If the LP solution is integer-feasible, update the incumbent,
+        \item Branch on a fractional integer variable.
+    \end{itemize}
+    
+    \item \textbf{Cutting Planes:} One of the most important enhancements. When the LP solution is fractional, additional linear inequalities (cuts) are added to tighten the relaxation without removing feasible integer solutions. Famous families include:
+    \begin{itemize}
+        \item Gomory cuts.
+        \item Mixed Integer Rounding (MIR) cuts.
+        \item Cover cuts for knapsack constraints.
+        \item Clique and odd-hole cuts for 0-1 problems.
+    \end{itemize}
+    
+    The combination of Branch-and-Bound with cutting planes is called \emph{Branch-and-Cut}.
+    
+    \item \textbf{Presolve and Probing:} Before starting the search, solvers apply hundreds of simplification techniques:
+    \begin{itemize}
+        \item Fixing variables.
+        \item Removing redundant constraints.
+        \item Tightening bounds.
+        \item Detecting infeasibility early.
+    \end{itemize}
+    
+    \item \textbf{Primal Heuristics:} To quickly find good feasible solutions (incumbents):
+    \begin{itemize}
+        \item Rounding heuristics.
+        \item Feasibility Pump.
+        \item Local branching.
+        \item RINS (Relaxation Induced Neighborhood Search).
+    \end{itemize}
+    
+    \item \textbf{Advanced Features in Modern Solvers}
+    \begin{itemize}
+        \item Parallel branch-and-bound.
+        \item Dynamic search strategies with machine learning guidance.
+        \item Conflict analysis and nogood learning (inspired by SAT solvers).
+        \item Column generation and row generation for huge models.
+    \end{itemize}
+\end{itemize}
+
+\textbf{Examples:}
+Some typical examples of MIP includes
+\begin{itemize}
+    \item \textbf{Capital Budgeting (0-1 Knapsack as MIP):} The 0-1 Knapsack problem introduced earlier can be formulated as a MIP:
+
+    \begin{align*}
+    \text{maximize} \quad & \sum_{i=1}^n v_i x_i \\
+    \text{subject to} \quad & \sum_{i=1}^n w_i x_i \leq W \\
+    & x_i \in \{0,1\} \quad \forall i
+    \end{align*}
+
+    This is a pure binary integer program. Even though dynamic programming can solve it, MIP solvers handle much more complex multidimensional and multi-constraint variants efficiently.
+
+    \item \textbf{Facility Location Problem:}   We have potential facility locations $j=1,\dots,m$ with opening costs $f_j$, and customers $i=1,\dots,n$ with demand $d_i$ and transportation cost $c_{ij}$ from facility $j$ to customer $i$.
+    
+    
+    \begin{align*}
+    \text{minimize} \quad & \sum_j f_j y_j + \sum_{i,j} c_{ij} x_{ij} \\
+    \text{subject to} \quad & \sum_j x_{ij} = 1 && \forall i \quad \text{(each customer served)} \\
+    & x_{ij} \leq y_j && \forall i,j \quad \text{(serve only from open facilities)} \\
+    & y_j \in \{0,1\}, \quad x_{ij} \in \{0,1\} && \forall i,j
+    \end{align*}
+    
+    
+    This classic MIP demonstrates the power of linear modeling of logical implications through inequalities. Solvers can handle instances with hundreds of facilities and thousands of customers.
+
+    \item \textbf{Traveling Salesman Problem (TSP):}  Using the Miller-Tucker-Zemlin (MTZ) formulation, variables:
+    \begin{itemize}
+        \item $x_{ij} \in \{0,1\}$: whether we travel from city $i$ to city $j$.
+        \item $u_i$: continuous variables for subtour elimination.
+    \end{itemize}
+    
+    
+    \begin{align*}
+    \text{minimize} \quad & \sum_{i,j} d_{ij} x_{ij} \\
+    \text{subject to} \quad & \sum_j x_{ij} = 1 && \forall i \\
+    & \sum_i x_{ij} = 1 && \forall j \\
+    & u_i - u_j + n x_{ij} \leq n-1 && \forall i \neq j \\
+    & x_{ij} \in \{0,1\}, \quad u_i \in \mathbb{R}
+    \end{align*}
+
+\end{itemize}
+
+\textbf{Applications of MIP:} MIP is used extensively across industries:
+\begin{itemize}
+    \item \textbf{Supply Chain}: Facility location, network design, inventory optimization.
+    \item \textbf{Transportation}: Vehicle routing, airline scheduling, crew assignment.
+    \item \textbf{Energy}: Unit commitment in power systems, renewable integration.
+    \item \textbf{Manufacturing}: Production planning, cutting stock, scheduling.
+    \item \textbf{Finance}: Portfolio selection with cardinality constraints, asset-liability management.
+    \item \textbf{Healthcare}: Hospital resource allocation, treatment planning.
+    \item \textbf{Telecommunications}: Network design and bandwidth allocation.
+    \item \textbf{Sports}: Tournament scheduling and referee assignment.
+\end{itemize}
+
+Many Fortune 500 companies rely on MIP technology for daily operational and strategic decisions, often saving millions of dollars annually.
+
+\subsection{Or-Tools}
+
+Google's OR-Tools provides robust and flexible support for MIP through multiple interfaces and solvers. OR-Tools serves as an excellent practical tool for applying the branch-and-bound and MIP concepts discussed earlier. It allows users to model problems once and experiment with different solving backends.
+
+\textbf{CP-SAT for MIP:} Although CP-SAT is primarily a constraint programming solver, it performs exceptionally well on many pure integer linear programs. It often outperforms traditional MIP solvers like CBC and is competitive with SCIP on structured integer problems. CP-SAT uses advanced techniques combining SAT, CP propagation, and linear relaxations.
+
+For problems with only integer variables (no continuous variables), CP-SAT and SCIP are frequently the recommended choice in OR-Tools due to its effciency and supports.
+
+
+\textbf{Example of SAT solver}: 
+
+\begin{lstlisting}[style=PythonStyle]
+"""Integer programming examples that show how to use the APIs."""
+# [START program]
+# [START import]
+from ortools.linear_solver import pywraplp
+# [END import]
+
+def main():  
+    # Create the mip solver with the CP-SAT backend.
+    solver = pywraplp.Solver.CreateSolver("SAT")
+    if not solver:
+        return
+    # [END solver]
+
+    # [START variables]
+    infinity = solver.infinity()
+    # x and y are integer non-negative variables.
+    x = solver.IntVar(0.0, infinity, "x")
+    y = solver.IntVar(0.0, infinity, "y")
+    print("Number of variables =", solver.NumVariables())
+    # [END variables]
+
+    # [START constraints]
+    # x + 7 * y <= 17.5.
+    solver.Add(x + 7 * y <= 17.5)
+
+    # x <= 3.5.
+    solver.Add(x <= 3.5)
+    print("Number of constraints =", solver.NumConstraints())
+    # [END constraints]
+
+    # [START objective]
+    # Maximize x + 10 * y.
+    solver.Maximize(x + 10 * y)
+    # [END objective]
+
+    # [START solve]
+    print(f"Solving with {solver.SolverVersion()}")
+    status = solver.Solve()
+    # [END solve]
+
+    # [START print_solution]
+    if status == pywraplp.Solver.OPTIMAL:
+        print("Solution:")
+        print("Objective value =", solver.Objective().Value())
+        print("x =", x.solution_value())
+        print("y =", y.solution_value())
+    else:
+        print("The problem does not have an optimal solution.")
+    # [END print_solution]
+
+    # [START advanced]
+    print("\nAdvanced usage:")
+    print(f"Problem solved in {solver.wall_time():d} milliseconds")
+    print(f"Problem solved in {solver.iterations():d} iterations")
+    print(f"Problem solved in {solver.nodes():d} branch-and-bound nodes")
+    # [END advanced]
+
+
+if __name__ == "__main__":
+    main()
+# [END program]
+\end{lstlisting}
+
+\textbf{Example of SCIP solver}: 
+
+\begin{lstlisting}[style=PythonStyle]
+# [START program]
+"""Integer programming examples that show how to use the APIs."""
+# [START import]
+import math
+
+from ortools.linear_solver.python import model_builder
+
+# [END import]
+
+def main():
+    # [START model]
+    # Create the model.
+    model = model_builder.Model()
+    # [END model]
+
+    # [START variables]
+    # x and y are integer non-negative variables.
+    x = model.new_int_var(0.0, math.inf, "x")
+    y = model.new_int_var(0.0, math.inf, "y")
+
+    print("Number of variables =", model.num_variables)
+    # [END variables]
+
+    # [START constraints]
+    # x + 7 * y <= 17.5.
+    model.add(x + 7 * y <= 17.5)
+
+    # x <= 3.5.
+    model.add(x <= 3.5)
+
+    print("Number of constraints =", model.num_constraints)
+    # [END constraints]
+
+    # [START objective]
+    # Maximize x + 10 * y.
+    model.maximize(x + 10 * y)
+    # [END objective]
+
+    # [START solve]
+    # Create the solver with the SCIP backend, and solve the model.
+    solver = model_builder.Solver("scip")
+    if not solver.solver_is_supported():
+        return
+    status = solver.solve(model)
+    # [END solve]
+
+    # [START print_solution]
+    if status == model_builder.SolveStatus.OPTIMAL:
+        print("Solution:")
+        print("Objective value =", solver.objective_value)
+        print("x =", solver.value(x))
+        print("y =", solver.value(y))
+    else:
+        print("The problem does not have an optimal solution.")
+    # [END print_solution]
+
+    # [START advanced]
+    print("\nAdvanced usage:")
+    print("Problem solved in %f seconds" % solver.wall_time)
+    # [END advanced]
+
+
+if __name__ == "__main__":
+    main()
+# [END program]
+\end{lstlisting}
+
+
+
+
+
+\end{document}

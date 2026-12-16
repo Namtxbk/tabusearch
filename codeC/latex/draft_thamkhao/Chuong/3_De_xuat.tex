@@ -115,7 +115,7 @@ $H \leftarrow \max\{1,\ C_{\max}(s_0),\ \max_i l_i\}$\;
 
 \subsection{Ý tưởng chung}
 
-Adaptive Tabu Search (ATS) là thuật toán tìm kiếm cục bộ có bộ nhớ ngắn hạn, trong đó hệ số phạt của từng ràng buộc được điều chỉnh thích nghi theo diễn biến tìm kiếm. Xuất phát từ $s_0$, thuật toán lặp lại việc chuyển sang lời giải tốt nhất trong tập ứng viên không bị cấm. Thuật toán duy trì hai lời giải tham chiếu: $s^*_F$ là lời giải khả thi tốt nhất và $s^*_I$ là lời giải không khả thi tốt nhất, được dùng khi chưa tìm được lời giải khả thi nào. Bên cạnh đó, thuật toán dùng hai bộ đếm độc lập: $h_{\text{stop}}$ đếm số vòng liên tiếp không cải thiện lời giải tốt nhất và dùng cho điều kiện dừng, còn $h_{\text{div}}$ đếm số vòng liên tiếp không cải thiện và dùng để kích hoạt đa dạng hóa.
+Tìm kiếm Tabu thích nghi (Adaptive Tabu Search -- ATS) là thuật toán tìm kiếm cục bộ có bộ nhớ ngắn hạn, trong đó hệ số phạt của từng ràng buộc được điều chỉnh thích nghi theo diễn biến tìm kiếm. Xuất phát từ $s_0$, thuật toán lặp lại việc chuyển sang lời giải tốt nhất trong tập ứng viên không bị cấm. Thuật toán duy trì hai lời giải tham chiếu: $s^*_F$ là lời giải khả thi tốt nhất và $s^*_I$ là lời giải không khả thi tốt nhất, được dùng khi chưa tìm được lời giải khả thi nào. Bên cạnh đó, thuật toán dùng hai bộ đếm độc lập: $h_{\text{stop}}$ đếm số vòng liên tiếp không cải thiện lời giải tốt nhất và dùng cho điều kiện dừng, còn $h_{\text{div}}$ đếm số vòng liên tiếp không cải thiện và dùng để kích hoạt đa dạng hóa.
 
 \subsection{Hàm mục tiêu có phạt}
 
@@ -248,7 +248,7 @@ Trong tập ứng viên được phép, ứng viên tốt nhất được chọn
 \subsection{Strategic Oscillation}
 \label{subsec:so}
 
-Strategic Oscillation điều chỉnh độc lập từng hệ số $\lambda_x$ với $x \in \{Q, D, TW, W\}$ dựa trên tần suất ràng buộc $x$ được thỏa mãn. Trong mỗi đoạn $L_\lambda = 20$ vòng lặp, thuật toán đếm $\mathrm{count}_x$ là số vòng mà lời giải hiện tại không vi phạm ràng buộc $x$. Cuối mỗi đoạn, tỉ lệ $\rho_x = \mathrm{count}_x / L_\lambda$ được dùng để cập nhật hệ số:
+Dao động chiến lược (Strategic Oscillation -- SO) điều chỉnh độc lập từng hệ số $\lambda_x$ với $x \in \{Q, D, TW, W\}$ dựa trên tần suất ràng buộc $x$ được thỏa mãn. Trong mỗi đoạn $L_\lambda = 20$ vòng lặp, thuật toán đếm $\mathrm{count}_x$ là số vòng mà lời giải hiện tại không vi phạm ràng buộc $x$. Cuối mỗi đoạn, tỉ lệ $\rho_x = \mathrm{count}_x / L_\lambda$ được dùng để cập nhật hệ số:
 \begin{equation}
 \lambda_x \leftarrow \begin{cases}
 \min\!\left(\lambda_{\max},\ \gamma_+\cdot\lambda_x\right) & \text{nếu } \rho_x < \rho_{\min}, \\
@@ -261,7 +261,7 @@ với $\rho_{\min} = 0{,}2$, $\rho_{\max} = 0{,}8$, $\gamma_+ = 1{,}5$, $\gamma_
 \subsection{Đa dạng hóa bằng Ruin \& Recreate}
 \label{subsec:rr}
 
-Khi $h_{\text{div}} \geq H_{\text{div}}$, thuật toán thực hiện Ruin \& Recreate trên lời giải hiện tại để thoát khỏi cực tiểu địa phương, sau đó xóa danh sách Tabu. Bộ đếm $h_{\text{div}}$ luôn được đặt lại về $0$ sau mỗi lần thử, kể cả khi thất bại, để tìm kiếm thông thường được tiếp tục.
+Khi $h_{\text{div}} \geq H_{\text{div}}$, thuật toán thực hiện phá hủy -- tái tạo (Ruin \& Recreate -- R\&R) trên lời giải hiện tại để thoát khỏi cực tiểu địa phương, sau đó xóa danh sách Tabu. Bộ đếm $h_{\text{div}}$ luôn được đặt lại về $0$ sau mỗi lần thử, kể cả khi thất bại, để tìm kiếm thông thường được tiếp tục.
 
 \textbf{Giai đoạn Ruin} xóa $q = \max\{1, \lfloor\rho\, n\rfloor\}$ khách khỏi lời giải, với $\rho = 0{,}15$ ở lần thử đầu tiên. Khoảng $q/3$ khách đầu tiên là các khách có đóng góp vi phạm cửa sổ thời gian và thời gian lưu hàng lớn nhất. Khoảng $q/3$ khách tiếp theo được lấy từ các phương tiện critical, hoặc khoảng $q/2$ khách nếu lời giải hiện tại khả thi, vì khi đó mục tiêu chính là giảm makespan. Phần còn lại được chọn ngẫu nhiên.
 
@@ -345,6 +345,8 @@ Cập nhật $\mathrm{count}_{Q}, \mathrm{count}_{D}, \mathrm{count}_{TW}, \math
     $\textsc{UpdatePenalties}(\lambda, \mathrm{count})$;\quad $\mathrm{count} \leftarrow \mathbf{0}$\;
 }
 \end{algorithm}
+
+Các hàm được gọi trong Thuật toán~\ref{alg:ts1} và Thuật toán~\ref{alg:ts2} đều tương ứng với một thành phần đã trình bày ở trên. Hàm \textsc{SelectSearchComponents} chọn khách và chuyến được xét theo quy tắc ở Mục~\ref{subsec:components}. Hàm \textsc{BuildCandidatePool} sinh tập ứng viên bằng một trong sáu toán tử lân cận ở Mục~\ref{subsec:operators}, theo chiến lược sinh lân cận ở Mục~\ref{subsec:modes}. Các hàm \textsc{IsTabu} và \textsc{Aspiration} áp dụng danh sách Tabu và tiêu chí mong đợi ở Mục~\ref{subsec:tabu}. Hàm \textsc{SelectBestCandidate} chọn ứng viên tốt nhất trong tập được phép theo tiêu chí đã nêu ở trên, còn hàm \textsc{UpdatePenalties} cập nhật các hệ số phạt theo cơ chế Dao động chiến lược ở Mục~\ref{subsec:so}. Hàm \textsc{RuinRecreate}, được gọi trong Thuật toán~\ref{alg:ts1} khi $h_{\text{div}} \geq H_{\text{div}}$, thực hiện cơ chế đa dạng hóa ở Mục~\ref{subsec:rr}.
 
 % ============================================================
 \section{Cài đặt chương trình}
